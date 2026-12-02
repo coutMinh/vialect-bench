@@ -59,7 +59,6 @@ wandb/
 !/outputs/normalizer_full/
 !/outputs/normalized_direct/
 !/outputs/direct_prompting_normalized/
-!/outputs/generation_robustness/
 
 # Main paper artifacts; exclude side-project figures and visual references
 /paper_artifacts/*
