@@ -1,0 +1,3 @@
+metric,Std-correct pairs,flips,flip% with interrogative,flip% without,note,interrogative adj OR,OR lo,OR hi
+exact match (paper),1671,316,22.5,6.0,34 of 316 exact-match flips still contain the gold answer,,,
+lenient (answer contains gold),2700,505,21.7,7.3,,2.92,1.77,5.6

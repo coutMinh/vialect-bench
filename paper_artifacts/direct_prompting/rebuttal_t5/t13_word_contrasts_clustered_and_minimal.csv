@@ -1,0 +1,19 @@
+form,compared with,version,matched pairs,distinct questions,error% with form,error% comparison,mean other edits (form side),mean other edits (comparison),perm p (questions),diff pts,diff 95% CI lo,diff 95% CI hi,Bonferroni p (x9)
+không → nỏ,không → hông,all,519,71.0,20.8,11.9,2.57,2.38,0.003,8.9,3.4,14.2,0.027
+không → nỏ,không → hông,minimal,8,,,,,,,,,,
+không → nỏ,'không' unchanged,all,1451,89.0,18.9,8.7,2.75,2.42,0.0,10.2,5.8,15.1,0.0
+không → nỏ,'không' unchanged,minimal (identical other edits),80,5.0,27.5,7.5,1.0,1.0,0.2518,20.0,3.6,39.5,1.0
+không → hông,'không' unchanged,all,1541,95.0,10.1,10.1,2.68,2.45,1.0,0.0,-3.3,3.6,1.0
+không → hông,'không' unchanged,minimal,2,,,,,,,,,,
+nào → mô,'nào' unchanged,all,1393,51.0,17.5,4.3,1.47,2.07,0.0,13.2,7.7,20.1,0.0
+nào → mô,'nào' unchanged,minimal (identical other edits),65,7.0,16.9,0.0,1.03,1.03,0.4959,16.9,0.0,41.0,1.0
+thế nào → răng,'thế nào' unchanged,all,422,35.0,9.7,7.3,1.91,1.62,0.2412,2.4,-0.8,6.4,1.0
+thế nào → răng,'thế nào' unchanged,minimal (identical other edits),21,3.0,0.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0
+gì → chi,'gì' unchanged,all,2251,91.0,11.0,6.9,2.24,2.57,0.0046,4.1,1.4,7.0,0.0414
+gì → chi,'gì' unchanged,minimal (identical other edits),38,5.0,5.3,0.0,1.16,1.16,0.5016,5.3,0.0,15.4,1.0
+này → ni,'này' unchanged,all,904,40.0,18.4,16.9,2.54,2.27,0.4405,1.4,-1.8,5.2,1.0
+này → ni,'này' unchanged,minimal,18,,,,,,,,,,
+vậy → rứa,'vậy' unchanged,all,297,17.0,22.6,11.4,2.34,1.92,0.0193,11.1,3.2,21.1,0.1737
+vậy → rứa,'vậy' unchanged,minimal,0,,,,,,,,,,
+tao → tau,'tao' unchanged,all,498,20.0,19.1,12.0,2.54,1.97,0.0295,7.0,1.9,12.5,0.2655
+tao → tau,'tao' unchanged,minimal,4,,,,,,,,,,

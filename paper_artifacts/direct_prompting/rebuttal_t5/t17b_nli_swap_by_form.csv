@@ -1,0 +1,5 @@
+group,NLI flips,swap entailment<->contradiction %
+no_form (không->nỏ),50,70.0
+other negation,57,43.9
+any negation,107,56.1
+no negation rewritten,183,14.8
