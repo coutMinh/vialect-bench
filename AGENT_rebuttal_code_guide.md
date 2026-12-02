@@ -23,7 +23,7 @@ Four new scripts in `scripts/` and their pre-computed outputs cover three rebutt
 - `outputs/direct_prompting/*.jsonl` — 10 model prediction files (2,800 rows each)
 - `paper_artifacts/direct_prompting/paper_table_task_dialect_performance_matrix.csv`
 
-**Outputs → `paper_artifacts/direct_prompting/`:**
+**Outputs → `paper_artifacts/direct_prompting/rebuttal_n1/`:**
 | File | Contents |
 |---|---|
 | `rebuttal_table_qa_em_scores.csv` | QA Exact Match (%) per model × dialect |
