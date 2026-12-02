@@ -1,0 +1,10 @@
+source,criterion,n_ratings,yes,partial,no,yes_pct,partial_pct,no_pct
+expert,semantic_preservation,637,607,25,5,95.3,3.9,0.8
+expert,dialect_authenticity,637,512,93,32,80.4,14.6,5.0
+expert,guideline_preservation,637,547,70,20,85.9,11.0,3.1
+automated_checker,semantic_preservation,1843,1032,587,224,56.0,31.9,12.2
+automated_checker,dialect_authenticity,1843,845,902,96,45.8,48.9,5.2
+automated_checker,guideline_preservation,1843,1329,506,8,72.1,27.5,0.4
+combined,semantic_preservation,2480,1639,612,229,66.1,24.7,9.2
+combined,dialect_authenticity,2480,1357,995,128,54.7,40.1,5.2
+combined,guideline_preservation,2480,1876,576,28,75.6,23.2,1.1

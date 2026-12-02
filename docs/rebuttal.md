@@ -67,9 +67,9 @@ của các file bị sửa, cùng diff và Git status ban đầu, nằm trong
 | --- | --- | --- |
 | Phân bố task/label, tiêu chí sampling, trigger density | 4 file mẫu nguồn, `selection_summary.csv`, lexicon, `src/select_samples.py`, `configs/datasets.yaml` | So sánh với toàn bộ source pool cần tải/xác định lại đúng pool và split; mẫu 100/task không thay thế pool gốc |
 | Chất lượng benchmark, authenticity, semantic preservation | Annotation v6 và notebook quality audit | Audit cấu trúc/đối chiếu không xác minh được naturalness hay meaning preservation về ngôn ngữ |
-| Table 1, agreement, fully passing subset | Cần export review từng reviewer và kết quả adjudication | V6 chỉ có metadata như `review_count`, `final_status`, `confidence`; không có đầy đủ rating Yes/Partial/No từng reviewer để tái tạo Table 1 hoặc tính agreement |
+| Table 1, agreement, fully passing subset | `scripts/export_rebuttal_reviews.py` + `scripts/analyze_rebuttal_t2_quality.py` (xem `docs/rebuttal_experiments.md`) | Rating Yes/Partial/No nằm trong Supabase của platform, phải export read-only; adjudications table trống (0 dòng) |
 | QA exact match bên cạnh F1, harmful flips, case study | Raw prediction trong `outputs/direct_prompting/`, probe và EDA | Có thể tính lại từ cache; cần xuất thêm phân tích EM/QA theo yêu cầu reviewer |
-| Rewrite density, nhóm biến đổi từ vựng, lỗi PNT2/PNT3 | Lexical records, alignment/review sheets và swap-NLL cache | NLL là tín hiệu của reference LM, không tự chứng minh nguyên nhân lỗi downstream |
+| Rewrite density, nhóm biến đổi từ vựng, lỗi PNT2/PNT3 | `scripts/analyze_rebuttal_t4_rewrite_stats.py`, `scripts/analyze_rebuttal_h1_subset.py`, lexical records, alignment/review sheets và swap-NLL cache | NLL là tín hiệu của reference LM, không tự chứng minh nguyên nhân lỗi downstream |
 | Kích thước model và robustness | 3 model Qwen2.5 và các output/bảng hiện có | Có thể so sánh mô tả; không suy ra tỉ lệ dialect trong pretraining hoặc kết luận causal |
 | ViDia2Std/normalization baseline | `outputs/normalizer_full/README.md`, 10 file `outputs/normalized_direct_prompting_full/`, bảng full trong `paper_artifacts/direct_prompting/`; rescue riêng trong EDA | Baseline full dùng 2.400 rewrite × 10 model, giữ nguyên prompt/config gốc; phân tích cả gains, regressions và semantic drift |
 | Phân tích tỉnh hoặc open-ended generation | Kiểm tra metadata annotation; có thể dùng runner/prompt làm điểm xuất phát | Không coi 6 dialect group là nhãn tỉnh; benchmark hiện tại không cung cấp thí nghiệm generation robustness |
@@ -91,6 +91,10 @@ python -m nbconvert --to notebook --execute notebooks/EDA.ipynb --output EDA.exe
 python -m nbconvert --to notebook --execute notebooks/probe_dialects_quality_audit.ipynb --output audit.executed.ipynb --output-dir .local
 python scripts/lexical_visualize.py
 ```
+
+Ba thí nghiệm rebuttal (T2 Table 1/agreement, H1 fully-passing subset,
+T4 rewrite statistics) chạy bằng chuỗi lệnh trong `docs/rebuttal_experiments.md`;
+bước đầu cần export review từ Supabase của platform (read-only).
 
 EDA ghi lại artifact trong `paper_artifacts/`, còn lexical visualization ghi hình
 trong `outputs/lexical_substitution_analysis/figures/`. Review diff sau khi chạy.

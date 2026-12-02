@@ -1,0 +1,30 @@
+{
+  "n_finalized": 2400,
+  "n_expert_reviews": 652,
+  "n_checker_reviews": 1877,
+  "n_ratings_on_finalized": 2480,
+  "n_reviewed_pairs": 1994,
+  "n_dual_expert_pairs": 59,
+  "n_expert_checker_pairs": 374,
+  "subsets": {
+    "dialect_yes_worst": 948,
+    "dialect_yes_best": 1177,
+    "all3_yes_worst": 769,
+    "reviewed": 1994
+  },
+  "timing": {
+    "expert_review_window": [
+      "2026-06-22T14:12:33.880074+00:00",
+      "2026-07-09T14:42:55.287273+00:00"
+    ],
+    "checker_review_window": [
+      "2026-07-04T16:18:23.319+00:00",
+      "2026-07-09T19:58:03.5+00:00"
+    ],
+    "assignment_finalized_window": [
+      "2026-06-20T12:08:46.121426+00:00",
+      "2026-07-09T19:58:03.362429+00:00"
+    ]
+  },
+  "note": "Table 1 in the submission was computed from the rating pool at paper submission time (1,652 ratings: 652 expert + the then-existing 1,000 automated-checker ratings). The current pool adds automated-checker ratings collected later; per-criterion Yes shares on finalized annotations are in t2_rating_distribution.csv."
+}

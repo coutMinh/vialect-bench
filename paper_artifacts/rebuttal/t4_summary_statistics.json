@@ -1,0 +1,20 @@
+{
+  "n_rewrites": 2400,
+  "pct_changed": 81.0,
+  "n_changed": 1943,
+  "changed": {
+    "mean_spans": 3.0,
+    "median_spans": 2.0,
+    "mean_words_replaced_std_side": 4.1,
+    "mean_words_replaced_dialect_side": 3.76,
+    "mean_pct_tokens_changed": 14.8,
+    "median_pct_tokens_changed": 12.2,
+    "mean_pct_chars_changed": 9.8,
+    "median_pct_chars_changed": 7.5,
+    "mean_length_tokens": 31.5
+  },
+  "pct_single_span": 22.5,
+  "pct_two_plus_spans": 58.5,
+  "n_categorized_spans": 4480,
+  "pct_single_word_spans": 71.5
+}

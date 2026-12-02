@@ -1,0 +1,7 @@
+pair_type,criterion,n_pairs,exact_agreement,cohen_kappa,pabak,weighted_agreement
+dual_expert,semantic_preservation,59,89.8,-0.035,0.847,94.1
+dual_expert,dialect_authenticity,59,49.2,-0.171,0.237,72.9
+dual_expert,guideline_preservation,59,78.0,-0.089,0.669,85.6
+expert_checker,semantic_preservation,374,63.9,0.029,0.459,77.8
+expert_checker,dialect_authenticity,374,46.5,0.055,0.198,70.3
+expert_checker,guideline_preservation,374,64.7,0.014,0.471,80.7
