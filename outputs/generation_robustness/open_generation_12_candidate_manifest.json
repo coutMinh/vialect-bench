@@ -1,0 +1,188 @@
+{
+  "seed": 20261028,
+  "sampling": "first three cases per task from the same fixed-seed unrestricted random draw",
+  "task_order": [
+    "sentiment",
+    "qa",
+    "nli",
+    "mcqa"
+  ],
+  "dialects": [
+    "PNB",
+    "PNN",
+    "PNT1",
+    "PNT2",
+    "PNT3",
+    "PNT4"
+  ],
+  "records": [
+    {
+      "id": "SENT_4745",
+      "task": "sentiment",
+      "standard_prompt": "như mình mà trèo lên là bị phóng điện luôn bạn nhỉ , mình cũng không hiểu được sao bọn nó không bị",
+      "reference_for_review_only": "Surprise",
+      "dialect_prompts": {
+        "PNB": "Như mình mà trèo lên là bị phóng điện luôn bạn nhỉ, mình cũng không hiểu được sao bọn nó không bị.",
+        "PNN": "như mình mà leo lên là bị phóng điện luôn bạn nhỉ , mình cũng hông hiểu được sao tụi nó hông bị",
+        "PNT1": "như tau mà trèo lên là bị phóng điện luôn mi nhở , tau cũng không hiểu được sao bọn nó không bị",
+        "PNT2": "như tau mà trèo lên là bị phóng điện luôn mày nhỉ , mình cũng nỏ hiểu được răng bọn hấn nỏ bị",
+        "PNT3": "như mềng mà leo lên là bị phóng điện luôn mi hè , mềng cụng nỏ hiểu được răng bọn hắn nỏ bị",
+        "PNT4": "như mình mà leo lên là bị chích điện luôn mi hỉ , ta cũng không hiểu được ren tụi hắn không bị"
+      }
+    },
+    {
+      "id": "SENT_4160",
+      "task": "sentiment",
+      "standard_prompt": "cô giáo chủ nhiệm hơi bị khốn nhỉ ? cô như vậy thì học sinh sao này học theo cái tính tráo trở , hai mặt",
+      "reference_for_review_only": "Disgust",
+      "dialect_prompts": {
+        "PNB": "cô giáo chủ nhiệm hơi bị khốn nhỉ ? cô như vậy thì học sinh sau này học theo cái tính tráo trở , hai mặt",
+        "PNN": "cô giáo chủ nhiệm hơi bị khốn nhỉ ? cổ như vậy thì học trò mai mốt học theo cái tính tráo trở , hai mặt",
+        "PNT1": "cô giáo chủ nhiệm hơi bị khốn nhỉ ? cô như vậy thì học sinh sao này học theo cái tính tráo trở , hai mặt",
+        "PNT2": "Cô giáo chủ nhiệm hơi bị khốn nhỉ? cô như rứa thì học sinh sau ni học theo cây tính tráo trở , hai mặt",
+        "PNT3": "cô giáo chủ nhiệm hơi bị khốn he ? cô như rứa thì học sinh mài bựa học theo cái tính tráo trở , hai mặt",
+        "PNT4": "cô giáo chủ nhiệm hơi bị khốn hỉ ? cô như rứa thì học sinh sau ni học theo cái tính tráo trở , hai mặt"
+      }
+    },
+    {
+      "id": "SENT_5008",
+      "task": "sentiment",
+      "standard_prompt": "bọn ngáo này mà cũng có người sợ nó nữa hả",
+      "reference_for_review_only": "Surprise",
+      "dialect_prompts": {
+        "PNB": "Bọn ngáo này mà cũng có người sợ nó nữa à?",
+        "PNN": "tụi ngáo này mà cũng có người sợ nó nữa hả",
+        "PNT1": "bọn dở này mà cũng có đứa sợ nó nữa hả",
+        "PNT2": "bọn ngáo ni mà cũng có người sợ hấn nữa hả",
+        "PNT3": "bọn ngáo ni mà cũng có người sợ hắn nữa à",
+        "PNT4": "tụi ngáo ni mà cũng có thằng sợ hắn nữa hả"
+      }
+    },
+    {
+      "id": "QA_3137",
+      "task": "qa",
+      "standard_prompt": "Vào thời điểm nào thì con người không thể sinh sống được nữa tại khu vực Sahara?",
+      "reference_for_review_only": "khoảng năm 2500 TCN",
+      "dialect_prompts": {
+        "PNB": "Vào thời điểm nào thì con người không thể sinh sống được nữa tại khu vực Sahara?",
+        "PNN": "Vào thời điểm nào thì con người hông thể sinh sống được nữa tại khu vực Sahara?",
+        "PNT1": "Vào thời điểm mô thì con người không thể sinh sống được nữa tại khu vực Sahara?",
+        "PNT2": "Vào thời điểm mô thì con người nỏ sinh sống được nữa tại mấy đoạn Sahara?",
+        "PNT3": "Vô thời điểm mô là con người không thể sinh sống được nữa tại khu vực Sahara?",
+        "PNT4": "Vào thời điểm mô thì con người không thể sinh sống được nữa tại khu vực Sahara?"
+      }
+    },
+    {
+      "id": "QA_14257",
+      "task": "qa",
+      "standard_prompt": "Trong \"Hiện tượng Tinh thần\" thì tác giả xem nền văn minh phương Tây như thế nào?",
+      "reference_for_review_only": "hoàn thiện nhất",
+      "dialect_prompts": {
+        "PNB": "Trong \"Hiện tượng Tinh thần\", tác giả coi nền văn minh phương Tây như thế nào?",
+        "PNN": "Trong \"Hiện tượng Tinh thần\" thì tác giả coi nền văn minh phương Tây như  nào?",
+        "PNT1": "Trong \"Hiện tượng Tinh thần\" thì tác giả xem nền văn minh phương Tây như thế nào?",
+        "PNT2": "Trong \"Hiện tượng Tinh thần\" thì tác giả xem nền văn minh phương Tây như răng?",
+        "PNT3": "Trong \"Hiện tượng Tinh thần\" thì tác giả coi nền văn minh phương Tây như răng?",
+        "PNT4": "Trong \"Hiện tượng Tinh thần\" thì tác giả coi nền văn minh phương Tây như ren?"
+      }
+    },
+    {
+      "id": "QA_18375",
+      "task": "qa",
+      "standard_prompt": "Sau khi Minh Thế Tông băng hà thì quyền lực triều đình Đại Minh được phát triển vào thời kỳ nào sau đó?",
+      "reference_for_review_only": "Long Khánh tân chính và Vạn Lịch trung hưng",
+      "dialect_prompts": {
+        "PNB": "Sau khi Minh Thế Tông băng hà thì quyền lực triều đình Đại Minh được phát triển vào thời kỳ nào sau đó?",
+        "PNN": "Sau khi Minh Thế Tông băng hà thì quyền lực triều đình Đại Minh được phát triển vào thời kỳ nào sau đó?",
+        "PNT1": "Sau khi Minh Thế Tông băng hà thì quyền lực triều đình Đại Minh được phát triển vào thời kỳ mô sau đó?",
+        "PNT2": "Sau khi Minh Thế Tông băng hà thì quyền lực triều đình Đại Minh được phát triển vào thời kỳ mô đoạn sau nớ?",
+        "PNT3": "Sau khi Minh Thế Tông băng hà thì quyền lực triều đình Đại Minh được phát triển vô thời kỳ mô sau đó?",
+        "PNT4": "Sau khi Minh Thế Tông băng hà thì quyền lực triều đình Đại Minh được phát triển vào thời kỳ mô sau đó?"
+      }
+    },
+    {
+      "id": "NLI_7901",
+      "task": "nli",
+      "standard_prompt": "Cô bé là chị của Emily Bushnell, 36 tuổi.",
+      "reference_for_review_only": "contradiction",
+      "dialect_prompts": {
+        "PNB": "Cô bé là chị của Emily Bushnell, 36 tuổi.",
+        "PNN": "Con bé là chị của Emily Bushnell, 36 tuổi.",
+        "PNT1": "Cô bé là chị của Emily Bushnell, 36 tuổi.",
+        "PNT2": "Con bé nớ là chị của Emily Bushnell, 36 tuổi.",
+        "PNT3": "Ả nớ là chị của Emily Bushnell, 36 tuổi.",
+        "PNT4": "Cô bé là chị của Emily Bushnell, 36 tuổi."
+      }
+    },
+    {
+      "id": "NLI_7530",
+      "task": "nli",
+      "standard_prompt": "Chị Phan Hoàng Anh chọn bay hãng hàng không Quốc gia Việt Nam.",
+      "reference_for_review_only": "contradiction",
+      "dialect_prompts": {
+        "PNB": "Chị Phan Hoàng Anh chọn bay hãng hàng không Quốc gia Việt Nam.",
+        "PNN": "Chị Phan Hoàng Anh lựa bay hãng hàng không Quốc gia Việt Nam.",
+        "PNT1": "Chị Phan Hoàng Anh chọn bay hãng hàng không Quốc gia Việt Nam.",
+        "PNT2": "Chị Phan Hoàng Anh chọn bay hãng hàng không Quốc gia Việt Nam.",
+        "PNT3": "Chị Phan Hoàng Anh chọn bay hãng hàng không Quốc gia Việt Nam.",
+        "PNT4": "Chị Phan Hoàng Anh chọn bay hãng hàng không Quốc gia Việt Nam."
+      }
+    },
+    {
+      "id": "NLI_0337",
+      "task": "nli",
+      "standard_prompt": "Người dân sinh sống tại thời điểm này tuyết đối không được rời đi khỏi Thanh Hóa dù lý do là gì.",
+      "reference_for_review_only": "entailment",
+      "dialect_prompts": {
+        "PNB": "Người dân sinh sống tại thời điểm này tuyệt đối không được rời khỏi Thanh Hóa dù lý do gì.",
+        "PNN": "Người dân sinh sống lúc này tuyệt đối hông được rời khỏi Thanh Hóa dù lý do là gì.",
+        "PNT1": "Người dân sinh sống tại thời đỉm này tuỵt đối không được rời đi khuổi Thanh Húa dù lý do là chi.",
+        "PNT2": "Người dân sinh sống tại thời điểm ni tuyệt đối nỏ được rời đi khỏi Thanh Hóa dù lý do là chi.",
+        "PNT3": "Người dân sinh sống tại thời điểm ni tuyệt đối khung được đi ra khỏi Thanh Hoá dù lý do là chi.",
+        "PNT4": "Người dân sinh sống tại thời điểm ni tuyết đối không được rời đi khỏi Thanh Hoá dù lý do là chi."
+      }
+    },
+    {
+      "id": "MCQA_0137_1",
+      "task": "mcqa",
+      "standard_prompt": "Người bố kể ra rất nhiều địa điểm, hoàn cảnh: “trên các nẻo đường ở các nông thôn, trên những phố dài của các thị trấn đông đúc, dưới trời nắng gắt hay trong tuyết rơi. Từ những ngôi trường xa xôi trên miền tuyết phủ của nước Nga cho đến ngôi trường hẻo lánh núp dưới hàng cọ của xứ Ả Rập” nhằm nhấn mạnh điều gì?\nA. Người ta phải đi học rất xa xôi, khó khăn.\nB. Có nhiều chỗ người con có thể lựa chọn để đến học.\nC. Tất cả trẻ em trên thế giới đều đi học.\nD. Các trường học trên thế giới đều nằm ở nơi có tuyết rơi hoặc hàng cọ.",
+      "reference_for_review_only": "C",
+      "dialect_prompts": {
+        "PNB": "Người bố kể ra rất nhiều địa điểm, hoàn cảnh: “trên các nẻo đường ở các nông thôn, trên những phố dài của các thị trấn đông đúc, dưới trời nắng gắt hay trong tuyết rơi. Từ những ngôi trường xa xôi trên miền tuyết phủ của nước Nga cho đến ngôi trường hẻo lánh núp dưới hàng cọ của xứ Ả Rập” nhằm nhấn mạnh điều gì?\nA. Người ta phải đi học rất xa xôi, khó khăn.\nB. Có nhiều chỗ người con có thể lựa chọn để đến học.\nC. Tất cả trẻ em trên thế giới đều đi học.\nD. Các trường học trên thế giới đều nằm ở nơi có tuyết rơi hoặc hàng cọ.",
+        "PNN": "Người ba kể ra rất nhiều địa điểm, hoàn cảnh: “trên các con đường ở các nông thôn, trên những phố dài của các thị trấn đông đúc, dưới trời nắng gắt hay trong tuyết rơi. Từ những ngôi trường xa xôi trên miền tuyết phủ của nước Nga cho đến ngôi trường hẻo lánh núp dưới hàng cọ của xứ Ả Rập” nhằm nhấn mạnh điều gì?\nA. Người ta phải đi học rất xa xôi, khó khăn.\nB. Có nhiều chỗ người con có thể lựa chọn để đến học.\nC. Tất cả con nít trên thế giới đều đi học.\nD. Các trường học trên thế giới đều nằm ở nơi có tuyết rơi hoặc hàng cọ.",
+        "PNT1": "Người bố kể ra rất nhiều địa đỉm, hoàn cảnh: “trên các nẻo đường ở các nông thôn, trên những cuôn phố dài của các thị trấn đông đúc, dưới trời nắng gắt hay trong tuyết rơi. Từ những ngôi trường xa xôi trên miền tuyết phủ của nước Nga cho đến ngôi trường hẻo lánh núp dứi hàng cọ của xứ Ả Rập” nhằm nhấn mạnh điều chi?\nA. Người ta phải đi học rất xa xôi, khúa khăn.\nB. Cúa nhiều chỗ người cuôn có thể lựa chọn để đến học.\nC. Tất cả trẻ em trên thế giới đều đi học.\nD. Các trường học trên thế giới đều nằm ở nơi có tuyết rơi hoặc hàng cọ.",
+        "PNT2": "Người bố kể ra rất nhiều địa điểm, hoàn cảnh: “trên các nẻo đường ở các nông thôn, trên những phố dài của các thị trấn đông đúc, dưới trời nắng gắt hay trong tuyết rơi. Từ những ngôi trường xa xôi trên miền tuyết phủ của nước Nga cho đến ngôi trường hẻo lánh núp dưới hàng cọ của xứ Ả Rập” nhằm nhấn mạnh điều chi?\nA. Người ta phải đi học rất xa xôi, khó khăn.\nB. Có nhiều chỗ người con có thể lựa chọn để đến học.\nC. Tất cả trẻ em trên thế giới đều đi học.\nD. Các trường học trên thế giới đều nằm ở nơi có tuyết rơi hoặc hàng cọ.",
+        "PNT3": "Người bố kể ra rất nhiều địa điểm, hoàn cảnh: “trên mấy lộ ở mấy nông thôn, trên mấy phố dài của mấy thị trấn đông đúc, dưới trời nắng gắt hay trong tuyết rơi. Từ những ngôi trường xa xôi trên miền tuyết phủ của nước Nga cho đến ngôi trường hẻo lánh núp dưới hàng cọ của xứ Ả Rập” nhằm nhấn mạnh điều chi?\nA. Người ta phải đi học rất xa xôi, khó khăn.\nB. Có nhiều lộ người con có thể lựa chọn mà đến học.\nC. Tất cả trẻ em trên thế giới đều đi học.\nD. Các trường học trên thế giới đều nằm ở nơi có tuyết rơi hoặc hàng cọ.",
+        "PNT4": "Người ba kể ra quá trời địa điểm, hoàn cảnh: “trên mấy nẻo đường ở các nông thôn, trên những phố dài của mấy thị trấn đông đúc, dưới trời nắng gắt hay trong tuyết rơi. Từ mấy ngôi trường xa xôi trên miền tuyết phủ của nước Nga cho tới ngôi trường hẻo lánh núp dưới hàng cọ của xứ Ả Rập” để nhấn mạnh điều chi?\nA. Người ta phải đi học rất xa xôi, khó khăn.\nB. Có nhiều chỗ người con có thể lựa chọn để đến học.\nC. Tất cả trẻ em trên thế giới đều đi học.\nD. Các trường học trên thế giới đều nằm ở nơi có tuyết rơi hoặc hàng cọ."
+      }
+    },
+    {
+      "id": "MCQA_0042_7",
+      "task": "mcqa",
+      "standard_prompt": "Việc cho rằng phần mình ít hơn phần người kia mới mới là công bằng, cho thấy hai anh em có mối quan hệ như thế nào?\nA. Hai anh em đều không biết tính toán.\nB. Hai anh em đều chê thóc lúa.\nC. Hai anh em rất yêu thương nhau.\nD. Hai anh em rất đố kị nhau.",
+      "reference_for_review_only": "C",
+      "dialect_prompts": {
+        "PNB": "Việc cho rằng phần mình ít hơn phần người kia mới mới là công bằng, cho thấy hai anh em có mối quan hệ như thế nào?\nA. Hai anh em đều không biết tính toán.\nB. Hai anh em đều chê thóc lúa.\nC. Hai anh em rất yêu thương nhau.\nD. Hai anh em rất đố kị nhau.",
+        "PNN": "Chuyện cho là phần mình ít hơn phần người kia mới mới là công bằng, cho thấy hai anh em có mối quan hệ ra sao?\nA. Hai anh em đều hông biết tính toán.\nB. Hai anh em đều chê thóc lúa.\nC. Hai anh em yêu thương nhau dữ lắm.\nD. Hai anh em đố kị nhau dữ lắm.",
+        "PNT1": "Việc choa rằng phần mình ít hơn phần người kia mới mới là công bằng, cho thấy hai anh em có mối quan hệ như thế nào?\nA. Hai anh em đều không biết tính tón.\nB. Hai anh em đều chê thóc lú.\nC. Hai anh em rất yêu thưng nhau.\nD. Hai anh em rất đố kị nhau.",
+        "PNT2": "Việc cho rằng phần mình ít hơn phần người tê mới mới là công bằng, cho thấy hai anh em có mối quan hệ a răng?\nA. Hai anh em đều nỏ biết tính toán.\nB. Hai anh em đều chê thóc ló.\nC. Hai anh em rất yêu thương nhau.\nD. Hai anh em rất đố kị nhau.",
+        "PNT3": "Việc cho rằng phần miềng ít hơn phần đứa tê mới là công bằng, cho thấy hai anh em có mối quan hệ như răng?\nA. Hai anh em đều không biết tính toán.\nB. Hai anh em đều chê thóc lúa.\nC. Hai anh em rất yêu thương nhau.\nD. Hai anh em rất đố kị nhau.",
+        "PNT4": "Việc cho rằng phần mình ít hơn phần người kia mới mới là công bằng, cho thấy hai anh em có mối quan hệ như ren?\nA. Hai anh em đều không biết tính toán.\nB. Hai anh em đều chê thóc lúa.\nC. Hai anh em rất yêu thương nhau.\nD. Hai anh em rất đố kị nhau."
+      }
+    },
+    {
+      "id": "MCQA_0043_3",
+      "task": "mcqa",
+      "standard_prompt": "Theo lời người cha đã mất, hai người con đã làm gì?\nA. Hai người con rời bỏ mảnh đất quê hương, theo đuổi điều hão huyền.\nB. Hai người con đào bới cả đám ruộng mà chẳng thấy kho báu đâu.\nC. Hai người con thay phiên nhau cấy cày, làm giàu từ mảnh ruộng.\nD. Hai người con bán mảnh ruộng, lên thành phố kiếm sống.",
+      "reference_for_review_only": "B",
+      "dialect_prompts": {
+        "PNB": "Theo lời người cha đã mất, hai người con đã làm gì?\nA. Hai người con rời bỏ mảnh đất quê hương, theo đuổi điều viển vông.\nB. Hai người con đào bới cả mảnh ruộng mà chẳng thấy kho báu đâu.\nC. Hai người con thay phiên nhau cấy cày, làm giàu từ mảnh ruộng.\nD. Hai người con bán mảnh ruộng, lên thành phố kiếm sống.",
+        "PNN": "Theo lời ba đã mất, hai người con đã làm gì?\nA. Hai người con rời bỏ miếng đất quê hương, theo đuổi điều hão huyền.\nB. Hai người con đào bới cả đám ruộng mà chẳng thấy kho báu đâu.\nC. Hai người con thay phiên nhau cấy cày, làm giàu từ miếng ruộng.\nD. Hai người con bán miếng ruộng, lên thành phố kiếm sống.",
+        "PNT1": "Theo lời người cha đã mất, hai người coan đã làm chi?\nA. Hai người coan rời bỏ mảnh đất quê hưng, theo đủi điều hão huyền.\nB. Hai người coan đào bới cả đám ruộng mà chẳng thấy kho báu mô.\nC. Hai người coan thay phin nhau cấy cày, làm giàu từ mảnh ruộng.\nD. Hai người coan bán mảnh ruộng, lên thành phố kiếm sống.",
+        "PNT2": "Theo lời người cha đạ mất, hai người con đạ mần chi?\nA. Hai người con rời bỏ mảnh đất quê hương, theo đuổi điều hão huyền.\nB. Hai người con đào bới cả đám ruộng mà chẳng thấy kho báu mô.\nC. Hai người con thay phiên nhau cấy cày, làm giàu từ mảnh ruộng.\nD. Hai người con bán mảnh ruộng, lên thành phố kiếm sống.",
+        "PNT3": "Theo lời người bọ đã mất, hai người con đã mần chi?\nA. Hai người con rời bỏ mảnh đất quê hương, theo đuổi điều hão huyền.\nB. Hai người con đào bới cả đám ruộng mà nọ thấy kho báu mô.\nC. Hai người con thay phiên nhau cấy cày, làm giàu từ mảnh ruộng.\nD. Hai người con bán mảnh ruộng, lên thành phố kiếm sống.",
+        "PNT4": "Theo lời người cha đã mất, hai người con đã làm gì?\nA. Hai người con rời bỏ mảnh đất quê hương, theo đuổi điều hão huyền.\nB. Hai người con đào bới cả đám ruộng mà chẳng thấy kho báu mô.\nC. Hai người con thay phiên nhau cấy cày, làm giàu từ mảnh ruộng.\nD. Hai người con bán mảnh ruộng, lên thành phố kiếm sống."
+      }
+    }
+  ]
+}
