@@ -59,11 +59,13 @@ wandb/
 !/outputs/normalizer_full/
 !/outputs/normalized_direct/
 !/outputs/direct_prompting_normalized/
+!/outputs/rebuttal/
 
 # Main paper artifacts; exclude side-project figures and visual references
 /paper_artifacts/*
 !/paper_artifacts/dataset_analysis/
 !/paper_artifacts/direct_prompting/
+!/paper_artifacts/rebuttal/
 
 # Retain one normalizer notebook and the benchmark analysis/audit notebooks
 /notebooks/seas.ipynb

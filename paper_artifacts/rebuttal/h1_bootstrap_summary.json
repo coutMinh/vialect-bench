@@ -1,0 +1,41 @@
+{
+  "full": {
+    "n_rows": 24000,
+    "mean_drop_pp": 2.82,
+    "mean_drop_ci_pp": [
+      2.45,
+      3.2
+    ],
+    "harmful_flip_pct": 5.34,
+    "harmful_flip_ci_pp": [
+      5.05,
+      5.63
+    ]
+  },
+  "dialect_yes_worst": {
+    "n_rows": 9480,
+    "mean_drop_pp": 2.1,
+    "mean_drop_ci_pp": [
+      1.59,
+      2.58
+    ],
+    "harmful_flip_pct": 4.1,
+    "harmful_flip_ci_pp": [
+      3.7,
+      4.51
+    ]
+  },
+  "dialect_yes_best": {
+    "n_rows": 11770,
+    "mean_drop_pp": 2.18,
+    "mean_drop_ci_pp": [
+      1.73,
+      2.63
+    ],
+    "harmful_flip_pct": 4.15,
+    "harmful_flip_ci_pp": [
+      3.78,
+      4.49
+    ]
+  }
+}
