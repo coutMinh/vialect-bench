@@ -1,0 +1,17 @@
+task,feature,rewrites flagged,questions flagged,pairs flagged,flip% flagged,adj OR,OR 95% lo,OR 95% hi
+ER,mo_form,24,11,141,24.1,1.49,0.49,4.86
+ER,other_interrog,153,56,660,25.8,1.69,1.07,2.56
+ER,no_form,36,30,178,29.8,1.33,0.68,2.52
+ER,other_negation,74,49,393,14.5,0.81,0.49,1.32
+MCQA,mo_form,51,17,408,8.3,1.72,0.6,6.6
+MCQA,other_interrog,324,89,2868,5.6,0.84,0.41,2.38
+MCQA,no_form,27,23,241,12.4,4.0,0.78,12.49
+MCQA,other_negation,34,28,304,7.9,2.24,0.79,4.85
+NLI,mo_form,9,5,52,26.9,3.11,0.83,29.26
+NLI,other_interrog,63,22,380,21.3,2.2,1.24,4.17
+NLI,no_form,35,29,180,27.8,2.31,1.05,5.1
+NLI,other_negation,53,34,280,20.4,2.06,1.28,3.36
+QA,mo_form,66,25,368,25.8,5.29,2.28,11.0
+QA,other_interrog,223,65,938,21.2,4.91,2.91,10.34
+QA,no_form,11,9,40,12.5,0.54,0.23,1.33
+QA,other_negation,13,9,39,23.1,2.78,1.01,8.15

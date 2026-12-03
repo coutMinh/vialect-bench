@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Cross-task relative degradation. $\Delta_{\text{rel}}=\Delta/\text{Std}\times 100$. QA (F1) uses paper Table 2 values; QA (EM), MCQA, NLI, ER use the same paired predictions. Positive values indicate degradation.}
+\label{tab:rebuttal-cross-task-relative}
+\begin{tabular}{llrrrrr}
+\toprule
+Task & Metric & Standard (\%) & Mean Δ (pp) & Mean Δ\_rel (\%) & PNT3 Δ (pp) & PNT3 Δ\_rel (\%) \\
+\midrule
+QA & Token-F1 & 70.43 & 5.21 & 7.40 & 9.76 & 13.86 \\
+QA & EM & 36.20 & 2.67 & 7.37 & 3.80 & 10.50 \\
+MCQA & Accuracy & 86.60 & 2.55 & 2.94 & 4.30 & 4.97 \\
+NLI & Accuracy & 50.80 & 1.45 & 2.85 & 4.20 & 8.27 \\
+ER & Accuracy & 41.50 & 2.08 & 5.01 & 6.40 & 15.42 \\
+\bottomrule
+\end{tabular}
+\end{table}

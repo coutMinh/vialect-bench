@@ -1,0 +1,7 @@
+dialect,std-correct pairs,flips (all),flips w/ rewritten q,% wh-changed among those
+PNB,362.0,9.0,9.0,0.0
+PNN,362.0,34.0,34.0,55.9
+PNT1,362.0,45.0,45.0,93.3
+PNT2,362.0,77.0,77.0,100.0
+PNT3,362.0,84.0,84.0,100.0
+PNT4,362.0,72.0,72.0,100.0

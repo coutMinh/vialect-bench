@@ -1,0 +1,9 @@
+word pair,pairs,flips,flip%,distinct questions
+không→nỏ,47,12,25.5,8
+không→hông,50,7,14.0,12
+nào→mô,305,40,13.1,31
+gì→chi,298,20,6.7,34
+này→ni,22,4,18.2,6
+vậy→rứa,34,0,0.0,3
+tao→tau,24,8,33.3,6
+all other single-edit rewrites,2263,176,7.8,229

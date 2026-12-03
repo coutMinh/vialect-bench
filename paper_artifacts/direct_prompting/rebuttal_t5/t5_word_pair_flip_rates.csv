@@ -1,0 +1,97 @@
+pair,category,rewrites,n,flips,flip%
+nhỉ → hè,Discourse particles,6,44,14,31.8
+mẹ → mạ,Kinship/Honorific terms,5,39,11,28.2
+chứ → chơ,Connectives/Aspect markers,11,60,16,26.7
+thấy → chộ,Predicate vocabulary,5,45,12,26.7
+∅ → cấy,Function words (other),7,31,8,25.8
+mình → miềng,Pronouns,8,52,13,25.0
+thật → thiệt,Connectives/Aspect markers,17,89,21,23.6
+chứ → chớ,Discourse particles,8,34,8,23.5
+không → khung,Negation,10,56,13,23.2
+nên → bơ,Connectives/Aspect markers,7,35,8,22.9
+tao → tau,Pronouns,50,262,58,22.1
+không → nỏ,Negation,109,639,138,21.6
+giờ → chừ,Demonstratives/Deixis,8,38,8,21.1
+con → cuôn,Orthographic variant,6,30,6,20.0
+tôi → tau,Pronouns,8,56,11,19.6
+như thế nào → ra ren,Interrogatives,19,107,20,18.7
+nào → mô,Interrogatives,150,969,177,18.3
+này → ni,Demonstratives/Deixis,94,498,88,17.7
+nó → hấn,Pronouns,23,113,20,17.7
+đã → đả,Orthographic variant,19,97,17,17.5
+vậy → rứa,Demonstratives/Deixis,38,213,36,16.9
+∅ → kì,Function words (other),8,36,6,16.7
+thế nào → răng,Interrogatives,90,525,86,16.4
+nhé → nghe,Discourse particles,9,68,11,16.2
+gì → cấy chi,Interrogatives,6,37,6,16.2
+nũa → nữa,Orthographic variant,5,45,7,15.6
+đâu → mô,Interrogatives,27,215,33,15.3
+mày → mi,Pronouns,14,48,7,14.6
+thế nào → ren,Interrogatives,15,77,11,14.3
+như thế nào → răng,Interrogatives,9,71,10,14.1
+nó → hắn,Pronouns,22,114,16,14.0
+tao → ta,Pronouns,13,68,9,13.2
+sao → ren,Interrogatives,11,77,10,13.0
+xem → coi,Predicate vocabulary,26,172,22,12.8
+vào → vô,Connectives/Aspect markers,149,967,122,12.6
+tại → ở,Predicate vocabulary,20,123,15,12.2
+sao → răng,Interrogatives,53,338,40,11.8
+các → mấy,Function words (other),52,350,41,11.7
+đã → đạ,Connectives/Aspect markers,53,328,37,11.3
+những → mấy,Function words (other),41,263,29,11.0
+như thế nào → a răng,Interrogatives,28,183,20,10.9
+đó → nớ,Demonstratives/Deixis,30,183,20,10.9
+không → hông,Negation,100,606,66,10.9
+có → cúa,Orthographic variant,17,120,13,10.8
+không → chả,Negation,14,84,9,10.7
+đến → tới,Predicate vocabulary,38,276,29,10.5
+cái → kì,Function words (other),7,38,4,10.5
+nó → hén,Pronouns,5,39,4,10.3
+như thế nào → chi,Interrogatives,8,58,6,10.3
+cái → cấy,Function words (other),9,49,5,10.2
+thế → rứa,Demonstratives/Deixis,13,88,9,10.2
+gì → chi,Interrogatives,237,1611,165,10.2
+cho → chua,Predicate vocabulary,12,81,8,9.9
+như thế nào → ra sao,Interrogatives,25,146,14,9.6
+rằng → là,Connectives/Aspect markers,11,84,8,9.5
+do → tại,Connectives/Aspect markers,5,32,3,9.4
+và → với,Connectives/Aspect markers,51,337,31,9.2
+tôi → tui,Pronouns,15,109,10,9.2
+con → coan,Orthographic variant,5,44,4,9.1
+và → rồi,Connectives/Aspect markers,12,104,9,8.7
+bảo → kêu,Predicate vocabulary,8,72,6,8.3
+thế → ∅,Demonstratives/Deixis,13,74,6,8.1
+làm gì → mần chi,Interrogatives,29,214,17,7.9
+đã làm gì → đạ mần chi,Interrogatives,11,102,8,7.8
+thế nào → răn,Interrogatives,7,51,4,7.8
+chúng tôi → tụi tui,Pronouns,5,39,3,7.7
+bố → ba,Kinship/Honorific terms,28,229,17,7.4
+làm → mần,Predicate vocabulary,32,171,12,7.0
+cha → ba,Kinship/Honorific terms,7,44,3,6.8
+mẹ → má,Kinship/Honorific terms,20,148,10,6.8
+ấy → nớ,Demonstratives/Deixis,21,148,10,6.8
+việc → chuyện,Predicate vocabulary,10,60,4,6.7
+ấy → nứ,Demonstratives/Deixis,7,46,3,6.5
+vào → hồi,Connectives/Aspect markers,17,102,6,5.9
+như thế nào → ra răng,Interrogatives,10,69,4,5.8
+người → ngài,Orthographic variant,5,37,2,5.4
+vì → tại,Connectives/Aspect markers,14,112,6,5.4
+mẹ → mệ,Kinship/Honorific terms,5,37,2,5.4
+nay → ni,Demonstratives/Deixis,9,43,2,4.7
+như thế nào → sao,Interrogatives,9,64,3,4.7
+cô ấy → cổ,Pronouns,9,67,3,4.5
+khi → lúc,Connectives/Aspect markers,20,115,5,4.3
+chúng ta → tụi mình,Pronouns,6,50,2,4.0
+nữa → nửa,Orthographic variant,6,50,2,4.0
+làm gì → mằn chi,Interrogatives,11,91,3,3.3
+nói → nuối,Orthographic variant,5,39,1,2.6
+∅ → cái,Function words (other),6,39,1,2.6
+cha → bố,Kinship/Honorific terms,6,43,1,2.3
+gọi → kêu,Predicate vocabulary,11,88,2,2.3
+điều → chuyện,Predicate vocabulary,5,43,1,2.3
+gì đã → chi đạ,Interrogatives,5,43,1,2.3
+gì → cái chi,Interrogatives,5,44,1,2.3
+rơi → rớt,Predicate vocabulary,5,45,1,2.2
+ông → ổng,Pronouns,6,51,1,2.0
+rất → ∅,Predicate vocabulary,13,101,1,1.0
+nước → nác,Orthographic variant,5,47,0,0.0

@@ -60,6 +60,7 @@ wandb/
 !/outputs/normalized_direct/
 !/outputs/direct_prompting_normalized/
 !/outputs/rebuttal/
+!/outputs/annotation_quality_analysis/
 
 # Main paper artifacts; exclude side-project figures and visual references
 /paper_artifacts/*
