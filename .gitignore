@@ -59,9 +59,7 @@ wandb/
 !/outputs/normalizer_full/
 !/outputs/normalized_direct/
 !/outputs/direct_prompting_normalized/
-!/outputs/rebuttal/
-!/outputs/annotation_quality_analysis/
-!/outputs/generation_robustness/
+!/outputs/rebuttal/          # phase-1 rebuttal results, one folder per task (docs/rebuttal/README.md)
 
 # Main paper artifacts; exclude side-project figures and visual references
 /paper_artifacts/*

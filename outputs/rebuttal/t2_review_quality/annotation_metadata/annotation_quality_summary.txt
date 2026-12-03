@@ -41,5 +41,5 @@ SECTION 6 — WITHIN-ANNOTATOR CONSISTENCY
   Mean annotator confidence rate : 99.96%
 
 ========================================================================
-All CSVs saved to: outputs/annotation_quality_analysis
+All CSVs saved to: outputs\rebuttal\t2_review_quality\annotation_metadata
 Full JSON report : annotation_quality_report.json

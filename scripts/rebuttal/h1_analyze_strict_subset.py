@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """H1 (S8qy Q3): performance gaps and harmful-flip rates on the fully-passing subset.
 
-Subset definitions (from outputs/rebuttal/t2_final_review_join.csv, built on the
-finalized annotations by analyze_rebuttal_t2_quality.py):
+Subset definitions (from outputs/rebuttal/t2_review_quality/t2_final_review_join.csv, built on the
+finalized annotations by t2_analyze_review_quality.py):
   dialect_yes_worst: every available review rates dialect authenticity = YES
   dialect_yes_best : at least one review rates dialect authenticity = YES
 
@@ -12,7 +12,7 @@ standard variant and incorrect on the dialect variant of the same source case;
 drop = standard score minus dialect score on the same cases.
 
 Run from the vialect-bench root (no GPU/API needed, reads cached predictions):
-    python scripts/analyze_rebuttal_h1_subset.py
+    python scripts/rebuttal/h1_analyze_strict_subset.py
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 TASK_MAP = {"mcqa": "MCQA", "nli": "NLI", "qa": "QA", "sentiment": "SENT", "sent": "SENT"}
 MODELS = [
     ("qwen_2_5_0_5b_instruct", "Qwen2.5 0.5B"), ("qwen_2_5_3b_instruct", "Qwen2.5 3B"),
@@ -127,9 +127,9 @@ def summarize_task(frame: pd.DataFrame, label: str) -> pd.DataFrame:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--join", type=Path,
-                        default=ROOT / "outputs" / "rebuttal" / "t2_final_review_join.csv")
+                        default=ROOT / "outputs" / "rebuttal" / "t2_review_quality" / "t2_final_review_join.csv")
     parser.add_argument("--direct-dir", type=Path, default=ROOT / "outputs" / "direct_prompting")
-    parser.add_argument("--artifact-dir", type=Path, default=ROOT / "paper_artifacts" / "rebuttal")
+    parser.add_argument("--artifact-dir", type=Path, default=ROOT / "paper_artifacts" / "rebuttal" / "h1_strict_subset")
     args = parser.parse_args()
     args.artifact_dir.mkdir(parents=True, exist_ok=True)
 

@@ -61,7 +61,7 @@ Section 6 – Consistency within Annotators
   label-preservation rate and confidence rate. High within-annotator
   consistency supports overall dataset reliability.
 
-All outputs saved under outputs/annotation_quality_analysis/.
+All outputs saved under outputs/rebuttal/t2_review_quality/annotation_metadata/.
 Run from vialect_github/vialect-bench/.
 """
 
@@ -76,7 +76,7 @@ import numpy as np
 import pandas as pd
 
 DATA_PATH  = Path("data/vialectbench_finalized_6.json")
-OUT_DIR    = Path("outputs/annotation_quality_analysis")
+OUT_DIR    = Path("outputs/rebuttal/t2_review_quality/annotation_metadata")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 DIALECTS = ["PNB", "PNN", "PNT1", "PNT2", "PNT3", "PNT4"]
@@ -519,7 +519,7 @@ def main() -> None:
     print("\n" + summary)
     (OUT_DIR / "annotation_quality_summary.txt").write_text(summary + "\n", encoding="utf-8")
 
-    print(f"\nAll outputs saved to: {OUT_DIR}")
+    print(f"\nAll outputs saved to: {OUT_DIR.as_posix()}")
     for p in sorted(OUT_DIR.iterdir()):
         print(f"  {p.name}")
 

@@ -8,34 +8,34 @@ repo; chỉ bước export review là đọc Supabase (read-only). Chạy từ r
 python -m pip install -r requirements-analysis.txt   # pandas/numpy nếu chưa có
 
 # 0. Export bảng review từ Supabase (đọc .env.local của app ở thư mục cha)
-python scripts/export_rebuttal_reviews.py
+python scripts/rebuttal/t2_export_reviews.py
 
 # 1. T2 (aS43 Q2) — Table 1, agreement, subset flags
-python scripts/analyze_rebuttal_t2_quality.py
+python scripts/rebuttal/t2_analyze_review_quality.py
 
 # 2. H1 (S8qy Q3) — gaps + harmful flips trên fully-passing subset
-python scripts/analyze_rebuttal_h1_subset.py
+python scripts/rebuttal/h1_analyze_strict_subset.py
 
 # 3. T4 (78qm Q2) — thống kê rewrite (spans, tokens, chars, category × dialect)
-python scripts/analyze_rebuttal_t4_rewrite_stats.py
+python scripts/rebuttal/t4_analyze_rewrite_stats.py
 ```
 
 ## Map câu hỏi reviewer ↔ script ↔ artifact
 
 | Câu hỏi | Script | Artifact chính (`paper_artifacts/rebuttal/`) |
 | --- | --- | --- |
-| aS43 Q2 — Dataset quality, Table 1, agreement | `analyze_rebuttal_t2_quality.py` | `t2_rating_distribution.csv`, `t2_agreement.csv`, `t2_hard_examples.csv`, `t2_summary.json` |
-| S8qy Q3 — Fully-passing subset robustness | `analyze_rebuttal_h1_subset.py` (dùng join của T2) | `h1_model_summary.csv`, `h1_task_summary.csv`, `h1_bootstrap_summary.json` |
-| 78qm Q2 — Rewrite statistics | `analyze_rebuttal_t4_rewrite_stats.py` | `t4_summary_statistics.csv`, `t4_spans_distribution.csv`, `t4_by_dialect.csv`, `t4_category_by_dialect.csv` |
+| aS43 Q2 — Dataset quality, Table 1, agreement | `t2_analyze_review_quality.py` | `t2_rating_distribution.csv`, `t2_agreement.csv`, `t2_hard_examples.csv`, `t2_summary.json` |
+| S8qy Q3 — Fully-passing subset robustness | `h1_analyze_strict_subset.py` (dùng join của T2) | `h1_model_summary.csv`, `h1_task_summary.csv`, `h1_bootstrap_summary.json` |
+| 78qm Q2 — Rewrite statistics | `t4_analyze_rewrite_stats.py` | `t4_summary_statistics.csv`, `t4_spans_distribution.csv`, `t4_by_dialect.csv`, `t4_category_by_dialect.csv` |
 
-Intermediate (không phải bảng paper): `outputs/rebuttal/t2_final_review_join.csv`
-(2.400 dòng, flag subset cho từng rewrite) và `outputs/rebuttal/t4_per_sentence_changes.csv`.
+Intermediate (không phải bảng paper): `outputs/rebuttal/t2_review_quality/t2_final_review_join.csv`
+(2.400 dòng, flag subset cho từng rewrite) và `outputs/rebuttal/t4_rewrite_stats/t4_per_sentence_changes.csv`.
 
 ## Dữ liệu đầu vào
 
 | Nguồn | Vai trò |
 | --- | --- |
-| `data/rebuttal_export/*.csv` | Export read-only các bảng `annotations`, `reviews` (652 expert review), `screening_reviews` (1.877 automated checker), `adjudications` (0), `sample_assignments` (2.400) từ Supabase của platform. **Không commit** (chứa UUID annotator/reviewer và comment nội bộ); tái tạo bằng `export_rebuttal_reviews.py` |
+| `data/rebuttal_export/*.csv` | Export read-only các bảng `annotations`, `reviews` (652 expert review), `screening_reviews` (1.877 automated checker), `adjudications` (0), `sample_assignments` (2.400) từ Supabase của platform. **Không commit** (chứa UUID annotator/reviewer và comment nội bộ); tái tạo bằng `t2_export_reviews.py` |
 | `data/vialectbench_finalized_6.json` | 2.400 rewrite finalized — join review → rewrite qua `annotation_id` (fallback theo `(sample_id, annotator_id)` cho 271 dòng đã qua text-cleaning) |
 | `outputs/direct_prompting/*.jsonl` | Prediction 10 model × 2.800 dòng (có sẵn, không chạy lại inference) |
 | `outputs/finalized_6_complete_six_intrinsic_analysis/perplexity_pairwise_results.csv` | 2.400 cặp baseline/dialect (task-bearing field) cho T4 |

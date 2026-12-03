@@ -4,19 +4,19 @@ and fully-passing subset flags on the 2,400 finalized rewrites.
 
 Inputs:
   data/rebuttal_export/{annotations,reviews,screening_reviews,sample_assignments}_rows.csv
-    (produced by scripts/export_rebuttal_reviews.py; read-only Supabase export)
+    (produced by scripts/rebuttal/t2_export_reviews.py; read-only Supabase export)
   data/vialectbench_finalized_6.json — 2,400 finalized rewrites
 
 Outputs:
-  outputs/rebuttal/t2_final_review_join.csv — per (sample, dialect) review flags
-  paper_artifacts/rebuttal/t2_rating_distribution.csv
-  paper_artifacts/rebuttal/t2_agreement.csv
-  paper_artifacts/rebuttal/t2_hard_examples.csv
-  paper_artifacts/rebuttal/t2_summary.json
+  outputs/rebuttal/t2_review_quality/t2_final_review_join.csv — per (sample, dialect) review flags
+  paper_artifacts/rebuttal/t2_review_quality/t2_rating_distribution.csv
+  paper_artifacts/rebuttal/t2_review_quality/t2_agreement.csv
+  paper_artifacts/rebuttal/t2_review_quality/t2_hard_examples.csv
+  paper_artifacts/rebuttal/t2_review_quality/t2_summary.json
 
 Run from the vialect-bench root:
-    python scripts/export_rebuttal_reviews.py
-    python scripts/analyze_rebuttal_t2_quality.py
+    python scripts/rebuttal/t2_export_reviews.py
+    python scripts/rebuttal/t2_analyze_review_quality.py
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CRITERIA = ["semantic_preservation", "dialect_authenticity", "guideline_preservation"]
 RATING_ORDER = {"YES": 0, "PARTIAL": 1, "NO": 2}
 
@@ -94,8 +94,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--export-dir", type=Path, default=ROOT / "data" / "rebuttal_export")
     parser.add_argument("--finalized", type=Path, default=ROOT / "data" / "vialectbench_finalized_6.json")
-    parser.add_argument("--join-out", type=Path, default=ROOT / "outputs" / "rebuttal" / "t2_final_review_join.csv")
-    parser.add_argument("--artifact-dir", type=Path, default=ROOT / "paper_artifacts" / "rebuttal")
+    parser.add_argument("--join-out", type=Path, default=ROOT / "outputs" / "rebuttal" / "t2_review_quality" / "t2_final_review_join.csv")
+    parser.add_argument("--artifact-dir", type=Path, default=ROOT / "paper_artifacts" / "rebuttal" / "t2_review_quality")
     args = parser.parse_args()
 
     v6 = json.loads(args.finalized.read_text(encoding="utf-8"))

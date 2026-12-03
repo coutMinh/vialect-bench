@@ -15,7 +15,7 @@ Four new scripts in `scripts/` and their pre-computed outputs cover three rebutt
 
 ## Scripts and Outputs
 
-### 1. `scripts/rebuttal_qa_em_analysis.py` — Rebuttal N1
+### 1. `scripts/rebuttal/n1_qa_em_analysis.py` — Rebuttal N1
 
 **Answers:** aS43 Q3 + Q5 — "QA uses F1 while other tasks use accuracy; provide EM alongside F1."
 
@@ -23,7 +23,7 @@ Four new scripts in `scripts/` and their pre-computed outputs cover three rebutt
 - `outputs/direct_prompting/*.jsonl` — 10 model prediction files (2,800 rows each)
 - `paper_artifacts/direct_prompting/paper_table_task_dialect_performance_matrix.csv`
 
-**Outputs → `paper_artifacts/direct_prompting/rebuttal_n1/`:**
+**Outputs → `paper_artifacts/rebuttal/n1_qa_em/`:**
 | File | Contents |
 |---|---|
 | `rebuttal_table_qa_em_scores.csv` | QA Exact Match (%) per model × dialect |
@@ -36,7 +36,7 @@ Four new scripts in `scripts/` and their pre-computed outputs cover three rebutt
 
 ---
 
-### 2. `scripts/rebuttal_qa_error_taxonomy.py` — Rebuttal N2
+### 2. `scripts/rebuttal/n2_qa_error_taxonomy.py` — Rebuttal N2
 
 **Answers:** S8qy Q2 — "Separate failures in understanding the dialectal question from failures in aligning it with the Standard context."
 
@@ -46,7 +46,7 @@ Four new scripts in `scripts/` and their pre-computed outputs cover three rebutt
 - `data/vialectbench_finalized_6.json`
 - `outputs/lexical_substitution_analysis/dialectal_substitution_records.csv`
 
-**Outputs → `paper_artifacts/direct_prompting/rebuttal_n2/`:**
+**Outputs → `paper_artifacts/rebuttal/n2_qa_error_taxonomy/`:**
 | File | Contents |
 |---|---|
 | `flip_localisation.csv` | Where the wrong span falls: gold-overlap, gold-sentence, question-echo, out-of-context |
@@ -59,7 +59,7 @@ Four new scripts in `scripts/` and their pre-computed outputs cover three rebutt
 
 ---
 
-### 3. `scripts/rebuttal_linguistic_causes.py` — Rebuttal T5
+### 3. `scripts/rebuttal/t5_linguistic_causes.py` — Rebuttal T5
 
 **Answers:** aS43 Q6 — "Identify specific dialectal features that confuse LLMs."
 
@@ -68,7 +68,7 @@ Four new scripts in `scripts/` and their pre-computed outputs cover three rebutt
 - `outputs/lexical_substitution_analysis/dialectal_substitution_records.csv`
 - `data/vialectbench_finalized_6.json`
 
-**Outputs → `paper_artifacts/direct_prompting/rebuttal_t5/`:**
+**Outputs → `paper_artifacts/rebuttal/t5_linguistic_causes/`:**
 | File | Contents |
 |---|---|
 | `t1_category_flip_rate_and_adjusted_or.csv` | Adjusted odds ratio per linguistic category (logit with task + dialect + model FE) |
@@ -88,14 +88,14 @@ Four new scripts in `scripts/` and their pre-computed outputs cover three rebutt
 
 ---
 
-### 4. `scripts/lexical_annotation_quality.py` — Dataset Quality
+### 4. `scripts/rebuttal/t2_annotation_metadata_quality.py` — Dataset Quality
 
 **Purpose:** Reviewer-requested annotation quality metrics (pipeline acceptance rates, IAA proxy, label and length preservation).
 
 **Inputs (read-only):**
 - `data/vialectbench_finalized_6.json`
 
-**Outputs → `outputs/annotation_quality_analysis/`:**
+**Outputs → `outputs/rebuttal/t2_review_quality/annotation_metadata/`:**
 | File | Contents |
 |---|---|
 | `annotation_quality_report.json` | Full JSON report (all 6 sections) |
@@ -115,16 +115,16 @@ Four new scripts in `scripts/` and their pre-computed outputs cover three rebutt
 cd vialect_github/vialect-bench
 
 # N1 — QA EM + cross-task relative drop
-python scripts/rebuttal_qa_em_analysis.py
+python scripts/rebuttal/n1_qa_em_analysis.py
 
-# N2 — QA error taxonomy (depends on rebuttal_qa_em_analysis for exact_match util)
-python scripts/rebuttal_qa_error_taxonomy.py
+# N2 — QA error taxonomy (depends on n1_qa_em_analysis for exact_match util)
+python scripts/rebuttal/n2_qa_error_taxonomy.py
 
-# T5 — linguistic causes (depends on rebuttal_qa_em_analysis for exact_match util)
-python scripts/rebuttal_linguistic_causes.py
+# T5 — linguistic causes (depends on n1_qa_em_analysis for exact_match util)
+python scripts/rebuttal/t5_linguistic_causes.py
 
 # Annotation quality (independent)
-python scripts/lexical_annotation_quality.py
+python scripts/rebuttal/t2_annotation_metadata_quality.py
 ```
 
 Requirements: `pandas`, `numpy` — no model inference, all scripts read pre-computed predictions.

@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from analyze_normalizer_full import MODEL_ORDER, dialect_fields, exact, key, metric, read
+from m2_analyze_normalizer_full import MODEL_ORDER, dialect_fields, exact, key, metric, read
 
 
 CASES = {
@@ -17,7 +17,7 @@ CASES = {
 
 
 def main():
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     probe = {str(row["id"]): row for row in read(root / "data/Finalized/probe_dialects.jsonl")}
     inputs = {key(row): row for row in read(root / "outputs/normalizer_full/normalized_case_dialects.jsonl")}
     output = root / "outputs/normalizer_full/selected_case_studies.jsonl"

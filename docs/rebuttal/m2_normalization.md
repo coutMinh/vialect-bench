@@ -156,7 +156,7 @@ JSONL in `outputs/normalized_direct_prompting_full/` includes unaltered
 `raw_output`, parsed prediction, gold answer, model identity, task, case ID,
 and dialect. The nine local models additionally expose label probabilities
 where supported; GPT-4o rows contain API response metadata. No API or Hugging
-Face token is stored. `scripts/prepare_normalizer_full.py` rebuilds the
+Face token is stored. `scripts/rebuttal/m2_prepare_normalizer_full.py` rebuilds the
 normalized inputs from cached segments byte for byte; the private checkpoint
 is needed only to regenerate missing segments. The runner/config files used
 in Molab match the pinned repository sources by SHA-256 after line-ending

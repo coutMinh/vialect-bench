@@ -1,5 +1,5 @@
 """
-scripts/rebuttal_qa_em_analysis.py
+scripts/rebuttal/n1_qa_em_analysis.py
 ===================================
 Rebuttal analysis for N1 (aS43 Q3 + Q5):
   - Loads F1 scores from the existing EDA artifact CSV (not re-computed from JSONL)
@@ -21,9 +21,9 @@ Architecture
   7. Main               — orchestrates loaders → analysis → outputs
 
 Run from repo root:
-    python scripts/rebuttal_qa_em_analysis.py
+    python scripts/rebuttal/n1_qa_em_analysis.py
 
-Outputs written to paper_artifacts/direct_prompting/:
+Outputs written to paper_artifacts/rebuttal/n1_qa_em/:
     rebuttal_table_qa_em_scores.csv / .tex     (EM by model × dialect)
     rebuttal_table_qa_em_drops.csv  / .tex     (EM drop by model × dialect)
     rebuttal_table_qa_f1_drops.csv             (F1 drop by model × dialect)
@@ -52,7 +52,8 @@ import pandas as pd
 
 ROOT              = Path(".")
 DIRECT_OUTPUT_DIR = ROOT / "outputs" / "direct_prompting"
-ARTIFACT_DIR      = ROOT / "paper_artifacts" / "direct_prompting"
+INPUT_ARTIFACT_DIR = ROOT / "paper_artifacts" / "direct_prompting"  # existing EDA tables (read-only)
+ARTIFACT_DIR      = ROOT / "paper_artifacts" / "rebuttal" / "n1_qa_em"
 ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
 
 DIALECT_ORDER: list[str] = ["PNB", "PNN", "PNT1", "PNT2", "PNT3", "PNT4"]
@@ -166,7 +167,7 @@ def load_f1_from_artifact() -> pd.DataFrame:
         Columns: ['standard'] + DIALECT_ORDER
         Values : F1 scores in % (0-100 scale), float
     """
-    path = ARTIFACT_DIR / "paper_table_task_dialect_performance_matrix.csv"
+    path = INPUT_ARTIFACT_DIR / "paper_table_task_dialect_performance_matrix.csv"
     if not path.exists():
         raise FileNotFoundError(
             f"Artifact not found: {path}\n"
@@ -216,7 +217,7 @@ def load_f1_from_artifact() -> pd.DataFrame:
 def load_em_from_artifact() -> pd.DataFrame | None:
     """Load QA Exact Match scores (%) from the rebuttal EM cache CSV.
 
-    Source: paper_artifacts/direct_prompting/rebuttal_table_qa_em_scores.csv
+    Source: paper_artifacts/rebuttal/n1_qa_em/rebuttal_table_qa_em_scores.csv
             (written by a previous run of this script)
 
     Returns None if the cache file does not exist yet.
@@ -308,7 +309,7 @@ def load_task_performance_artifact() -> pd.DataFrame:
         Columns include 'Model', 'QA Standard', 'QA Dialect', 'QA Delta', etc.
         Values are on the 0-1 scale as stored in the CSV.
     """
-    path = ARTIFACT_DIR / "paper_table_task_performance_matrix.csv"
+    path = INPUT_ARTIFACT_DIR / "paper_table_task_performance_matrix.csv"
     if not path.exists():
         raise FileNotFoundError(f"Artifact not found: {path}")
     df = pd.read_csv(path)
@@ -327,7 +328,7 @@ def load_all_task_drops() -> pd.DataFrame:
         Columns: Model, Task, Std., Dialect, Drop, Harmful flip, …
         Values in % (0-100 scale) as stored.
     """
-    path = ARTIFACT_DIR / "table_direct_prompting_main.csv"
+    path = INPUT_ARTIFACT_DIR / "table_direct_prompting_main.csv"
     if not path.exists():
         raise FileNotFoundError(f"Artifact not found: {path}")
     df = pd.read_csv(path)

@@ -31,10 +31,10 @@ EDA đọc kết quả rescue mới từ `outputs/normalized_direct_prompting/`;
 cohort hard-failure, không phải inference trên đủ 2.400 rewrite. Không đổi tên hoặc
 di chuyển các thư mục cache hiện tại vì notebook/script đang đọc trực tiếp theo
 đường dẫn đó.
-Baseline full được phân tích riêng bằng `scripts/analyze_normalizer_full.py`;
+Baseline full được phân tích riêng bằng `scripts/rebuttal/m2_analyze_normalizer_full.py`;
 không trộn mẫu rescue với mẫu full khi viết số liệu rebuttal.
 Ghi chú phương pháp, text audit và case study cho Q3 nằm trong
-`docs/normalizer_full_rebuttal.md`.
+`docs/rebuttal/m2_normalization.md`.
 
 ## Những gì bỏ khỏi nhánh chia sẻ
 
@@ -63,13 +63,16 @@ của các file bị sửa, cùng diff và Git status ban đầu, nằm trong
 
 ## Nối câu hỏi reviewer với dữ liệu/code
 
+Kết quả Phase 1 (từng task, người làm, script, lệnh chạy lại, lỗ hổng) được tổng hợp ở
+[docs/rebuttal/README.md](rebuttal/README.md). Bảng dưới đây là bản đồ ban đầu lúc dọn nhánh.
+
 | Câu hỏi | Điểm bắt đầu | Giới hạn hiện tại |
 | --- | --- | --- |
 | Phân bố task/label, tiêu chí sampling, trigger density | 4 file mẫu nguồn, `selection_summary.csv`, lexicon, `src/select_samples.py`, `configs/datasets.yaml` | So sánh với toàn bộ source pool cần tải/xác định lại đúng pool và split; mẫu 100/task không thay thế pool gốc |
 | Chất lượng benchmark, authenticity, semantic preservation | Annotation v6 và notebook quality audit | Audit cấu trúc/đối chiếu không xác minh được naturalness hay meaning preservation về ngôn ngữ |
-| Table 1, agreement, fully passing subset | `scripts/export_rebuttal_reviews.py` + `scripts/analyze_rebuttal_t2_quality.py` (xem `docs/rebuttal_experiments.md`) | Rating Yes/Partial/No nằm trong Supabase của platform, phải export read-only; adjudications table trống (0 dòng) |
+| Table 1, agreement, fully passing subset | `scripts/rebuttal/t2_export_reviews.py` + `scripts/rebuttal/t2_analyze_review_quality.py` (xem `docs/rebuttal/t2_h1_t4_experiments.md`) | Rating Yes/Partial/No nằm trong Supabase của platform, phải export read-only; adjudications table trống (0 dòng) |
 | QA exact match bên cạnh F1, harmful flips, case study | Raw prediction trong `outputs/direct_prompting/`, probe và EDA | Có thể tính lại từ cache; cần xuất thêm phân tích EM/QA theo yêu cầu reviewer |
-| Rewrite density, nhóm biến đổi từ vựng, lỗi PNT2/PNT3 | `scripts/analyze_rebuttal_t4_rewrite_stats.py`, `scripts/analyze_rebuttal_h1_subset.py`, lexical records, alignment/review sheets và swap-NLL cache | NLL là tín hiệu của reference LM, không tự chứng minh nguyên nhân lỗi downstream |
+| Rewrite density, nhóm biến đổi từ vựng, lỗi PNT2/PNT3 | `scripts/rebuttal/t4_analyze_rewrite_stats.py`, `scripts/rebuttal/h1_analyze_strict_subset.py`, lexical records, alignment/review sheets và swap-NLL cache | NLL là tín hiệu của reference LM, không tự chứng minh nguyên nhân lỗi downstream |
 | Kích thước model và robustness | 3 model Qwen2.5 và các output/bảng hiện có | Có thể so sánh mô tả; không suy ra tỉ lệ dialect trong pretraining hoặc kết luận causal |
 | ViDia2Std/normalization baseline | `outputs/normalizer_full/README.md`, 10 file `outputs/normalized_direct_prompting_full/`, bảng full trong `paper_artifacts/direct_prompting/`; rescue riêng trong EDA | Baseline full dùng 2.400 rewrite × 10 model, giữ nguyên prompt/config gốc; phân tích cả gains, regressions và semantic drift |
 | Phân tích tỉnh hoặc open-ended generation | Kiểm tra metadata annotation; có thể dùng runner/prompt làm điểm xuất phát | Không coi 6 dialect group là nhãn tỉnh; benchmark hiện tại không cung cấp thí nghiệm generation robustness |
@@ -93,7 +96,7 @@ python scripts/lexical_visualize.py
 ```
 
 Ba thí nghiệm rebuttal (T2 Table 1/agreement, H1 fully-passing subset,
-T4 rewrite statistics) chạy bằng chuỗi lệnh trong `docs/rebuttal_experiments.md`;
+T4 rewrite statistics) chạy bằng chuỗi lệnh trong `docs/rebuttal/t2_h1_t4_experiments.md`;
 bước đầu cần export review từ Supabase của platform (read-only).
 
 EDA ghi lại artifact trong `paper_artifacts/`, còn lexical visualization ghi hình

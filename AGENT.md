@@ -5,6 +5,9 @@ experimental results. Most rebuttal analyses can start from cached predictions
 and NLL scores. Read this guide before selecting inputs or running a pipeline.
 The [Vietnamese rebuttal handoff](docs/rebuttal.md) maps reviewer questions to
 available evidence and records what was removed during cleanup.
+Phase-1 rebuttal experiments (M1–M3, T2, H1, T4, N1, N2, T5, H3, T6) are indexed
+in [docs/rebuttal/README.md](docs/rebuttal/README.md): one task code per script,
+output folder and note, with owners and reproduction commands.
 
 Run commands from the **repository root**, using Python 3.10 or newer:
 
@@ -35,11 +38,14 @@ outputs/
   normalizer_full/                         all 2,400 normalized inputs, exact runner cases, audit
   finalized_6_complete_six_intrinsic_analysis/  sentence-level PPL/NLL cache
   lexical_substitution_analysis/          alignment, review, swap NLL, figures
+  rebuttal/<task>_<topic>/                phase-1 rebuttal raw/intermediate results
 paper_artifacts/
   dataset_analysis/                       dataset tables and figures
   direct_prompting/                       downstream tables, figures, hard cases
+  rebuttal/<task>_<topic>/                phase-1 rebuttal tables
 notebooks/                                EDA, data audit, optional normalizer
 scripts/                                  intrinsic and lexical analysis code
+scripts/rebuttal/                         phase-1 rebuttal code, prefixed by task code
 src/                                      sampling, conversion, prompting, inference
 configs/                                  dataset and model/run configurations
 docs/                                     rebuttal handoff and snapshot manifest
@@ -247,11 +253,11 @@ single-label, `replace`-operation filter; it does not directly use `kept_in_anal
 | [scripts/lexical_visualize.py](scripts/lexical_visualize.py) | Cached `swap_nll_analysis/*.csv` | Recreates lexical PNG figures without model inference |
 | [scripts/check_rebuttal_bundle.py](scripts/check_rebuttal_bundle.py) | Manifest, data and cached results | Integrity and coverage checks, no model/API calls |
 | [notebooks/ViDia2std_Normalizer.ipynb](notebooks/ViDia2std_Normalizer.ipynb) | External ViDia2Std data / model paths | Optional normalization research; separate environment and machine-specific paths need configuration |
-| [scripts/prepare_normalizer_full.py](scripts/prepare_normalizer_full.py) | Frozen probe, cached segment outputs or pinned private checkpoint | Recreates all 2,400 normalized inputs and the exact 400-case runner file |
-| [scripts/run_normalizer_full_predictions.py](scripts/run_normalizer_full_predictions.py) | Normalized runner cases and original direct-prompting configs | Runs the 10 original model runners with only dialect text replaced |
-| [scripts/analyze_normalizer_full.py](scripts/analyze_normalizer_full.py) | Full normalized outputs and original direct outputs | Paired model/task/dialect tables, case-level outcomes and clustered uncertainty |
-| [scripts/export_normalizer_case_studies.py](scripts/export_normalizer_case_studies.py) | Full normalized inputs and both sets of raw outputs | Five inspectable Q3 success/failure cases across all ten models |
-| [scripts/write_normalizer_full_manifest.py](scripts/write_normalizer_full_manifest.py) | Completed full inputs, outputs, runners and configs | Validates coverage and writes checksums for the new run |
+| [scripts/rebuttal/m2_prepare_normalizer_full.py](scripts/rebuttal/m2_prepare_normalizer_full.py) | Frozen probe, cached segment outputs or pinned private checkpoint | Recreates all 2,400 normalized inputs and the exact 400-case runner file |
+| [scripts/rebuttal/m2_run_normalizer_full_predictions.py](scripts/rebuttal/m2_run_normalizer_full_predictions.py) | Normalized runner cases and original direct-prompting configs | Runs the 10 original model runners with only dialect text replaced |
+| [scripts/rebuttal/m2_analyze_normalizer_full.py](scripts/rebuttal/m2_analyze_normalizer_full.py) | Full normalized outputs and original direct outputs | Paired model/task/dialect tables, case-level outcomes and clustered uncertainty |
+| [scripts/rebuttal/m2_export_normalizer_case_studies.py](scripts/rebuttal/m2_export_normalizer_case_studies.py) | Full normalized inputs and both sets of raw outputs | Five inspectable Q3 success/failure cases across all ten models |
+| [scripts/rebuttal/m2_write_normalizer_full_manifest.py](scripts/rebuttal/m2_write_normalizer_full_manifest.py) | Completed full inputs, outputs, runners and configs | Validates coverage and writes checksums for the new run |
 
 Most `scripts/` paths are relative to the working directory. Keep running from
 the repo root. EDA's model order/labels and coverage expectations explicitly list
@@ -277,7 +283,7 @@ dataset composition/coverage plus existing PPL figures.
 | `paper_table_preserved_correct_confidence_drop` | Confidence erosion on still-correct cases |
 | `normalizer_hard_cases.csv`, `normalizer_hard_cases.jsonl` | Selected cases/text for normalization follow-up |
 | `paper_table_normalizer_rescue_probe` | Hard-case counts and measured normalized performance/rescue for all 10 models |
-| `paper_table_normalizer_full*` | Full 2,400-variant normalization baseline and task/dialect breakdown; generated by `scripts/analyze_normalizer_full.py` |
+| `paper_table_normalizer_full*` | Full 2,400-variant normalization baseline and task/dialect breakdown; generated by `scripts/rebuttal/m2_analyze_normalizer_full.py` |
 
 Table stems usually have CSV and TeX versions; figures have PNG and PDF versions
 with corresponding descriptive names. These are derived exports; use underlying
@@ -359,14 +365,15 @@ for analyzing this frozen benchmark.
   541 unique inputs and 753 model rows. EDA checks the rescue directory first,
   then `outputs/normalized_direct/` and `outputs/direct_prompting_normalized/`.
 - **Review ratings:** annotation v6 has review metadata but lacks the complete
-  per-reviewer Yes/Partial/No ratings and adjudication history needed to reproduce
-  paper Table 1, reviewer agreement or a fully passing subset.
+  per-reviewer Yes/Partial/No ratings. T2 recovers them from a read-only platform
+  export (`scripts/rebuttal/t2_export_reviews.py`, not committed); its per-rewrite
+  join `outputs/rebuttal/t2_review_quality/t2_final_review_join.csv` is committed.
 - **Source description:** the manuscript names VIMQA for MCQA, while the checked
   source file/config records `uitnlp/vimmrc2.0`. Flag this for the authors rather
   than silently changing provenance.
-- **Available evidence:** full original sampling pools, province-level dialect
-  labels and open-ended generation experiments are not supplied as dedicated
-  benchmark resources here. Do not infer these from existing aggregate scores.
+- **Available evidence:** full original sampling pools and province-level dialect
+  labels are not supplied here; the open-ended generation probe (H3) has results
+  in `outputs/rebuttal/h3_generation/` but no committed runner. Do not infer these from existing aggregate scores.
 - **Local archive:** `.local/rebuttal-cleanup/legacy/` contains removed projects
   only on the cleanup machine. It is ignored, absent from a fresh clone, and not
   a dependency of the current pipeline. Older tracked files remain in `main` history.

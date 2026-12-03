@@ -2,7 +2,7 @@
 
 ## Why we ran two experiments
 
-The reviewer asks whether a model prompted in PNT3 (or another dialect) **replies in that dialect**, beyond getting the task answer right. The [agent guide](../AGENT.md) and [rebuttal handoff](rebuttal.md) describe the original benchmark as an answer-correctness evaluation; they record no open-ended generation experiment.
+The reviewer asks whether a model prompted in PNT3 (or another dialect) **replies in that dialect**, beyond getting the task answer right. The [agent guide](../../AGENT.md) and [rebuttal handoff](../rebuttal.md) describe the original benchmark as an answer-correctness evaluation; they record no open-ended generation experiment.
 
 We first tested the primary researcher’s suggested guided-explanation approach, as relayed in our working discussion. It keeps the sentiment-label task and asks for a short explanation. Because most of that prompt is in standard Vietnamese, we then ran a separate experiment requested by the collaborator: send only the finalized dialect rewrite and inspect the free-form reply. The written handoff does not itself record the primary researcher’s suggestion.
 
@@ -34,4 +34,4 @@ Both runs used finalized annotator/reviewer rewrites. Their sampled generations 
 
 For the rebuttal, show two or three **paired prompts and replies** as qualitative evidence. Label standard Vietnamese, partial dialect wording, and copied input separately. Keep correctness results from the original evaluation in a separate sentence. A quantitative generation claim would require dialect-competent ratings on a defined sample and a common output limit.
 
-The companion [result bundle](../outputs/generation_robustness/README.md) includes both experiments’ raw replies, the exact 12-case prompt manifest, the full open-generation review sheet, and the 30 inspected examples. The live Marimo notebook and scratch runner remain local; this bundle lets the primary researcher inspect the results but does not provide a one-command inference rerun.
+The companion [result bundle](../../outputs/rebuttal/h3_generation/README.md) includes both experiments’ raw replies, the exact 12-case prompt manifest, the full open-generation review sheet, and the 30 inspected examples. The live Marimo notebook and scratch runner remain local; this bundle lets the primary researcher inspect the results but does not provide a one-command inference rerun.

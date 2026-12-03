@@ -4,7 +4,7 @@ Uses the repository's unchanged prompts/parser, greedy generation, native chat
 formatting where supplied by the tokenizer, FP16, and actual left-padded batches.
 Generation does not collect label probabilities. The optional candidate-scoring
 mode runs a separate three-task diagnostic with identical raw prompts for both
-checkpoints. Run analysis separately with analyze_base_instruct_rebuttal.py.
+checkpoints. Run analysis separately with m1_analyze_base_instruct.py.
 Requires torch, transformers, numpy, and an appropriate CUDA environment.
 """
 import argparse
