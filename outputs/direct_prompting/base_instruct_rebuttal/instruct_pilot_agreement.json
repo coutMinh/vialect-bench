@@ -1,0 +1,22 @@
+[
+  {
+    "task": "sentiment",
+    "identical_predictions": 14,
+    "n": 14
+  },
+  {
+    "task": "nli",
+    "identical_predictions": 14,
+    "n": 14
+  },
+  {
+    "task": "qa",
+    "identical_predictions": 14,
+    "n": 14
+  },
+  {
+    "task": "mcqa",
+    "identical_predictions": 14,
+    "n": 14
+  }
+]

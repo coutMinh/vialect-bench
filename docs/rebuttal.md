@@ -148,3 +148,40 @@ Sau khi nhánh đã commit, thành viên có thể tạo nhánh riêng từ `reb
 Token Hugging Face từng ghi trực tiếp trong notebook đã được thay bằng biến môi
 trường và notebook outputs đã được xóa. Nếu token đó vẫn còn hiệu lực, chủ token
 cần thu hồi/đổi token vì bản cũ có thể vẫn nằm trong lịch sử `main`.
+
+## Draft rebuttal responses: three consolidated parts
+
+The three responses below consolidate the overlapping reviewer prompts: Part 1 covers novelty and rewrite naturalness/bias; Part 2 covers model size and training factors; Part 3 covers task composition, selection procedure, and the full-pool comparison.
+
+### Part 1 — Benchmark contribution, rewrite naturalness, and sampling bias
+
+We agree that this work does not introduce a new annotation algorithm or evaluation metric. Its main contribution is VialectBench, a controlled benchmark for measuring Vietnamese dialect robustness: 400 labeled source instances across four tasks, each paired with six human-authored regional rewrites. The matched design lets us compare model behavior while keeping task evidence and gold labels fixed. We will clarify that our contribution is the benchmark, its controlled evaluation setup, and the empirical evidence it provides.
+
+The dialect variants are controlled rewrites, not spontaneous utterances collected from real users. Annotators were recruited from the target regions and self-identified as native speakers or long-term residents. The dialect lexicon guided source selection and enrichment; it did not automatically generate the rewrites. We will state this scope clearly and describe VialectBench as a targeted stress test.
+
+We cannot quantify how lexicon enrichment changes results on naturally occurring user input because we have no in-the-wild or non-enriched comparison set. Pairing each rewrite with its Standard Vietnamese source controls task evidence and labels, but the measured performance changes apply to the selected examples and do not estimate real-world prevalence. The paper reports semantic-preservation outcomes of 72.1% Yes, 21.4% Partial, and 6.5% No; we will avoid implying that every rewrite is perfectly equivalent. The observed patterns support brittleness on this benchmark, but do not establish its magnitude in everyday traffic.
+
+### Part 2 — Model size, pretraining composition, and instruction tuning
+
+Without new experiments, the three Qwen2.5-Instruct sizes show a modest descriptive trend. The equal-weight mean of their four task-specific Standard-minus-dialect gaps is approximately 4.6 percentage points for 0.5B, 4.4 for 3B, and 2.7 for 7B. This trend varies by task: the NLI gap grows from 0 to 0.7 to 2.8 points, while the MCQA and QA gaps decrease with size. Since the task metrics are heterogeneous, this average is descriptive rather than causal. All evaluated models are instruction-tuned; the available results contain neither matched base-model controls nor comparable estimates of dialect data in pretraining. We therefore cannot isolate the effects of model size, pretraining composition, or instruction tuning.
+
+### Part 3 — Task composition, sampling procedure, and source-pool comparison
+
+We selected 100 source instances per task from the configured training splits. The selector uses tridm/UIT-VSMEC sentences for emotion, uitnlp/ViANLI premise–hypothesis pairs for NLI, taidng/UIT-ViQuAD2.0 questions for QA, and uitnlp/vimmrc2.0 questions for MCQA. For emotion, source candidates must contain at least five tokens and exclude vulgar terms and emoji. NLI has no additional task-specific validity filter. QA candidates must be answerable, have a 6–25-token question and at least one answer, with every answer at most 12 tokens. MCQA candidates must have grade ≤3, contain no excluded-topic keyword in the title, article, or questions, have an article of at least 30 tokens and a question of at least five tokens, and include four options with a valid A–D answer.
+
+For every task, lexicon eligibility then requires more than seven tokens and at least one matched lexicon category. Eligible items are ranked by category count, matched-trigger count, and input length; the selector sets balanced label quotas where class-pool sizes allow. MCQA is capped at two questions per topic.
+
+| Task | Task-filtered / lexicon-eligible / selected | Selected label counts | Mean input length (tokens) | Lexicon matches per 100 tokens |
+| --- | ---: | --- | ---: | ---: |
+| Emotion | 2,788 / 1,969 / 100 | Anger 15; Disgust 15; five other classes 14 each | 28.5 | 27.5 |
+| NLI | 8,012 / 6,650 / 100 | Contradiction 34; Entailment 33; Neutral 33 | 50.4 | 14.0 |
+| QA | 13,426 / 11,240 / 100 | Answerable 100 | 20.3 | 26.0 |
+| MCQA | 447 / 391 / 100 | A, B, C, D: 25 each | 14.9 | 27.2 |
+
+Input length is measured over the selected source fields (sentence; premise plus hypothesis; question; question, respectively). Lexicon matches are deduplicated entries rather than counts of every surface occurrence. The archived bundle does not contain the complete original source pools, so we cannot calculate selected-versus-full-pool differences in label, length, or trigger density from the available files.
+
+
+### Author checks before submission
+
+- Resolve the MCQA provenance discrepancy: the manuscript names VIMQA, while the checked configuration and selected rows identify uitnlp/vimmrc2.0. Update the source name in the response and paper after confirming which dataset was used.
+- The shared annotation snapshot lacks complete per-reviewer ratings and adjudication history. The semantic-preservation percentages above are reported in the manuscript; do not claim that reviewer-level outcomes or a fully passing subset were independently reproduced from the shared files.

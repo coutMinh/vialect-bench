@@ -1,0 +1,32 @@
+{
+  "model_id": "Qwen/Qwen2.5-3B",
+  "revision": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+  "dtype": "torch.float16",
+  "batch_size": 64,
+  "elapsed_seconds": 49.09284746599997,
+  "records": 2100,
+  "candidate_sequences": 9800,
+  "protocol": "Same unwrapped direct prompt for base and Instruct. Rank complete JSON label candidates by mean conditional token log-probability, matching the repository candidate-normalization convention.",
+  "reference_checks": [
+    {
+      "task": "sentiment",
+      "reference": -2.0087406158447267,
+      "batched": -2.0080427169799804,
+      "absolute_error": 0.0006978988647463602
+    },
+    {
+      "task": "nli",
+      "reference": -1.3172529220581055,
+      "batched": -1.3150320053100586,
+      "absolute_error": 0.0022209167480469194
+    },
+    {
+      "task": "mcqa",
+      "reference": -1.9054952621459962,
+      "batched": -1.9056594848632813,
+      "absolute_error": 0.00016422271728511184
+    }
+  ],
+  "torch": "2.11.0+cu130",
+  "transformers": "5.14.1"
+}

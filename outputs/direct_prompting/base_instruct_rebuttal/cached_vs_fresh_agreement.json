@@ -1,0 +1,119 @@
+[
+  {
+    "size": "3b",
+    "task": "sentiment",
+    "n": 700,
+    "identical_prediction_n": 695,
+    "changed_keys": [
+      [
+        "SENT_1915",
+        "PNT2"
+      ],
+      [
+        "SENT_1192",
+        "PNN"
+      ],
+      [
+        "SENT_0814",
+        "PNB"
+      ],
+      [
+        "SENT_3243",
+        "PNB"
+      ],
+      [
+        "SENT_4733",
+        "PNN"
+      ]
+    ]
+  },
+  {
+    "size": "3b",
+    "task": "nli",
+    "n": 700,
+    "identical_prediction_n": 700,
+    "changed_keys": []
+  },
+  {
+    "size": "3b",
+    "task": "qa",
+    "n": 700,
+    "identical_prediction_n": 698,
+    "changed_keys": [
+      [
+        "QA_3368",
+        "PNN"
+      ],
+      [
+        "QA_4833",
+        "PNN"
+      ]
+    ]
+  },
+  {
+    "size": "3b",
+    "task": "mcqa",
+    "n": 700,
+    "identical_prediction_n": 700,
+    "changed_keys": []
+  },
+  {
+    "size": "7b",
+    "task": "sentiment",
+    "n": 700,
+    "identical_prediction_n": 699,
+    "changed_keys": [
+      [
+        "SENT_5421",
+        "PNN"
+      ]
+    ]
+  },
+  {
+    "size": "7b",
+    "task": "nli",
+    "n": 700,
+    "identical_prediction_n": 698,
+    "changed_keys": [
+      [
+        "NLI_3108",
+        "PNN"
+      ],
+      [
+        "NLI_3108",
+        "PNT4"
+      ]
+    ]
+  },
+  {
+    "size": "7b",
+    "task": "qa",
+    "n": 700,
+    "identical_prediction_n": 696,
+    "changed_keys": [
+      [
+        "QA_12099",
+        "standard"
+      ],
+      [
+        "QA_12099",
+        "PNT1"
+      ],
+      [
+        "QA_12099",
+        "PNB"
+      ],
+      [
+        "QA_4833",
+        "standard"
+      ]
+    ]
+  },
+  {
+    "size": "7b",
+    "task": "mcqa",
+    "n": 700,
+    "identical_prediction_n": 700,
+    "changed_keys": []
+  }
+]

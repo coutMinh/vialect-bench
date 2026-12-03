@@ -1,0 +1,22 @@
+{
+  "pairs": [
+    [
+      "rebuttal_base_instruct/qwen_2_5_3b_base_candidate_scoring.jsonl",
+      "rebuttal_base_instruct/qwen_2_5_3b_instruct_candidate_scoring.jsonl"
+    ],
+    [
+      "rebuttal_base_instruct/qwen_2_5_7b_base_candidate_scoring.jsonl",
+      "rebuttal_base_instruct/qwen_2_5_7b_instruct_candidate_scoring.jsonl"
+    ]
+  ],
+  "bootstrap_samples": 5000,
+  "bootstrap_seed": 20261029,
+  "bootstrap_unit": "source case within task, paired between checkpoints, six dialects retained",
+  "protocol": "Identical plain direct prompt for base and Instruct; mean conditional token log-probability of complete JSON label candidates.",
+  "coverage_per_checkpoint": {
+    "source_cases": 300,
+    "standard": 300,
+    "dialect": 1800
+  },
+  "interpretation": "Classification diagnostic separating generation/format compliance from candidate ranking; differs from the main native-interface generation protocol."
+}

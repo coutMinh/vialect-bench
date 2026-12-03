@@ -1,0 +1,40 @@
+{
+  "dataset": "/marimo/vialectbench_rebuttal/data/Finalized/probe_dialects.jsonl",
+  "dataset_sha256": "8e1bf191416d99e14418ea6451815303eb527a5b0c9f2b54e468d8fcc0057501",
+  "sources": [
+    {
+      "role": "Base",
+      "path": "rebuttal_base_instruct/qwen_2_5_3b_base.jsonl",
+      "model_id": "Qwen/Qwen2.5-3B",
+      "normalized_sha256": "651a3ae111e8d4f33b0dab663ecbcc7e77ebd3a273c2358bd2dc1b675f29cead"
+    },
+    {
+      "role": "Instruct",
+      "path": "rebuttal_base_instruct/qwen_2_5_3b_instruct_fresh.jsonl",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "normalized_sha256": "e180bbae511228c80aeb02364ab5200417e3e48a5ce5253f632454d51e02c41a"
+    },
+    {
+      "role": "Base",
+      "path": "rebuttal_base_instruct/qwen_2_5_7b_base.jsonl",
+      "model_id": "Qwen/Qwen2.5-7B",
+      "normalized_sha256": "af4d1ee97ed07329b44b45522148de2664b0d532f758dd2ce20172a6553dc53f"
+    },
+    {
+      "role": "Instruct",
+      "path": "rebuttal_base_instruct/qwen_2_5_7b_instruct_fresh.jsonl",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "normalized_sha256": "80528093bbefb1f94c305db2cff0893b4de16b5df1379c888f2661ec23f93cb1"
+    }
+  ],
+  "bootstrap_samples": 5000,
+  "bootstrap_seed": 20261029,
+  "bootstrap_unit": "source case within task, paired between models; all six dialects retained",
+  "units": "percent scores and percentage-point drops; QA uses best-reference token F1",
+  "caveats": [
+    "Generation applies tokenizer-provided chat templates to both base and Instruct; their default system messages differ. The separate classification diagnostic uses identical raw prompts.",
+    "Measures checkpoint-level post-training differences, not isolated SFT effects.",
+    "Small gaps can reflect poor standard performance or output compliance.",
+    "Cached runs may differ in numerical/software settings; inspect pilot agreement."
+  ]
+}
