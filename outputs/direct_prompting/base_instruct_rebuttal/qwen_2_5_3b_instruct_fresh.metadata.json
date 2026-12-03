@@ -1,0 +1,26 @@
+{
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "tokenizer_revision": null,
+  "dtype": "torch.float16",
+  "attention": "sdpa",
+  "max_new_tokens": 48,
+  "do_sample": false,
+  "batch_size": 16,
+  "prompt_strategy": "direct",
+  "interface": "native_chat",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.14.1",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "python": "3.13.11",
+  "started_at_utc": "2026-10-29T14:15:24.134696+00:00",
+  "input_tokens_min_max": [
+    108,
+    654
+  ],
+  "data_sha256": "8e1bf191416d99e14418ea6451815303eb527a5b0c9f2b54e468d8fcc0057501",
+  "resumed_rows": 0,
+  "new_rows": 2800,
+  "elapsed_seconds": 50.979240128000015,
+  "finished_at_utc": "2026-10-29T14:16:15.116453+00:00"
+}
