@@ -61,6 +61,7 @@ wandb/
 !/outputs/direct_prompting_normalized/
 !/outputs/rebuttal/
 !/outputs/annotation_quality_analysis/
+!/outputs/generation_robustness/
 
 # Main paper artifacts; exclude side-project figures and visual references
 /paper_artifacts/*
