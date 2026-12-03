@@ -1,0 +1,45 @@
+========================================================================
+VialectBench Annotation Quality Report
+========================================================================
+
+SECTION 1 — PIPELINE ACCEPTANCE & REVIEW RATES
+  Total rewrite rows             : 2118
+  Auto-pass (no human review)    : 1536  (72.52%)
+  Dual-review pass               : 60  (2.83%)
+  Expert-review pass             : 522  (24.65%)
+  Human-reviewed (any)           : 582  (27.48%)
+
+SECTION 2 — ANNOTATOR STATISTICS
+  Total annotators               : 34
+  Annotators per dialect         : {'PNB': 6, 'PNN': 4, 'PNT1': 4, 'PNT2': 6, 'PNT3': 8, 'PNT4': 6}
+  Mean samples per annotator     : 62.3 ± 47.7
+  Range                          : [1, 226]
+  Overall high-confidence rate   : 99.91%
+
+SECTION 3 — LABEL PRESERVATION (Meaning-Preservation Proxy)
+  Overall label-preservation rate: 100.00%
+  Cross-dialect label consistency: 100.00%
+  By task: {'MCQA': 1.0, 'NLI': 1.0, 'QA': 1.0, 'SENT': 1.0}
+  By dialect: {'PNB': 1.0, 'PNN': 1.0, 'PNT1': 1.0, 'PNT2': 1.0, 'PNT3': 1.0, 'PNT4': 1.0}
+
+SECTION 4 — LENGTH PRESERVATION
+  Length ratio (dialect/standard): mean=0.9903,  std=0.0449,  median=1.0000
+  Range: [0.5738, 2.1250]
+
+SECTION 5 — IAA PROXY (Qualification Stage)
+  Qualification source instances : 78
+  Multi-annotator sources (>=2)  : 64
+  Fleiss' kappa (label pres.)    : 1.0  (perfect agreement (all annotators agree; kappa = 1.0 by convention))
+  % perfect cross-annot agreement: 100.0%
+  Qualification label-pres. rate : 100.0%
+  Note: Fleiss kappa computed over binary label-preservation decisions across annotators on the same qualification source instance (different dialects, different annotators). This is a CROSS-DIALECT agreement proxy, not same-dialect IAA.
+
+SECTION 6 — WITHIN-ANNOTATOR CONSISTENCY
+  Annotators with >=5 samples    : 31
+  Mean label-preservation rate   : 100.00% ± 0.00%
+  Worst-case label-pres. rate    : 100.00%
+  Mean annotator confidence rate : 99.96%
+
+========================================================================
+All CSVs saved to: outputs/annotation_quality_analysis
+Full JSON report : annotation_quality_report.json

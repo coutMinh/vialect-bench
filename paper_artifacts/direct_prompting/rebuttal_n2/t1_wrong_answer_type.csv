@@ -1,0 +1,5 @@
+wrong-answer type,n,%,reading
+boundary_near_miss,196,61.1,"gold region found -> alignment OK, boundary error"
+right_sentence_wrong_span,54,16.8,"evidence sentence found -> alignment OK, wrong constituent"
+ungrounded,48,15.0,span absent from passage and question
+echoes_question,23,7.2,answer copied from the dialectal question -> question not parsed

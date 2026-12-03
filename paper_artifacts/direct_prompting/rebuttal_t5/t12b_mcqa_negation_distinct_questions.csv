@@ -1,0 +1,10 @@
+set,bucket,pairs,flips,flip%,distinct questions,questions with >=1 flip
+all,stem negated,125,22,17.6,8.0,4.0
+all,stem not negated,420,32,7.6,22.0,12.0
+all,both,545,54,9.9,30.0,16.0
+excluding MCQA_0123_6,stem negated,104,4,3.8,7.0,3.0
+excluding MCQA_0123_6,stem not negated,420,32,7.6,22.0,12.0
+excluding MCQA_0123_6,both,524,36,6.9,29.0,15.0
+MCQA all rewrites,-,4422,244,5.5,99.0,62.0
+MCQA all rewrites excl. MCQA_0123_6,-,4387,224,5.1,98.0,61.0
+MCQA negation adj OR excl. MCQA_0123_6,-,4387,224,1.66,0.63,3.32

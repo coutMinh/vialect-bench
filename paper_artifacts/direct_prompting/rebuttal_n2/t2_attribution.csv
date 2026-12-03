@@ -1,0 +1,5 @@
+primary cause,n,%
+A: interrogative not understood,247,76.9
+A+B ambiguous (wh + anchor both rewritten),47,14.6
+Other (no wh/anchor change),21,6.5
+"B-candidate, but gold region found",6,1.9

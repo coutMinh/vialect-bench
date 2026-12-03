@@ -1,0 +1,5 @@
+interrogative rewritten,content anchor rewritten,n pairs,flips,P(flip) %
+True,True,179,47,26.3
+True,False,1128,247,21.9
+False,True,78,6,7.7
+False,False,333,21,6.3

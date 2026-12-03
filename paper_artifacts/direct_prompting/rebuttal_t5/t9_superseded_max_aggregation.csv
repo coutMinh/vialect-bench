@@ -1,0 +1,10 @@
+form,compared with,"matched (model,question)",distinct questions,models where form is worse,error% with form,error% comparison,only form wrong,only comparison wrong,sign-test p
+không → nỏ,không → hông,432,71,10/10,22.2,12.3,62,19,0.0
+không → nỏ,'không' left unchanged,529,89,8/10,21.6,14.7,67,31,0.0004
+không → hông,'không' left unchanged,588,95,1/10,10.9,16.2,33,64,0.0022
+nào → mô,'nào' left unchanged,327,51,10/10,25.1,8.6,64,10,0.0
+thế nào → răng,'thế nào' left unchanged,245,35,6/10,10.2,8.2,10,5,0.3018
+gì → chi,'gì' left unchanged,630,91,9/10,14.8,8.9,56,19,0.0
+này → ni,'này' left unchanged,211,40,6/10,28.0,24.6,24,17,0.3489
+vậy → rứa,'vậy' left unchanged,88,17,6/10,23.9,15.9,10,3,0.0923
+tao → tau,'tao' left unchanged,103,20,4/10,28.2,22.3,13,7,0.2632

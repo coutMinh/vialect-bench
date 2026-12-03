@@ -1,0 +1,6 @@
+Task,Metric,Standard (%),Mean Δ (pp),Mean Δ_rel (%),PNT3 Δ (pp),PNT3 Δ_rel (%)
+QA,Token-F1,70.43,5.21,7.397,9.76,13.858
+QA,EM,36.2,2.667,7.366,3.8,10.497
+MCQA,Accuracy,86.6,2.55,2.945,4.3,4.965
+NLI,Accuracy,50.8,1.45,2.854,4.2,8.268
+ER,Accuracy,41.5,2.08,5.012,6.4,15.422

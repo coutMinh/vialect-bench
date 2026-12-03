@@ -1,0 +1,3 @@
+group,n,% with interrogative rewritten,% with lexical anchor rewritten,mean d_overlap (q-passage)
+harmful flips,321,91.6,16.5,0.044
+preserved-correct pairs,1397,72.5,14.6,0.044

@@ -1,0 +1,71 @@
+{
+  "section1_pipeline": {
+    "total_rewrite_rows": 2118,
+    "auto_pass_n": 1536,
+    "auto_pass_pct": 72.52,
+    "dual_review_pass_n": 60,
+    "dual_review_pass_pct": 2.83,
+    "expert_review_pass_n": 522,
+    "expert_review_pass_pct": 24.65,
+    "human_reviewed_n": 582,
+    "human_reviewed_pct": 27.48
+  },
+  "section2_annotators": {
+    "total_annotators": 34,
+    "annotators_per_dialect": {
+      "PNB": 6,
+      "PNN": 4,
+      "PNT1": 4,
+      "PNT2": 6,
+      "PNT3": 8,
+      "PNT4": 6
+    },
+    "mean_samples_per_annotator": 62.3,
+    "std_samples_per_annotator": 47.7,
+    "min_samples_per_annotator": 1,
+    "max_samples_per_annotator": 226,
+    "overall_high_confidence_pct": 99.91
+  },
+  "section3_label_preservation": {
+    "label_preservation_rate": 1.0,
+    "cross_dialect_label_consistency": 1.0,
+    "by_task": {
+      "MCQA": 1.0,
+      "NLI": 1.0,
+      "QA": 1.0,
+      "SENT": 1.0
+    },
+    "by_dialect": {
+      "PNB": 1.0,
+      "PNN": 1.0,
+      "PNT1": 1.0,
+      "PNT2": 1.0,
+      "PNT3": 1.0,
+      "PNT4": 1.0
+    }
+  },
+  "section4_length": {
+    "length_ratio_mean": 0.9903,
+    "length_ratio_std": 0.0449,
+    "length_ratio_min": 0.5738,
+    "length_ratio_max": 2.125,
+    "length_ratio_median": 1.0
+  },
+  "section5_iaa_proxy": {
+    "n_qualification_items": 282,
+    "n_qualification_source_instances": 78,
+    "n_multi_annotator_sources": 64,
+    "fleiss_kappa_label_preservation": 1.0,
+    "fleiss_kappa_note": "perfect agreement (all annotators agree; kappa = 1.0 by convention)",
+    "pct_perfect_agreement_on_source": 100.0,
+    "overall_qualification_label_preservation_pct": 100.0,
+    "note": "Fleiss kappa computed over binary label-preservation decisions across annotators on the same qualification source instance (different dialects, different annotators). This is a CROSS-DIALECT agreement proxy, not same-dialect IAA."
+  },
+  "section6_consistency": {
+    "annotators_with_5plus_samples": 31,
+    "mean_label_preservation_rate": 1.0,
+    "std_label_preservation_rate": 0.0,
+    "min_label_preservation_rate": 1.0,
+    "mean_confidence_rate": 0.9996
+  }
+}
