@@ -1,5 +1,5 @@
 """
-scripts/rebuttal_qa_error_taxonomy.py
+scripts/rebuttal/n2_qa_error_taxonomy.py
 =====================================
 Rebuttal analysis for N2 (S8qy Q2): separate "failed to understand the dialectal
 question" (Type A) from "failed to align the question with the Standard context"
@@ -23,8 +23,8 @@ Design (why not just "0 empty predictions"):
      to the Standard one must never flip (greedy decoding).
 
 Run from vialect-bench/ :
-    python scripts/rebuttal_qa_error_taxonomy.py
-Outputs -> paper_artifacts/direct_prompting/rebuttal_n2/
+    python scripts/rebuttal/n2_qa_error_taxonomy.py
+Outputs -> paper_artifacts/rebuttal/n2_qa_error_taxonomy/
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rebuttal_qa_em_analysis import (  # noqa: E402  (reuse the exact paper metrics)
+from n1_qa_em_analysis import (  # noqa: E402  (reuse the exact paper metrics)
     DIALECT_ORDER, EXPECTED_MODELS, MODEL_LABELS, exact_match, normalize_answer, token_f1,
 )
 
@@ -48,7 +48,7 @@ ROOT = Path(".")
 PROBE_PATH = ROOT / "data" / "Finalized" / "probe_dialects.jsonl"
 FINAL_PATH = ROOT / "data" / "vialectbench_finalized_6.json"
 PRED_DIR = ROOT / "outputs" / "direct_prompting"
-OUT_DIR = ROOT / "paper_artifacts" / "direct_prompting" / "rebuttal_n2"
+OUT_DIR = ROOT / "paper_artifacts" / "rebuttal" / "n2_qa_error_taxonomy"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ── Lexicons ────────────────────────────────────────────────────────────────

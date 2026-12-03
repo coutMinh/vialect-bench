@@ -45,7 +45,7 @@ normalized inputs still match the finalized probe and direct-prompting snapshot,
 run from the repository root:
 
 ```bash
-python scripts/prepare_normalizer_rescue.py \
+python scripts/rebuttal/m2_prepare_normalizer_rescue.py \
   --output-dir outputs/normalizer_rescue \
   --normalized-rows outputs/normalizer_rescue/normalized_case_dialects.jsonl
 ```

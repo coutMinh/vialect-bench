@@ -34,16 +34,16 @@ Validation: the original 119-file frozen bundle passes its integrity/coverage ch
 
 Artifacts:
 
-- `outputs/direct_prompting/base_instruct_rebuttal/`: raw predictions, candidate scores, timing/model metadata, exact templates and cache agreement.
-- `paper_artifacts/direct_prompting/base_instruct_rebuttal/`: Markdown/CSV/TeX tables, task/dialect metrics and bootstrap contrasts.
-- `notebooks/base_instruct_rebuttal.py`: saved marimo notebook; the live Molab notebook has a bundle download button.
-- `scripts/run_base_instruct_rebuttal.py`: standalone GPU generation/scoring runner. Run on Molab only; `--candidate-scoring` selects the diagnostic.
-- `scripts/analyze_base_instruct_rebuttal.py`: cached-result analysis; repeated `--pair` and `--candidate-pair` arguments select the comparisons.
+- `outputs/rebuttal/m1_base_instruct/`: raw predictions, candidate scores, timing/model metadata, exact templates and cache agreement.
+- `paper_artifacts/rebuttal/m1_base_instruct/`: Markdown/CSV/TeX tables, task/dialect metrics and bootstrap contrasts.
+- `notebooks/rebuttal/m1_base_instruct_molab.py`: saved marimo notebook; the live Molab notebook has a bundle download button.
+- `scripts/rebuttal/m1_run_base_instruct.py`: standalone GPU generation/scoring runner. Run on Molab only; `--candidate-scoring` selects the diagnostic.
+- `scripts/rebuttal/m1_analyze_base_instruct.py`: cached-result analysis; repeated `--pair` and `--candidate-pair` arguments select the comparisons.
 
 Example GPU command, from the repository root on Molab:
 
 ```bash
-python scripts/run_base_instruct_rebuttal.py --root . \
+python scripts/rebuttal/m1_run_base_instruct.py --root . \
   --model-id Qwen/Qwen2.5-3B --revision 3aab1f1954e9cc14eb9509a215f9e5ca08227a9b \
   --slug qwen_2_5_3b_base --output-dir rebuttal_base_instruct --batch-size 16
 ```

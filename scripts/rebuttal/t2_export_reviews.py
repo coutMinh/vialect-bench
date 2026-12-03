@@ -7,7 +7,7 @@ Read-only REST export of the review-process tables into
 from `../.env.local` next to the vialect-bench checkout.
 
 Run from the vialect-bench root:
-    python scripts/export_rebuttal_reviews.py
+    python scripts/rebuttal/t2_export_reviews.py
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = ROOT / "data" / "rebuttal_export"
 # (DB table, output filename)
 TABLES = (

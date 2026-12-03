@@ -6,10 +6,10 @@ import hashlib
 import json
 from pathlib import Path
 
-from run_normalizer_full_predictions import MODELS
+from m2_run_normalizer_full_predictions import MODELS
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "outputs/normalizer_full"
 RESULTS = ROOT / "outputs/normalized_direct_prompting_full"
 SOURCE_COMMIT = "d9314e80bf508b2f533063c2f8f2a1be14f57792"

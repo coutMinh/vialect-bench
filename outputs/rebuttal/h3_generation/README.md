@@ -1,6 +1,6 @@
 # Generation robustness result bundle
 
-See the [primary researcher report](../../docs/generation_robustness_owner_report.md) for methods, findings, and limitations. These are raw experimental records; dialect-style ratings have not been validated by human annotators.
+See the [primary researcher report](../../../docs/rebuttal/h3_generation.md) for methods, findings, and limitations. These are raw experimental records; dialect-style ratings have not been validated by human annotators.
 
 | File | Contents |
 | --- | --- |

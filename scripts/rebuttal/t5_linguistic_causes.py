@@ -1,5 +1,5 @@
 """
-scripts/rebuttal_linguistic_causes.py
+scripts/rebuttal/t5_linguistic_causes.py
 =====================================
 Rebuttal analysis for T5 (aS43 Q6): which linguistic features of the dialectal
 rewrites cause LLM failures?  Uses only saved artifacts -- no inference.
@@ -21,8 +21,8 @@ Why this is more than a list of examples -- three controls:
                   we report their flip rates and mine concrete cases from them.
 
 Run from vialect-bench/ :
-    python scripts/rebuttal_linguistic_causes.py
-Outputs -> paper_artifacts/direct_prompting/rebuttal_t5/
+    python scripts/rebuttal/t5_linguistic_causes.py
+Outputs -> paper_artifacts/rebuttal/t5_linguistic_causes/
 """
 
 from __future__ import annotations
@@ -38,13 +38,13 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rebuttal_qa_em_analysis import DIALECT_ORDER, EXPECTED_MODELS, exact_match  # noqa: E402
+from n1_qa_em_analysis import DIALECT_ORDER, EXPECTED_MODELS, exact_match  # noqa: E402
 
 ROOT = Path(".")
 PRED_DIR = ROOT / "outputs" / "direct_prompting"
 SUBS_PATH = ROOT / "outputs" / "lexical_substitution_analysis" / "dialectal_substitution_records.csv"
 FINAL_PATH = ROOT / "data" / "vialectbench_finalized_6.json"
-OUT_DIR = ROOT / "paper_artifacts" / "direct_prompting" / "rebuttal_t5"
+OUT_DIR = ROOT / "paper_artifacts" / "rebuttal" / "t5_linguistic_causes"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 TASK_OF = {"mcqa": "MCQA", "nli": "NLI", "qa": "QA", "sentiment": "ER"}
@@ -626,7 +626,7 @@ def main() -> None:
     print(pd.DataFrame(occ).to_string(index=False))
     # excess-failure share: fraction of the 1,242 excess flips (t11a) -- see t11a; here also nỏ+mô only
     # ---- T15: QA under a lenient metric (answer contains the gold answer) -----------------------------------------------------------------
-    from rebuttal_qa_em_analysis import normalize_answer
+    from n1_qa_em_analysis import normalize_answer
     def lenient(pred, gold):
         golds = gold if isinstance(gold, list) else [gold]
         pn = " " + normalize_answer(pred) + " "

@@ -1,8 +1,8 @@
 """Analyze complete, paired base/Instruct prediction files without model inference.
 
 Example:
-  python scripts/analyze_base_instruct_rebuttal.py --root . --output-dir .local/rebuttal/base_instruct \
-    --pair outputs/direct_prompting/base_instruct_rebuttal/qwen_2_5_3b_base.jsonl outputs/direct_prompting/base_instruct_rebuttal/qwen_2_5_3b_instruct_fresh.jsonl
+  python scripts/rebuttal/m1_analyze_base_instruct.py --root . --output-dir .local/rebuttal/base_instruct \
+    --pair outputs/rebuttal/m1_base_instruct/qwen_2_5_3b_base.jsonl outputs/rebuttal/m1_base_instruct/qwen_2_5_3b_instruct_fresh.jsonl
 """
 from __future__ import annotations
 

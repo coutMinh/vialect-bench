@@ -51,15 +51,15 @@ archiving.
 To recreate the inputs from the saved segment outputs without loading a model,
 or to fill missing segments with the pinned checkpoint and `HF_TOKEN`, run:
 
-    python scripts/prepare_normalizer_full.py
+    python scripts/rebuttal/m2_prepare_normalizer_full.py
 
 To rerun downstream inference using the original configurations, run:
 
-    python scripts/run_normalizer_full_predictions.py
+    python scripts/rebuttal/m2_run_normalizer_full_predictions.py
 
 To analyze all completed model files, run:
 
-    python scripts/analyze_normalizer_full.py
+    python scripts/rebuttal/m2_analyze_normalizer_full.py
 
 This writes model-level and task/dialect-level tables under
 paper_artifacts/direct_prompting/ and an analysis_summary.json here. The
@@ -68,8 +68,8 @@ regression counts across the ten models. Model and pooled gold-probability
 tables cover the nine local models where probabilities are available.
 `selected_case_studies.jsonl` expands five representative success/failure
 cases across all ten models, including both raw responses and exact-match
-outcomes; regenerate it with `python scripts/export_normalizer_case_studies.py`.
-`python scripts/write_normalizer_full_manifest.py` validates raw-output
+outcomes; regenerate it with `python scripts/rebuttal/m2_export_normalizer_case_studies.py`.
+`python scripts/rebuttal/m2_write_normalizer_full_manifest.py` validates raw-output
 coverage and records file/configuration hashes in run_manifest.json. Text
 hashes and byte counts normalize CRLF to LF so the manifest survives Git
 checkouts on Windows and Linux; binary files are hashed unchanged. The

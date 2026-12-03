@@ -7,14 +7,14 @@ pairwise cache), plus lexical-category composition by dialect from the reviewed
 substitution records.
 
 Outputs:
-  outputs/rebuttal/t4_per_sentence_changes.csv — per-rewrite change counts
-  paper_artifacts/rebuttal/t4_summary_statistics.csv
-  paper_artifacts/rebuttal/t4_spans_distribution.csv
-  paper_artifacts/rebuttal/t4_by_dialect.csv
-  paper_artifacts/rebuttal/t4_category_by_dialect.csv
+  outputs/rebuttal/t4_rewrite_stats/t4_per_sentence_changes.csv — per-rewrite change counts
+  paper_artifacts/rebuttal/t4_rewrite_stats/t4_summary_statistics.csv
+  paper_artifacts/rebuttal/t4_rewrite_stats/t4_spans_distribution.csv
+  paper_artifacts/rebuttal/t4_rewrite_stats/t4_by_dialect.csv
+  paper_artifacts/rebuttal/t4_rewrite_stats/t4_category_by_dialect.csv
 
 Run from the vialect-bench root:
-    python scripts/analyze_rebuttal_t4_rewrite_stats.py
+    python scripts/rebuttal/t4_analyze_rewrite_stats.py
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DIALECTS = ["PNB", "PNN", "PNT1", "PNT2", "PNT3", "PNT4"]
 TASKS = ["MCQA", "NLI", "QA", "SENT"]
 
@@ -58,8 +58,8 @@ def main() -> None:
                         default=ROOT / "outputs" / "lexical_substitution_analysis"
                         / "dialectal_substitution_records.csv")
     parser.add_argument("--per-sentence-out", type=Path,
-                        default=ROOT / "outputs" / "rebuttal" / "t4_per_sentence_changes.csv")
-    parser.add_argument("--artifact-dir", type=Path, default=ROOT / "paper_artifacts" / "rebuttal")
+                        default=ROOT / "outputs" / "rebuttal" / "t4_rewrite_stats" / "t4_per_sentence_changes.csv")
+    parser.add_argument("--artifact-dir", type=Path, default=ROOT / "paper_artifacts" / "rebuttal" / "t4_rewrite_stats")
     args = parser.parse_args()
     args.artifact_dir.mkdir(parents=True, exist_ok=True)
 
