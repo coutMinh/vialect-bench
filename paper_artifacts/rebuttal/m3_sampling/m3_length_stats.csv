@@ -1,0 +1,17 @@
+task,stage,n_rows,mean_tokens,median_tokens,p10_tokens,p90_tokens
+sentiment,pool,5548,12.9,11.0,4.0,24.0
+sentiment,candidates,2788,13.6,11.0,6.0,24.0
+sentiment,eligible,1969,16.3,14.0,9.0,26.0
+sentiment,selected,100,28.2,24.0,12.0,46.1
+nli,pool,8012,46.4,44.0,28.0,66.0
+nli,candidates,8012,46.4,44.0,28.0,66.0
+nli,eligible,6650,47.0,45.0,29.0,67.0
+nli,selected,100,50.4,47.5,28.0,74.3
+qa,pool,28454,14.7,14.0,9.0,21.0
+qa,candidates,13426,14.2,14.0,9.0,20.0
+qa,eligible,11240,14.6,14.0,10.0,20.0
+qa,selected,100,20.3,21.0,17.0,24.0
+mcqa,pool,3600,15.0,13.0,8.0,23.0
+mcqa,candidates,447,12.3,12.0,7.6,18.0
+mcqa,eligible,391,13.0,12.0,9.0,18.0
+mcqa,selected,100,14.9,14.0,9.0,20.0

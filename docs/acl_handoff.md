@@ -142,24 +142,21 @@ Một số `\TODO` trong paper ghi "chưa có trong repo". Thông tin đó **đ�
 | H3 | 78qm Q3 | Chỉ có kết quả định tính | `outputs/rebuttal/h3_generation/` |
 
 **Chưa tìm thấy nguồn hoặc còn mâu thuẫn.** Phải giải quyết trước khi đưa vào paper:
-- N2: "content word 20.6 vs 18.3 %" và "0 lỗi lấy từ chỗ khác trong passage".
-- M2: "rescue 106/175" và ví dụ "Khổ 3→Khổ 2".
-- Gap của Qwen 0.5B: tính lại ra 4.55, phải chốt 4.5 hay 4.6. Các số 3B = 4.4 và 7B = 2.7 đã khớp.
-- M3 (sampling) **chưa có script.** Bảng Filtered/Eligible/Selected trong `docs/rebuttal.md` Part 3 cần được tái lập, và phải tính độ dài, trigger density trên toàn pool (đã hứa với S8qy).
-- T2 cần export Supabase để chạy lại (không commit vì chứa UUID). Cần thêm số annotator mỗi vùng, số rewrite đi đường expert fast-path (tính được từ `review_count` trong `finalized_6.json`), và kết quả audit 10 %.
+- N2: "content word 20.6 vs 18.3 %" — **không tìm thấy** trong artifact lẫn rebuttal docx; phải hỏi Nam hoặc đọc lại text đã nộp trên OpenReview. Còn "0 lỗi lấy từ chỗ khác trong passage" **đã xác minh** khớp taxonomy `n2_qa_error_taxonomy/t1_wrong_answer_type.csv` (4 nhóm lỗi phân hoạch 321 flip, không nhóm nào lấy span từ vùng khác của passage).
+- M2: "rescue 106/175" và "Khổ 3→Khổ 2" — **đã truy được nguồn**: `docs/rebuttal/m2_normalization.md` (106/175 = rescue gộp PNT3 hard-failure, mẫu số là cohort mỗi model; "Khổ 3→Khổ 2" = option B của `MCQA_0147_4/PNT2`, raw output trong `outputs/normalizer_full/selected_case_studies.jsonl`).
+- Gap của Qwen 0.5B: tính lại ra **4.54** (T7, bootstrap CI [2.63, 6.53]) → paper dùng **4.5**, nhất quán với 3B = 4.4 và 7B = 2.7.
+- ~~M3 (sampling) chưa có script.~~ **Đã có** `scripts/rebuttal/m3_sampling_stats.py` (2026-12-05): funnel khớp 100 %, selected khớp 99–100/100; độ dài + trigger density mức pool nằm ở `paper_artifacts/rebuttal/m3_sampling/`.
+- T2 cần export Supabase để chạy lại (không commit vì chứa UUID). Số annotator mỗi vùng và fast-path đã có trong `outputs/rebuttal/t2_review_quality/annotation_metadata/` (s1, s2). **Audit 10 %: bảng `qc_audits` trên platform có 0 dòng** — không thể báo cáo kết quả audit; phải quyết định chạy lại audit hoặc phát biểu lại với aS43 Q2 (xem `docs/rebuttal/README.md` mục Lỗ hổng).
 
 ## 6. Việc của partner (theo thứ tự)
 
 ### Bước 1 — Hoàn tất số liệu (code, chưa sửa paper)
-1. Viết `scripts/rebuttal/m3_sampling_stats.py`, tái dùng `src/select_samples.py` và `configs/datasets.yaml`.
-2. Thống kê annotation: số annotator mỗi vùng, số rewrite đi fast-path, số vòng review, kết quả audit 10 %.
-3. Truy nguồn hoặc tính lại các số ở §5 "chưa tìm thấy".
-4. Tính các metric AI review yêu cầu, từ raw output trong `outputs/direct_prompting/`, không cần inference:
-   - tỉ lệ parse lỗi theo model × dialect;
-   - HFR có điều kiện (trên các câu đúng ở Standard), beneficial flip, tỉ lệ dự đoán thay đổi;
-   - paired bootstrap CI theo source instance.
-5. Đối chiếu bảng instability (App. K) và hình confidence erosion với `notebooks/EDA.ipynb`.
-6. Sau khi review xong, chạy `python scripts/check_rebuttal_bundle.py --update-manifest`.
+1. ✅ Viết `scripts/rebuttal/m3_sampling_stats.py`, tái dùng `src/select_samples.py` và `configs/datasets.yaml` (2026-12-05; funnel khớp 100 %, output ở `paper_artifacts/rebuttal/m3_sampling/`).
+2. ⚠️ Thống kê annotation: annotator mỗi vùng + fast-path + vòng review **đã có** (Nam, `t2_annotation_metadata_quality.py` → `annotation_metadata/s1, s2`). **Kết quả audit 10 %: bảng `qc_audits` = 0 dòng** — không có dữ liệu audit trên platform; partner phải quyết định (chạy lại audit / phát biểu lại). `t2_export_reviews.py` đã thêm export `qc_audits` + `expert_checks` (cả hai đều rỗng).
+3. ✅ Truy nguồn hoặc tính lại các số ở §5 "chưa tìm thấy" (xem §5; còn mỗi "content word 20.6 vs 18.3 %" phải hỏi Nam).
+4. ✅ Tính các metric AI review yêu cầu: `scripts/rebuttal/t7_evaluation_metrics.py` → `paper_artifacts/rebuttal/t7_evaluation_metrics/` (parse-failure schema/no-JSON tách bạch, HFR điều kiện, beneficial flip, prediction disagreement, bootstrap CI theo source case, QA EM cạnh F1).
+5. ✅ Đối chiếu bảng instability (App. K): tái lập đúng 18/18 ô bằng T7 (nguồn số giờ có script); hình confidence erosion đã có trong `paper_artifacts/direct_prompting/` (copy sang `paper_ACL/Figures/` thuộc Bước 3).
+6. ⬜ Sau khi review xong, chạy `python scripts/check_rebuttal_bundle.py --update-manifest` (checker hiện OK 126 file; manifest chưa bao gồm M3/T7 mới).
 
 ### Bước 2 — Trả lời các câu hỏi về quy trình annotation
 Chỉ partner trả lời được những câu này:

@@ -1,0 +1,5 @@
+task,pool_rows,candidates_reproduced,candidates_reference,eligible_reproduced,eligible_reference,selected_n,selected_overlap_with_committed,selected_overlap_pct
+sentiment,5548,2788,2788,1969,1969,100,99,99.0
+nli,8012,8012,8012,6650,6650,100,100,100.0
+qa,28454,13426,13426,11240,11240,100,100,100.0
+mcqa,482,447,447,391,391,100,100,100.0

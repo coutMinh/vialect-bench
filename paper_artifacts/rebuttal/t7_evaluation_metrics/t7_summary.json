@@ -1,0 +1,12 @@
+{
+  "n_bootstrap": 2000,
+  "rng_seed": 20261205,
+  "conventions": {
+    "score": "EM accuracy for sentiment/nli/mcqa, token-F1 for QA",
+    "gap": "mean over 6 dialect variants of (S_std - S_d) in percentage points",
+    "bootstrap": "cluster resampling over the 400 source ids (each id carries its 6 dialect rows)",
+    "hfr_unconditional": "P(std correct & dialect wrong) over all 400 paired rows per dialect",
+    "hfr_conditional": "P(dialect wrong | std correct)",
+    "parse_failure": "json_schema_failure: raw_output contains no JSON object with the task's required key (label for sentiment/nli, answer for qa/mcqa); the regex fallback of parse_prediction counts as failure. no_json_object: no parseable {...} block at all. Vistral 7B systematically returns JSON with a Vietnamese key ({'tr\u1ea3 l\u1eddi': ...}), which violates the schema but is still recovered by the fallback parser."
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "reproduction": [
+    {
+      "task": "sentiment",
+      "pool_rows": 5548,
+      "candidates_reproduced": 2788,
+      "candidates_reference": 2788,
+      "eligible_reproduced": 1969,
+      "eligible_reference": 1969,
+      "selected_n": 100,
+      "selected_overlap_with_committed": 99,
+      "selected_overlap_pct": 99.0
+    },
+    {
+      "task": "nli",
+      "pool_rows": 8012,
+      "candidates_reproduced": 8012,
+      "candidates_reference": 8012,
+      "eligible_reproduced": 6650,
+      "eligible_reference": 6650,
+      "selected_n": 100,
+      "selected_overlap_with_committed": 100,
+      "selected_overlap_pct": 100.0
+    },
+    {
+      "task": "qa",
+      "pool_rows": 28454,
+      "candidates_reproduced": 13426,
+      "candidates_reference": 13426,
+      "eligible_reproduced": 11240,
+      "eligible_reference": 11240,
+      "selected_n": 100,
+      "selected_overlap_with_committed": 100,
+      "selected_overlap_pct": 100.0
+    },
+    {
+      "task": "mcqa",
+      "pool_rows": 482,
+      "candidates_reproduced": 447,
+      "candidates_reference": 447,
+      "eligible_reproduced": 391,
+      "eligible_reference": 391,
+      "selected_n": 100,
+      "selected_overlap_with_committed": 100,
+      "selected_overlap_pct": 100.0
+    }
+  ],
+  "funnel": [
+    {
+      "task": "sentiment",
+      "stage": "pool",
+      "n_rows": 5548,
+      "mean_tokens": 12.9,
+      "median_tokens": 11.0,
+      "p10_tokens": 4.0,
+      "p90_tokens": 24.0,
+      "pct_with_trigger": 82.4,
+      "mean_triggers": 2.47,
+      "mean_categories": 1.98
+    },
+    {
+      "task": "sentiment",
+      "stage": "candidates",
+      "n_rows": 2788,
+      "mean_tokens": 13.6,
+      "median_tokens": 11.0,
+      "p10_tokens": 6.0,
+      "p90_tokens": 24.0,
+      "pct_with_trigger": 88.8,
+      "mean_triggers": 2.69,
+      "mean_categories": 2.16
+    },
+    {
+      "task": "sentiment",
+      "stage": "eligible",
+      "n_rows": 1969,
+      "mean_tokens": 16.3,
+      "median_tokens": 14.0,
+      "p10_tokens": 9.0,
+      "p90_tokens": 26.0,
+      "pct_with_trigger": 100.0,
+      "mean_triggers": 3.33,
+      "mean_categories": 2.62
+    },
+    {
+      "task": "sentiment",
+      "stage": "selected",
+      "n_rows": 100,
+      "mean_tokens": 28.2,
+      "median_tokens": 24.0,
+      "p10_tokens": 12.0,
+      "p90_tokens": 46.1,
+      "pct_with_trigger": 100.0,
+      "mean_triggers": 7.82,
+      "mean_categories": 5.37
+    },
+    {
+      "task": "nli",
+      "stage": "pool",
+      "n_rows": 8012,
+      "mean_tokens": 46.4,
+      "median_tokens": 44.0,
+      "p10_tokens": 28.0,
+      "p90_tokens": 66.0,
+      "pct_with_trigger": 83.0,
+      "mean_triggers": 1.9,
+      "mean_categories": 1.57
+    },
+    {
+      "task": "nli",
+      "stage": "candidates",
+      "n_rows": 8012,
+      "mean_tokens": 46.4,
+      "median_tokens": 44.0,
+      "p10_tokens": 28.0,
+      "p90_tokens": 66.0,
+      "pct_with_trigger": 83.0,
+      "mean_triggers": 1.9,
+      "mean_categories": 1.57
+    },
+    {
+      "task": "nli",
+      "stage": "eligible",
+      "n_rows": 6650,
+      "mean_tokens": 47.0,
+      "median_tokens": 45.0,
+      "p10_tokens": 29.0,
+      "p90_tokens": 67.0,
+      "pct_with_trigger": 100.0,
+      "mean_triggers": 2.29,
+      "mean_categories": 1.89
+    },
+    {
+      "task": "nli",
+      "stage": "selected",
+      "n_rows": 100,
+      "mean_tokens": 50.4,
+      "median_tokens": 47.5,
+      "p10_tokens": 28.0,
+      "p90_tokens": 74.3,
+      "pct_with_trigger": 100.0,
+      "mean_triggers": 7.05,
+      "mean_categories": 5.24
+    },
+    {
+      "task": "qa",
+      "stage": "pool",
+      "n_rows": 28454,
+      "mean_tokens": 14.7,
+      "median_tokens": 14.0,
+      "p10_tokens": 9.0,
+      "p90_tokens": 21.0,
+      "pct_with_trigger": 89.2,
+      "mean_triggers": 1.82,
+      "mean_categories": 1.61
+    },
+    {
+      "task": "qa",
+      "stage": "candidates",
+      "n_rows": 13426,
+      "mean_tokens": 14.2,
+      "median_tokens": 14.0,
+      "p10_tokens": 9.0,
+      "p90_tokens": 20.0,
+      "pct_with_trigger": 86.6,
+      "mean_triggers": 1.67,
+      "mean_categories": 1.49
+    },
+    {
+      "task": "qa",
+      "stage": "eligible",
+      "n_rows": 11240,
+      "mean_tokens": 14.6,
+      "median_tokens": 14.0,
+      "p10_tokens": 10.0,
+      "p90_tokens": 20.0,
+      "pct_with_trigger": 100.0,
+      "mean_triggers": 1.94,
+      "mean_categories": 1.74
+    },
+    {
+      "task": "qa",
+      "stage": "selected",
+      "n_rows": 100,
+      "mean_tokens": 20.3,
+      "median_tokens": 21.0,
+      "p10_tokens": 17.0,
+      "p90_tokens": 24.0,
+      "pct_with_trigger": 100.0,
+      "mean_triggers": 5.26,
+      "mean_categories": 4.16
+    },
+    {
+      "task": "mcqa",
+      "stage": "pool",
+      "n_rows": 3600,
+      "mean_tokens": 15.0,
+      "median_tokens": 13.0,
+      "p10_tokens": 8.0,
+      "p90_tokens": 23.0,
+      "pct_with_trigger": 92.6,
+      "mean_triggers": 2.18,
+      "mean_categories": 1.84
+    },
+    {
+      "task": "mcqa",
+      "stage": "candidates",
+      "n_rows": 447,
+      "mean_tokens": 12.3,
+      "median_tokens": 12.0,
+      "p10_tokens": 7.6,
+      "p90_tokens": 18.0,
+      "pct_with_trigger": 96.4,
+      "mean_triggers": 2.59,
+      "mean_categories": 2.15
+    },
+    {
+      "task": "mcqa",
+      "stage": "eligible",
+      "n_rows": 391,
+      "mean_tokens": 13.0,
+      "median_tokens": 12.0,
+      "p10_tokens": 9.0,
+      "p90_tokens": 18.0,
+      "pct_with_trigger": 100.0,
+      "mean_triggers": 2.76,
+      "mean_categories": 2.28
+    },
+    {
+      "task": "mcqa",
+      "stage": "selected",
+      "n_rows": 100,
+      "mean_tokens": 14.9,
+      "median_tokens": 14.0,
+      "p10_tokens": 9.0,
+      "p90_tokens": 20.0,
+      "pct_with_trigger": 100.0,
+      "mean_triggers": 4.06,
+      "mean_categories": 3.17
+    }
+  ],
+  "conventions": {
+    "min_lexicon_categories": 1,
+    "min_tokens": 7,
+    "sample_size": 100,
+    "note": "pool = full source split (MCQA: every question row of every topic); candidates = passes_filter (MCQA: general-topic valid questions); eligible = candidates with >=1 lexicon category and >7 tokens; selected = select_high_lexicon_coverage, verified against data/<task>_100.jsonl"
+  }
+}

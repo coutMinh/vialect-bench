@@ -28,6 +28,8 @@ TABLES = (
     ("ai_reviews", "screening_reviews_rows.csv"),
     ("adjudications", "adjudications_rows.csv"),
     ("sample_assignments", "sample_assignments_rows.csv"),
+    ("qc_audits", "qc_audits_rows.csv"),
+    ("expert_checks", "expert_checks_rows.csv"),
 )
 PAGE_SIZE = 1000
 
