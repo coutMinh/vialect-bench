@@ -1,0 +1,9 @@
+% Source: outputs/rebuttal/h3_generation/ (2,520 replies + review sheet); docs/rebuttal/h3_generation.md.
+\section{Open-Ended Generation Probe}
+\label{app:generation}
+
+Beyond answer correctness, we probe whether models \emph{reply in} the input dialect (78qm Q3). For twelve randomly drawn cases (three per task), we send the finalized dialect rewrite alone---no task instruction, no style instruction---together with its Standard control, across all ten models and three generation seeds (2,520 replies in total).
+
+In the inspected case/dialect pairs, replies generally begin in Standard Vietnamese rather than matching the input dialect. Typical patterns are: an isolated dialect-like pronoun inside an otherwise Standard reply (Vistral uses \emph{miềng} for ``I'' on a PNT3 sentence), verbatim copying of the dialectal input (which is not evidence of independent dialect generation), and outright comprehension errors of dialect words---most strikingly, nine of ten models read PNT3 \emph{răng} (``how'') as ``teeth'' when answering a dialectal question, changing its meaning, while none of their Standard-control replies mention teeth.
+
+We report this as qualitative evidence only. The free-form replies to QA/MCQA/NLI inputs lack the source passages needed to score correctness, only 30 replies received a first-pass style screening, and the runs used model-specific output limits (128--256 tokens; 1,271 of 2,520 replies hit the limit), so model-wide dialect-matching \emph{rates} cannot be compared from this probe. A quantitative dialect-consistency measure would require dialect-competent ratings under a common output limit; we leave this to future work. All 2,520 replies, the prompt manifest, and the review sheet are released with the artifacts.

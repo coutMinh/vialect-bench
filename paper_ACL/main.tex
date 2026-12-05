@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+
+% ===================== ACL STYLE =====================
+% review   -> anonymous submission (line numbers, no authors)
+% final    -> camera-ready
+% preprint -> arXiv (authors, no line numbers)
+% acl.sty already loads xcolor and hyperref; pass xcolor options here to avoid option clashes.
+\PassOptionsToPackage{table,dvipsnames}{xcolor}
+\usepackage[review]{acl}
+
+% ===================== STANDARD ACL PACKAGES =====================
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\microtypesetup{protrusion=false}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+
+% ===================== VIETNAMESE =====================
+% T5 is loaded last so that Vietnamese diacritics in examples render correctly.
+\usepackage[vietnamese,english]{babel}
+\usepackage[T5]{fontenc}
+
+% ===================== MATH =====================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{mathtools}
+
+% ===================== TABLES =====================
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{multirow}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+% ===================== FIGURES =====================
+\usepackage{subcaption}
+
+% ===================== BOXES / LISTS / SYMBOLS =====================
+\usepackage{pifont}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{xspace}
+
+% ===================== COLORS & LINKS =====================
+\definecolor{darkblue}{rgb}{0, 0.40, 0.75}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=red,
+  citecolor=cyan,
+}
+
+% ===================== PROJECT MACROS =====================
+\input{utils/comments}      % author comments; toggle \showcomments... there
+\input{utils/custom_style}  % colored cross-refs, boxes, dataset tags
+\input{utils/macros}        % \vialect, dialect/task shorthands
+
+% ===================== TITLE & AUTHORS =====================
+\title{How Robust Are LLMs to Vietnamese Dialects?}
+
+% Authors are hidden automatically in [review] mode.
+\author{
+  \textbf{Minh Tran\textsuperscript{1,2}\thanks{Equal contribution.}\textsuperscript{\dag}},
+  \textbf{Trinh Chau\textsuperscript{3}\footnotemark[1]},
+  \textbf{Thanh-Nhan Le\textsuperscript{4}},
+  \textbf{Nam Hai Tran\textsuperscript{5}},
+\\
+  \textbf{Cuong Dang\textsuperscript{6}},
+  \textbf{Luan Thanh Nguyen\textsuperscript{7,2}},
+  \textbf{Duc Hoang\textsuperscript{8}}
+\\
+\\
+  \textsuperscript{1}University of Science, Ho Chi Minh City, Vietnam,
+  \textsuperscript{2}Vietnam National University, Ho Chi Minh City, Vietnam,
+\\
+  \textsuperscript{3}VNU University of Engineering and Technology, Hanoi, Vietnam,
+  \textsuperscript{4}New York University Abu Dhabi, United Arab Emirates,
+\\
+  \textsuperscript{5}Independent Researcher,
+  \textsuperscript{6}Virginia Polytechnic Institute and State University, Blacksburg, VA, USA,
+\\
+  \textsuperscript{7}University of Information Technology, Ho Chi Minh City, Vietnam,
+  \textsuperscript{8}Massachusetts Institute of Technology, Cambridge, MA, USA
+\\
+  \small{\textsuperscript{\dag}Corresponding author}
+}
+
+% ===================== DOCUMENT =====================
+\begin{document}
+\maketitle
+
+\input{Section/0_Abstract}
+
+\input{Section/1_Introduction}
+\input{Section/2_Related_Work}
+\input{Section/3_Benchmark}
+\input{Section/4_Experimental_Setup}
+\input{Section/5_Results}
+\input{Section/6_Analysis}
+\input{Section/7_Conclusion}
+
+% ===================== LIMITATIONS / ETHICS (ACL; not counted in page limit) =====================
+\input{Section/Limitations}
+\input{Section/Ethics}
+
+% ===================== ACKNOWLEDGMENTS =====================
+% Removed for anonymous review. Restore for camera-ready / preprint:
+% \section*{Acknowledgments}
+% This research was supported by SEAS -- Summer in Engineering and Applied Sciences. We sincerely thank the program for providing the opportunity, resources, and collaborative environment that made this project possible. We are also grateful to Dang Thi Ngoc Anh, Nguyen Ha Phuong, Nguyen Nhat Anh, Nguyen Quang Ly, and Nguyen Thanh Tu for their valuable discussions, feedback, and support throughout the summer school.
+
+% ===================== REFERENCES =====================
+\bibliography{ref}
+
+% ===================== APPENDIX =====================
+\appendix
+\input{Section/Appendix}
+
+\end{document}

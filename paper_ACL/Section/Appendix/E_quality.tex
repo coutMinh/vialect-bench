@@ -1,0 +1,18 @@
+% Source: platform review UI (src/components/review-workspace.tsx); T2 artifacts
+% paper_artifacts/rebuttal/t2_review_quality/ (agreement, hard examples; verified 2026-12-03).
+\section{Review Rubric and Agreement}
+\label{app:quality}
+
+\noindent\textbf{Rating scale.} During review, each rewrite is rated on three on-screen questions, each with a three-point scale (\emph{Yes} / \emph{Partial} / \emph{No}):
+\begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{Semantic preservation} --- \emph{``Giữ nguyên ý nghĩa?''} (Is the meaning preserved?). \emph{No} indicates the meaning changed or the answer is no longer inferable.
+    \item \textbf{Dialect authenticity} --- \emph{``Phương ngữ tự nhiên?''} (Is the dialect natural?). \emph{Partial} indicates weak or mixed dialect markers; \emph{No} indicates no dialect markers or markers of the wrong region.
+    \item \textbf{Guideline compliance} --- \emph{``Tuân thủ hướng dẫn?''} (Is the guideline followed?), i.e., word order preserved, only pronouns/dialect vocabulary/particles changed, and the task label unchanged (\Appendixref{app:annotation}).
+\end{itemize}
+Partial generally means the criterion is only partly met.
+
+\noindent\textbf{Rating pool.} \Tableref{tab:review_summary_combined} pools raw, \emph{pre-adjudication} ratings collected between June 22 and July 9, 2026, over all reviews attached to the finalized rewrites (expert reviewers and the automated checker). \emph{Partial}/\emph{No} cases triggered rewriting or rejection; all 2,400 released rewrites were accepted in their final round.
+
+\noindent\textbf{Agreement.} On the 59 rewrites that received two independent expert reviews (the dual-review denominator is small because most rewrites were finalized through the expert fast path; \Appendixref{app:annotation}), exact agreement is 89.8\% (semantic), 49.2\% (dialect authenticity), and 78.0\% (guideline); prevalence-adjusted PABAK is 0.85/0.24/0.67 and linearly weighted agreement (treating \emph{Partial} as half) is 94.1/72.9/85.6\%. Raw Cohen's $\kappa$ is near zero on dialect authenticity purely as a prevalence effect: the marginals are heavily skewed toward \emph{Yes}, so even highly consistent reviewers yield small $\kappa$; PABAK corrects for this. Disagreements concentrate on fine-grained naturalness judgments, e.g., \texttt{MCQA\_0013\_4}/PNB, where one reviewer rated dialect authenticity \emph{Partial} with the comment that \emph{``Còn mẹ thì chưa về''} ``does not sound natural'', while the other rated it \emph{Yes}; 35 such hard cases are released with the artifacts.
+
+\trinh{Các định nghĩa Yes/Partial/No trên là mô tả hậu nhiệm từ câu hỏi trên UI + intent của nhóm; UI không hiển thị rubric chi tiết từng mức. Nếu có tài liệu training reviewer khác thì bổ sung. Cần native check các ví dụ.}

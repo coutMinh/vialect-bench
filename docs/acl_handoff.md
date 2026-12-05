@@ -169,6 +169,15 @@ Một số `\TODO` trong paper ghi "chưa có trong repo". Thông tin đó **đ�
 - [ ] Hai việc phát sinh: audit 10 % (qc_audits = 0 dòng — quyết chạy lại hay phát biểu lại) và "content word 20.6/18.3 %" (hỏi Nam).
 
 ### Bước 3 — Đưa vào paper (các `\TODO` thuộc phần partner)
+**Trạng thái 2026-12-05: đã làm xong các mục không cần quyết định của Minh hay kiểm tra tay**, paper compile sạch (pdfLaTeX + BibTeX, 24 trang, không lỗi, không reference undefined). Chi tiết:
+
+- ✅ `3_Benchmark.tex`: AUTO_REJECT thống nhất (cả hai NO cùng tiêu chí; 3 tiêu chí review); bảng schema mới (`table/benchmark_schema.tex`) + câu PNB là dialect treatment; câu đếm 100/task + cân bằng nhãn + luật >7 token/≥1 category; vai trò lexicon; Table 1 thiết kế lại theo **pool đầy đủ tách expert/checker** (khuyến nghị — ☐ partner chốt lại); Q_norm sửa thành 3 chiều.
+- ✅ `4_Experimental_Setup.tex` (đoạn metric): gap có dấu + \pp; HFR công thức + 2 mẫu số; beneficial flip + prediction disagreement; bootstrap CI theo source case; QA EM cạnh F1; cách chấm parse-failure; confidence erosion trỏ App. K.
+- ✅ `5_Results.tex`: bảng per-model chuyển App. I, thay bằng `table/performance_summary.tex` (Std / gap + CI / HFR / cHFR); sửa câu QA "alignment" theo N2 (77.9%, không lấy span chỗ khác) + qualify cross-task (EM, relative drops); thêm đoạn strict subset (H1) và base vs Instruct (M1); takeaway box RQ1.
+- ✅ `6_Analysis.tex`: RQ2 viết đầy đủ (T5 + N2 + box MCQA_0123_6; 70% NLI polarity swap; 22.5% vs 6.6%); RQ3 mitigation (M2); để lại skeleton RQ4 cho Minh. Model factors (RQ3 cũ) dời vào RQ1 theo quyết định của Minh.
+- ✅ `2_Related_Work.tex`: khác biệt VALUE/Multi-VALUE; normalization reframe thành mitigation được đo.
+- ✅ App. B (M3 funnel + pool stats), F (T4 + category × dialect), I (matrix + QA EM + relative drops + parse-failure), J (H1), L (M1 cả 2 giao thức, `table/base_instruct_candidate.tex`), M (M2, `table/normalizer_full.tex`), N (H3 định tính + giới hạn), E (rubric sửa theo UI platform + agreement), D (multi-span/guideline, thống kê annotation 35 người, fast-path 1536/522/60/282, cờ audit), H (bản dịch + parser + decoding + template), K (bảng verify 18/18 + 2 hình copy vào `Figures/`), C (vai trò lexicon + size 92/106), A (cite thay bảng + bib mới Vietnam-Celeb/ViSpeech/Babel + sửa dấu `hoang2009phuongngu`), Limitations, Ethics (kèm cờ \trinh{} cần xác nhận).
+- ⬜ Còn lại: Figure 1 vẽ lại (PDF, việc design); gloss App. G (Trinh kiểm tra tay); các TODO của Minh (abstract, RQ box, models mới, RQ4, conclusion, vị trí PPL).
 
 | File | Việc |
 |---|---|

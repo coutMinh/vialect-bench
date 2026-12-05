@@ -1,0 +1,37 @@
+% Source: scripts/rebuttal/m3_sampling_stats.py -> paper_artifacts/rebuttal/m3_sampling/ (2026-12-05);
+% src/select_samples.py; data/selection_summary.csv. Funnel reproduced 100%; selected 99-100/100.
+\section{Source Data and Sampling}
+\label{app:sampling}
+
+\vialect{} draws its 400 source instances from four public Vietnamese datasets: UIT-VSMEC (ER; \citealp{ho2020emotionrecognitionvietnamesesocial}), ViANLI (NLI; \citealp{vanhuynh2025newbenchmarkdatasetmixtureofexperts}), UIT-ViQuAD2.0 (QA; \citealp{Nguyen_2022}), and ViMMRC~2.0 (MCQA; \citealp{Luu_2025}). Selection is a three-stage funnel, implemented in \texttt{src/select\_samples.py} and fully reproducible from the released script and artifacts.
+
+\noindent\textbf{Stage 1: task filters.}
+ER sentences require $\geq$5 tokens and no vulgar terms or emoji. NLI pairs are unfiltered at this stage. QA questions must be answerable, 6--25 tokens long, with at least one gold answer of $\leq$12 tokens. MCQA questions come from general-topic passages (grade $\leq$3, excluding named-literature and history topics), with articles of $\geq$30 tokens, exactly four options, a valid A--D answer, and at most two questions per passage.
+
+\noindent\textbf{Stage 2: lexicon eligibility.}
+Candidates must have more than seven tokens and at least one dialect-lexicon category matched in the task-bearing text (\Appendixref{app:lexicon}).
+
+\noindent\textbf{Stage 3: ranking and quotas.}
+Surviving candidates are ranked by lexicon-category count, then trigger count, then length, under balanced label quotas (14--15 per ER emotion; 33/33/34 NLI relations; 25 per MCQA option).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Task & Pool & Filtered & Eligible & Selected \\
+\midrule
+ER & 5,548 & 2,788 & 1,969 & 100 \\
+NLI & 8,012 & 8,012 & 6,650 & 100 \\
+QA & 28,454 & 13,426 & 11,240 & 100 \\
+MCQA & 3,600 & 447 & 391 & 100 \\
+\bottomrule
+\end{tabular*}
+\caption{Selection funnel per task. \emph{Pool}: full source split (MCQA: all question rows across 482 passages; the other tasks: dataset rows). \emph{Filtered}: after task filters; \emph{Eligible}: additionally passing the lexicon filter; \emph{Selected}: the 100 instances per task entering \vialect. Re-running the funnel reproduces these counts exactly and recovers the committed selections 100/100 (NLI, QA, MCQA) and 99/100 (ER; one boundary-tied candidate differs).}
+\label{tab:sampling-funnel}
+\end{table}
+
+\noindent\textbf{Pool-level statistics (S8qy Q1).}
+The selection enriches dialect-sensitive material well above the source pools. In the pools, 82--93\% of rows already contain at least one lexicon trigger (mean 1.8--2.5 triggers, 1.6--2.0 categories per row); after selection the 100 chosen instances per task carry 4.1--7.8 triggers and 3.2--5.4 categories per row on average, and every selected instance passes the lexicon filter by construction. Selected instances are also longer than the pool average (e.g., ER: 28.2 vs.\ 12.9 mean tokens; QA: 20.3 vs.\ 14.7). Full pool/candidate/eligible/selected length and trigger-density statistics, and per-category prevalence at every stage, are released with the artifacts.

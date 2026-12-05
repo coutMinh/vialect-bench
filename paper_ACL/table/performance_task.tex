@@ -1,0 +1,29 @@
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\columnwidth}
+{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Task & PNB & PNN & PNT1 & PNT2 & PNT3 & PNT4 \\
+\midrule
+MCQA
+& 0.30 & 1.80 & 3.50 & 3.30 & 4.30 & 2.10 \\
+NLI
+& -1.50 & 2.40 & 1.60 & 1.40 & 4.20 & 0.60 \\
+QA
+& 0.21 & 2.33 & 4.02 & 8.31
+& \textbf{9.76} & 6.65 \\
+Emotion
+& -0.70 & 0.70 & -0.20 & 5.90 & 6.40 & 0.40 \\
+\midrule
+Mean
+& -0.42 & 1.81 & 2.23 & 4.73
+& \textbf{6.17} & 2.44 \\
+\bottomrule
+\end{tabular*}
+\caption{Mean performance gap
+$S_{\mathrm{Std}}-S_d$ (\%) by task and dialect, averaged
+across ten models. Positive values indicate degradation.}
+\label{tab:task-dialect-delta}
+\end{table}

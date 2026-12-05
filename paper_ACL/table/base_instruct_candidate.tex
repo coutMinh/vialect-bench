@@ -1,0 +1,19 @@
+% Source: paper_artifacts/rebuttal/m1_base_instruct/candidate_comparison_table.tex (m1_analyze_base_instruct.py, 2026-12-03)
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Checkpoint & Role & ER & NLI & MCQA \\
+\midrule
+Qwen2.5-3B & Base & 40.0 / 37.3 / 2.7 & 48.0 / 44.3 / 3.7 & 83.0 / 80.3 / 2.7 \\
+Qwen2.5-3B & Instruct & 44.0 / 40.7 / 3.3 & 54.0 / 50.7 / 3.3 & 87.0 / 86.0 / 1.0 \\
+Qwen2.5-7B & Base & 22.0 / 20.2 / 1.8 & 55.0 / 53.3 / 1.7 & 92.0 / 90.7 / 1.3 \\
+Qwen2.5-7B & Instruct & 37.0 / 35.2 / 1.8 & 64.0 / 64.2 / $-$0.2 & 92.0 / 88.5 / 3.5 \\
+\bottomrule
+\end{tabular*}
+\caption{Base vs.\ Instruct under candidate scoring. Each cell: Standard score / mean dialect score / signed drop (\pp).}
+\label{tab:base-instruct-candidate}
+\end{table}

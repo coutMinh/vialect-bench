@@ -1,0 +1,9 @@
+% Source: old ACL draft (Section 3, lexicon paragraph + commented "Dialectal Perturbation Categories"); data/DIALECT_LEXICON_v2.xlsx.
+\section{Dialect Lexicon}
+\label{app:lexicon}
+
+To guide sample selection, we curate a Vietnamese dialect lexicon (92 entries across 106 trigger forms) organized into nine dialect-sensitive categories commonly observed across Vietnamese regional varieties: (1) interrogatives, (2) demonstratives and deixis, (3) negation and function words, (4) discourse particles, (5) connectives and aspect markers, (6) pronouns, (7) kinship and honorific terms, (8) predicate vocabulary, and (9) templates and idiomatic expressions. These categories capture lexical and discourse-level phenomena that often vary across Vietnamese dialects while preserving the underlying task label. During sampling, source instances containing dialect-trigger words were prioritized by the diversity of transformable categories, the number of dialect-sensitive expressions, and sentence length, with task-specific filters applied to preserve label validity (\Appendixref{app:sampling}). \Tableref{tab:perturbation_categories} lists representative Standard Vietnamese trigger words for each category.
+
+The lexicon's role is deliberately limited to \emph{enriching source selection}: it suggests which source instances are dialect-rich (e.g., instances containing \textit{gì}, \textit{nào}, \textit{không}, which have well-known regional counterparts such as \textit{gì}$\rightarrow$\textit{chi}, \textit{nào}$\rightarrow$\textit{mô}, \textit{không}$\rightarrow$\textit{nỏ}/\textit{hông}, \textit{tôi}$\rightarrow$\textit{tau}), but it is \emph{not} a substitution rulebook. Annotators rewrote from their own regional usage; applying fixed mappings mechanically was avoided on purpose, to keep the rewrites natural rather than formulaic (\Appendixref{app:annotation}).
+
+\input{table/perturbation_categories}

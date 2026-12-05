@@ -1,0 +1,51 @@
+% Source: old ACL draft, Section 3 (detailed protocol, previously commented out). Restored verbatim except citation keys.
+\section{Annotation Protocol}
+\label{app:annotation}
+
+We use a multi-stage annotation pipeline designed to ensure semantic preservation, dialect authenticity, and guideline compliance across six Vietnamese dialect groups and four language-understanding tasks (\Figureref{fig:dataset_pipeline}).
+
+\paragraph{Annotator Recruitment.}
+Annotators were recruited from six Vietnamese dialect regions. After authentication through the annotation platform, participants completed an onboarding form including demographic information and province of residence. Provinces were automatically mapped to one of the six dialect groups (\Tableref{tab:dialect_groups}). All annotators were native speakers or long-term residents ($\geq$10 years) of the target dialect region. Following \citet{lin2025redial}, we did not impose hard constraints on dialect identity verification; annotators self-identified as proficient speakers of their respective dialects.
+
+\paragraph{Guideline Construction.}
+The dialect-specific annotation guidelines were derived from existing Vietnamese dialect resources~\citep{hoang2009phuongngu, le2023centralnorthern, ta2026vidia2std} and refined through consultation with native speakers from each dialect region. The guidelines specify allowed modifications (pronouns, dialect vocabulary, sentence-final particles) and forbidden modifications (sentence structure and word order, task labels, named entities, numbers). Rewrites may substitute words at multiple positions---the accepted rewrites edit 3.0 spans on average (\Appendixref{app:rewrite})---but word order is preserved, so multi-span lexical substitution does not conflict with the structure constraint.
+
+\paragraph{Qualification Phase.}
+Before participating in the main annotation workflow, annotators were required to pass a qualification phase designed to both assess annotation quality and contribute valid benchmark annotations. Rather than using a separate qualification dataset, qualification samples were drawn directly from the same pool of 400 benchmark source instances used in the main annotation process. Each annotator completed ten qualification rewrites covering all benchmark tasks (3 emotion recognition, 3 NLI, 2 MCQA, and 2 QA instances). Qualification rewrites were stored as regular annotations and contributed directly to the final benchmark. Consequently, once an annotator rewrote a source instance during qualification, that instance was excluded from future assignment to the same annotator.
+
+The qualification workflow consisted of two parallel activities: dialect rewriting and peer review. Annotators were allowed to review submissions from other annotators before completing all ten qualification rewrites, reducing review bottlenecks and accelerating qualification completion. Expert annotators participated only in the review stage and were exempt from qualification rewriting tasks. Cross-review assignments followed an anonymous circular-review protocol within each dialect group. Each annotator reviewed submissions from three other annotators while never reviewing their own work. Reviewer interfaces displayed only anonymized writer identifiers.
+
+For each qualification sample, reviewers evaluated three criteria: semantic preservation, dialect authenticity, and guideline compliance. Each criterion was scored on a three-point scale (0, 1, or 2). For a review $r$, the qualification score was computed as
+\begin{equation}
+\text{score}_r = \frac{\text{semantic}_r + \text{authenticity}_r + \text{guideline}_r}{6}.
+\end{equation}
+For each qualification sample, scores were averaged across all received reviews. The normalized qualification score ($Q_{\mathrm{norm}}$) was then computed as the average score across all qualification samples. We additionally computed the Meaning Preservation Rate (MPR), defined as the proportion of reviews judged to preserve the original meaning. Annotators were approved when they completed at least ten qualification samples and simultaneously satisfied $Q_{\mathrm{norm}} \geq 0.85$ and $\mathrm{MPR} \geq 0.90$. Annotators who did not satisfy these criteria remained in the qualification stage and were not granted access to the main annotation workflow.
+
+\paragraph{Annotation Workflow.}
+The annotation process follows a multi-stage workflow consisting of rewriting, dual review, automatic decision making, and expert check.
+\begin{enumerate}[leftmargin=*,nosep]
+    \item \textbf{Dialect Rewriting.}
+    Qualified annotators rewrite standard Vietnamese instances into the target dialect while preserving semantic content. Each annotator may submit at most one annotation per source instance. Samples were assigned automatically by the platform. Priority was given to previously rejected annotations requiring revision, followed by pre-assigned samples. Remaining instances were distributed using a least-loaded assignment strategy to balance annotator workload across dialect groups. Expert annotators followed a fast-path workflow in which submitted annotations were finalized immediately without peer review. Similarly, if an expert reviewer assigned YES to all evaluation criteria, the annotation could be finalized immediately without waiting for a second review.
+
+    \item \textbf{Dual Independent Review.}
+    Two reviewers independently review every submitted annotation on semantic preservation, dialect authenticity, and guideline compliance, each labeled \textit{YES}, \textit{PARTIAL}, or \textit{NO} (definitions in \Appendixref{app:quality}).
+
+    \item \textbf{Automatic Decision Rules.}
+    After both reviews are submitted, the platform automatically determines the next action:
+    \begin{itemize}[nosep]
+        \item \textbf{AUTO\_ACCEPT}: both reviewers assign YES to all criteria.
+        \item \textbf{AUTO\_REJECT}: both reviewers assign NO to at least one criterion.
+        \item \textbf{SEND\_TO\_EXPERT}: all remaining cases, including disagreements and PARTIAL judgments.
+    \end{itemize}
+    Accepted annotations are finalized directly. Rejected annotations are returned to the original annotator together with reviewer feedback for revision.
+
+    \item \textbf{Expert Check.}
+    Annotations that cannot be resolved automatically (i.e., reviewer disagreement or the presence of PARTIAL judgments) are forwarded to an expert reviewer, who sees the original annotation and both review decisions and either \textbf{APPROVES} it (finalized) or \textbf{DISAPPROVES} it (returned to the writer for revision with mandatory feedback). Revised annotations re-enter the workflow until a final decision is reached.
+\end{enumerate}
+
+\paragraph{Annotation Statistics.}
+Thirty-five annotators contributed to the benchmark, of whom 34 wrote finalized rewrites (PNB 6, PNN 4, PNT1 4, PNT2 6, PNT3 8, PNT4 6; median 62 rewrites per annotator, range 8--236). Of the 2,400 finalized rewrites, 1,536 (64.0\%) were written by expert annotators through the fast path (no peer review), 522 (21.8\%) received a single expert review that rated \emph{Yes} on all criteria, 60 (2.5\%) passed independent dual review, and 282 (11.8\%) were finalized through qualification peer review. In addition to the human reviews, an automated checker screened rewrites (1,843 ratings on finalized rewrites; \Tableref{tab:review_summary_combined}). The expert-heavy fast path is the reason only 59 rewrites carry two independent expert reviews, which is the denominator of the agreement statistics in \Appendixref{app:quality}.
+
+\paragraph{Quality Assurance.}
+First, all annotations underwent independent dual review, followed by automatic consistency checks and expert checking when necessary. Second, after finalization, approximately 10\% of completed annotations were selected for quality-control auditing using a deterministic sampling procedure. Auditors re-evaluated semantic preservation, dialect authenticity, and guideline compliance to identify potential annotation errors missed during the primary workflow. Finally, annotator-level statistics were continuously monitored. We tracked rewrite acceptance rates and semantic-agreement scores. Annotators with rewrite acceptance rates below 50\% or semantic-agreement scores below 60\% were automatically flagged for further review.
+\trinh{Audit 10\%: bảng qc\_audits trên platform có 0 dòng --- audit chưa được ghi kết quả. Phải quyết trước khi nộp: (a) chạy lại audit 10\% (240 rewrite) và báo cáo kết quả ở đây, hoặc (b) sửa câu trên thành mô tả thiết kế + nói rõ chưa thực hiện. Không được viết kết quả audit mà không có dữ liệu.}

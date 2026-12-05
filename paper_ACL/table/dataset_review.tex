@@ -1,0 +1,27 @@
+% Source: paper_artifacts/rebuttal/t2_review_quality/t2_rating_distribution.csv (script scripts/rebuttal/t2_analyze_review_quality.py)
+% Full pre-adjudication pool over finalized annotations; submission-time snapshot was 72.1/58.4/76.2 on 1,652 ratings.
+\begin{table}[!b]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Rater group & Criterion & Yes & Partial & No \\
+\midrule
+Expert & Semantic preservation & 95.3\% & 3.9\% & 0.8\% \\
+($n{=}637$) & Dialect authenticity  & 80.4\% & 14.6\% & 5.0\% \\
+ & Guideline compliance  & 85.9\% & 11.0\% & 3.1\% \\
+\midrule
+Checker & Semantic preservation & 56.0\% & 31.9\% & 12.2\% \\
+($n{=}1{,}843$) & Dialect authenticity  & 45.8\% & 48.9\% & 5.2\% \\
+ & Guideline compliance  & 72.1\% & 27.5\% & 0.4\% \\
+\midrule
+All & Semantic preservation & 66.1\% & 24.7\% & 9.2\% \\
+($n{=}2{,}480$) & Dialect authenticity  & 54.7\% & 40.1\% & 5.2\% \\
+ & Guideline compliance  & 75.6\% & 23.2\% & 1.1\% \\
+\bottomrule
+\end{tabular*}
+\caption{Raw, \emph{pre-adjudication} review ratings over all reviews attached to the 2,400 finalized rewrites, by rater group (Expert: human expert reviewers; Checker: automated screening checker; percentages of ratings per criterion). \emph{Partial}/\emph{No} ratings triggered rewriting or rejection; all finalized rewrites passed their final round. Criteria are defined in Appendix~\ref{app:quality}; the strict-authenticity subset is in Appendix~\ref{app:strict}.}
+\label{tab:review_summary_combined}
+\end{table}

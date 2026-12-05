@@ -1,0 +1,16 @@
+% Source: scripts/rebuttal/m1_run_base_instruct.py (inference, Molab) + m1_analyze_base_instruct.py
+% -> paper_artifacts/rebuttal/m1_base_instruct/ (candidate_comparison_table.tex copied to table/).
+\section{Base vs.\ Instruct Checkpoints}
+\label{app:base_instruct}
+
+We compare Qwen2.5 Base and Instruct checkpoints (3B and 7B) under two protocols (sxJf Q2); the main text (\Sectionref{sec:results}) uses the candidate-scoring numbers.
+
+\noindent\textbf{(a) Candidate scoring (main text).}
+Both checkpoints score the fixed candidate set of task labels (ER, NLI, MCQA) under identical plain prompts, sidestepping the JSON-format failures of base models. Per task, each cell reports Standard / dialect-mean score / signed drop:
+
+\input{table/base_instruct_candidate}
+
+Instruction tuning raises Standard scores substantially (most visibly ER for the 7B pair, $22.0$ vs.\ $37.0$) but has a mixed effect on the dialect gap: the 7B NLI gap shrinks from 1.7\pp{} to $-0.2$\pp{} while the 7B MCQA gap grows from 1.3\pp{} to 3.5\pp, and the 3B gaps change little. Bootstrap CIs on the change in gap include zero for every task and model pair, so no reliable post-training effect on dialect robustness is measured in either direction.
+
+\noindent\textbf{(b) Free generation with chat templates.}
+Under the benchmark's generation protocol (all four tasks, chat templates applied), base checkpoints almost never follow the JSON format: the 7B base returns a valid NLI label on only 5.7\% of inputs, which is why QA has no generation-based number for base models and why protocol (a) is used for the comparison. Generation-based Instruct numbers and further details are released with the artifacts.

@@ -1,0 +1,51 @@
+% Source: src/prompting.py (build_prompt, prompt_strategy="direct"). Copied verbatim on 2026-12-02; keep in sync with the code.
+\section{Prompts and Output Parsing}
+\label{app:prompts}
+
+All models receive the same Vietnamese task instruction for the Standard input and for every dialectal variant; only the task-bearing field changes. Placeholders are shown in angle brackets. Each prompt ends with the instruction to return valid JSON only (\textit{``Chỉ trả lời JSON hợp lệ, không giải thích.''} --- ``Answer with valid JSON only, no explanation.'').
+
+\begin{promptbox}[Emotion recognition]\label{prompt:er}
+Bạn là hệ thống phân loại cảm xúc tiếng Việt.\\
+Chọn đúng một nhãn trong danh sách sau: Anger, Disgust, Enjoyment, Fear, Sadness, Surprise, Other.\\
+Chỉ trả lời JSON hợp lệ, không giải thích.\\
+Định dạng: \{"label":"\textless nhãn\textgreater"\}\\
+Câu: \textless\textit{utterance}\textgreater\\
+JSON:
+\end{promptbox}
+
+\begin{promptbox}[Natural language inference]\label{prompt:nli}
+Xác định quan hệ NLI giữa tiền đề và giả thuyết.\\
+Chọn đúng một nhãn: entailment, neutral, contradiction.\\
+Chỉ trả lời JSON hợp lệ, không giải thích.\\
+Định dạng: \{"label":"\textless nhãn\textgreater"\}\\
+Tiền đề: \textless\textit{premise}\textgreater\\
+Giả thuyết: \textless\textit{hypothesis}\textgreater\\
+JSON:
+\end{promptbox}
+
+\begin{promptbox}[Extractive question answering]\label{prompt:qa}
+Trả lời câu hỏi dựa trên ngữ cảnh.\\
+Câu trả lời phải là một cụm ngắn được tìm thấy trong ngữ cảnh. Nếu không có câu trả lời, dùng unanswerable.\\
+Chỉ trả lời JSON hợp lệ, không giải thích.\\
+Định dạng: \{"answer":"\textless câu trả lời\textgreater"\}\\
+Ngữ cảnh: \textless\textit{context}\textgreater\\
+Câu hỏi: \textless\textit{question}\textgreater\\
+JSON:
+\end{promptbox}
+
+\begin{promptbox}[Multiple-choice reading comprehension]\label{prompt:mcqa}
+Đọc ngữ cảnh và chọn một đáp án đúng nhất trong bốn lựa chọn A, B, C, D.\\
+Chỉ trả lời JSON hợp lệ, không giải thích.\\
+Định dạng: \{"answer":"A"\}\\
+Ngữ cảnh: \textless\textit{context}\textgreater\\
+Câu hỏi: \textless\textit{question}\textgreater\\
+Lựa chọn:\\
+A. \textless\textit{option}\textgreater \quad B. \textless\textit{option}\textgreater \quad C. \textless\textit{option}\textgreater \quad D. \textless\textit{option}\textgreater\\
+JSON:
+\end{promptbox}
+
+\noindent\textbf{English translations.} ER: \emph{``You are a Vietnamese emotion classification system. Choose exactly one label from: Anger, Disgust, Enjoyment, Fear, Sadness, Surprise, Other. [\dots] Format: \{"label":"<label>"\}. Sentence: <utterance>.''} NLI: \emph{``Determine the NLI relation between the premise and the hypothesis. Choose exactly one label: entailment, neutral, contradiction. [\dots] Premise: <premise>. Hypothesis: <hypothesis>.''} QA: \emph{``Answer the question based on the context. The answer must be a short phrase found in the context. If there is no answer, use `unanswerable'. [\dots] Context: <context>. Question: <question>.''} MCQA: \emph{``Read the context and choose the best of the four options A--D. [\dots] Options: A.\ <option> \dots''}
+
+\noindent\textbf{Decoding and templates.} All runs use deterministic decoding (\texttt{do\_sample=False}; GPT-4o \texttt{temperature=0}), a maximum of 48 new tokens, and batch size 1. Every prompt is passed through the model's own chat template when the tokenizer provides one (all nine open-weight models; the QA/NLI/ER/MCQA instruction text is unchanged). Label probabilities for the confidence analysis are collected for the nine open-weight models only (\Appendixref{app:confidence}).
+
+\noindent\textbf{Output parsing.} The parser scans the response for \texttt{\{...\}} blocks (rightmost first), parses the first valid JSON object carrying the task's key (\texttt{label} for ER/NLI, \texttt{answer} for QA/MCQA), and normalizes the value (e.g., mapping lowercase emotion names to the label set; extracting the option letter for MCQA). If no valid JSON object is found, a fallback extracts the first line via task-specific heuristics (label-substring matching for ER/NLI, \texttt{unanswerable} detection for QA, the first \texttt{A--D} token for MCQA); if that also fails, the raw first line is kept. A prediction that does not match any gold answer is scored as incorrect---there is no special handling of parse failures beyond the fallback, and format-compliance rates per model and dialect are reported in \Appendixref{app:full_results} (nine of ten models violate the JSON schema on $\leq$2.5\% of dialect inputs, with no dialect trend; Vistral-7B substitutes a Vietnamese key, which the fallback recovers).

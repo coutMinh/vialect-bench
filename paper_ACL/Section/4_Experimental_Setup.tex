@@ -1,0 +1,63 @@
+\section{Experimental Setup}
+\label{sec:experiments}
+
+We evaluate LLM robustness on \vialect, which provides six meaning-preserving dialectal variants for each standard Vietnamese instance across four task families. Our experiments are organized around four research questions:
+
+\vspace{-0.3\baselineskip}
+\keyquestion{
+\noindent\textbullet\quad
+\researchquestion{How much, and where, does meaning-preserving dialectal variation degrade LLM performance across models, tasks, and dialect groups?}{rq:robustness}
+
+\vspace{2pt}
+\noindent\textbullet\quad
+\researchquestion{Which dialectal linguistic features are associated with model failures, and why do they fail?}{rq:linguistic}
+
+\vspace{2pt}
+\noindent\textbullet\quad
+\researchquestion{Which model factors (scale, post-training, regional adaptation, recency) relate to dialect robustness?}{rq:factors}
+
+\vspace{2pt}
+\noindent\textbullet\quad
+\researchquestion{Can dialect-to-standard normalization recover the gap, and do models answer in the input dialect?}{rq:mitigation}
+
+\minh{Erase RQ3 (mention it inside the RQ1, then add another RQ for analyzing the model behavior: Dialect knowledge != Dialect understanding}
+}
+\TODO{Phase 3: finalize RQ wording once results for RQ2--RQ4 are in.}
+
+\noindent\textbf{Models.} We evaluate ten instruction-tuned models: nine open-source models and one proprietary model. \ding{182} The open-source models include three Qwen2.5-Instruct
+variants (0.5B, 3B, and 7B)~\citep{qwen2025qwen25technicalreport},
+Llama-3.1-8B-Instruct~\citep{grattafiori2024llama3herdmodels},
+Mistral-7B-Instruct-v0.3~\citep{jiang2023mistral7b},
+Gemma-2-9B-IT~\citep{gemmateam2024gemma2improvingopen}, and
+Gemma-3-4B-IT~\citep{gemmateam2025gemma3technicalreport} as general-purpose models, together with Vistral-7B-Chat~\cite{chien2023vistral} and
+SeaLLMs-v3-7B-Chat~\cite{zhang-etal-2025-seallms} as Vietnamese- and Southeast
+Asian-adapted models, respectively.\footnote{All open-source models are accessed through Hugging Face.}
+\ding{183} We additionally evaluate the closed-source model
+GPT-4o.\footnote{OpenAI API, \url{https://platform.openai.com/docs/api-reference}; we use the fixed \texttt{gpt-4o-2024-08-06} API snapshot. Accessed on 5th July 2026.}
+This selection enables comparisons across model scales and families and examines whether regional language adaptation or stronger general-purpose capabilities improves robustness to Vietnamese dialectal variation.
+\TODO{Phase 2: add recent open-weight (dense + MoE) and frontier proprietary models (AC: ``only evaluating old LLMs''; 78qm Q1). Add Qwen2.5 Base checkpoints for the post-training comparison (RQ3).}
+
+\noindent\textbf{Implementation.} We use direct prompting as the primary inference setting for all models (prompts in \Appendixref{app:prompts}). Each benchmark instance is evaluated in its Standard Vietnamese form and across all corresponding dialectal variants using the same task-specific instruction. Models are required to return a JSON-formatted response, which is subsequently parsed into a task-specific prediction. We use deterministic decoding throughout: for Hugging Face models, we disable sampling by setting
+\texttt{do\_sample=False}, whereas GPT-4o is queried with
+\texttt{temperature=0}. These deterministic decoding settings ensure that
+differences between Standard Vietnamese and dialectal variants primarily
+reflect input variation rather than stochasticity during generation.
+
+
+\noindent\textbf{Evaluation.}
+We evaluate MCQA, NLI, and ER using accuracy, and extractive QA using token-level F1 with exact match (EM) reported alongside (aS43 Q3/Q5). Because accuracy and token-level F1 measure different task-specific outcomes, cross-task averages are descriptive summaries rather than a unified score. To quantify dialect-induced degradation, we subtract performance on each dialectal variant from performance on its matched Standard input, $\mathrm{gap}_d = S_{\mathrm{Std}} - S_d$, reported in signed percentage points (\pp) with positive values indicating degradation; model-level gaps average the six per-dialect gaps over the same source cases.
+
+We additionally report flip rates over matched Standard--dialect pairs. For QA, flip correctness uses exact match, while token-level F1 remains the primary performance metric.
+
+\begin{definition}[Harmful-flip rate]
+The share of matched Standard--dialect pairs answered correctly in Standard Vietnamese but incorrectly in the dialectal form. The unconditional HFR uses all matched pairs as the denominator; the \emph{conditional} HFR restricts the denominator to pairs the model answers correctly in Standard Vietnamese, separating instability from floor effects. The \emph{beneficial-flip} rate is the converse (Standard-incorrect, dialect-correct), and \emph{prediction disagreement} is the share of pairs whose normalized predictions differ regardless of correctness.
+\end{definition}
+
+Uncertainty is quantified with a paired cluster bootstrap over the 400 source instances (2,000 resamples; the six dialectal variants of a resampled instance are kept together), yielding 95\% CIs for per-model gaps. Responses that do not contain a parseable JSON object with the required key are recovered by a fallback extractor (\Appendixref{app:prompts}); if no valid answer is recovered, the prediction is scored as incorrect. Format-compliance rates per model and dialect are reported in \Appendixref{app:prompts}.
+
+For MCQA, NLI, and ER, we further measure confidence erosion~\cite{nguyen2026urag}, the mean decrease in gold-label probability among examples predicted correctly in both their Standard and dialectal forms. GPT-4o is excluded from this analysis because comparable label probabilities are unavailable; results are reported in \Appendixref{app:confidence}.
+
+% Text kept from the AAAI version (was hidden with \iffalse). Consider restoring (answers aS43 / AI review on heterogeneous metrics):
+% Regional summaries use PNB for Northern Vietnamese, PNN for Southern Vietnamese, and the unweighted average of PNT1--PNT4 for Central Vietnamese.
+% Confidence erosion is the mean decrease in probability assigned to the gold label from the Standard input to its dialectal counterpart, with positive values indicating lower confidence under dialectal variation.
+% To quantify dialect-induced degradation, we subtract performance on each dialectal variant from performance on its matched Standard Vietnamese input, such that positive values indicate lower performance under dialectal variation. Model-, task-, dialect-, and overall summaries are computed using unweighted macro-averages over the relevant dimensions. Because accuracy and token-level F1 measure different task-specific outcomes, cross-task averages should be interpreted as descriptive summaries rather than as a unified benchmark score.

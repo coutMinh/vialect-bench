@@ -1,0 +1,53 @@
+% ============================================================
+% RQ2 (linguistic causes; sources: T5 + N2) and RQ3 (mitigation; source: M2)
+% are the partner's sections. RQ4 (model behavior) is Minh's --- skeleton only.
+% Model factors (old RQ3) moved into Sec. 5 (RQ1) per Minh's decision.
+% All numbers are re-derived from committed scripts/outputs (2026-12-03/05):
+% paper_artifacts/rebuttal/{t5_linguistic_causes,n2_qa_error_taxonomy}/.
+% ============================================================
+
+\section{RQ2: Why Do Models Fail on Dialectal Inputs?}
+\label{sec:rq2}
+
+\noindent\textbf{Two lexical triggers explain a disproportionate share of failures.}
+Following the substitution inventory of \Appendixref{app:rewrite}, we contrast the flip rate of rewrites that replace a given Standard word with its dialectal counterpart against rewrites of the same question that leave it unchanged, adjusting for dialect group and model (aS43 Q6; \Appendixref{app:rewrite}). Rewriting the negation \textit{không}$\rightarrow$\textit{nỏ} raises the error rate by $+8.9$\pp{} (95\% CI $[4.6, 13.9]$) and rewriting the interrogative \textit{nào}$\rightarrow$\textit{mô} by $+9.8$\pp{} ($[4.2, 16.8]$). In a logistic model with task, dialect, and model fixed effects, interrogative replacements carry an adjusted odds ratio of $\approx 4.9$ on QA and negation $\approx 2.2$ on NLI; together the two categories account for roughly one fifth of all harmful flips. By contrast, several equally frequent regional substitutions---\textit{chi}, \textit{răng}, \textit{ni}, \textit{tau}---show no measurable effect after dialect adjustment, so the brittleness is word-specific rather than a general reaction to any dialectal marker.
+
+\begin{datasetexample}
+  \tasktag{MCQA} \hfill \texttt{MCQA\_0123\_6}\par\smallskip
+  \textbf{Standard:} \emph{Chi tiết nào \textbf{không} nói lên tình cảm của các nhân vật đối với quê hương?} (gold: C)
+
+  \smallskip
+  Under PNT1, the negation becomes \textit{nỏ} (\emph{Chi tiết nào \textbf{nỏ} nói lên\ldots}): seven of ten models---including GPT-4o---switch to the wrong option A, a detail that \emph{does} express the characters' feelings, i.e., they miss the negation. Under PNN (\textit{không}$\rightarrow$\textit{hông}) four models fail. Under PNT3, which rewrites only \textit{các}$\rightarrow$\textit{mấy} and keeps the negation, no model fails; the Standard control is answered correctly by seven of ten models.
+\end{datasetexample}
+
+\noindent\textbf{Negation rewrites invert NLI decisions.}
+Among NLI harmful flips whose rewrite touches a negated stem, about 70\% swap entailment with contradiction rather than degrading to neutral, indicating that models misread the polarity of the dialectal premise--hypothesis pair rather than becoming generally uncertain.
+
+\noindent\textbf{QA failures are failures of question understanding, not context alignment.}
+Because QA rewrites only the question while keeping the Standard context, failures could in principle reflect either misreading the dialectal question or failing to align it with the passage (S8qy Q2). We taxonomy all 321 QA pairs that flip from Standard-correct to dialect-incorrect across the ten models. Their wrong answers overlap the gold sentence or span in 77.9\% of cases (61.1\% near-miss boundaries, 16.8\% right sentence, wrong constituent), echo the question in 7.2\%, and are ungrounded in 15.0\%; none extract a plausible span from elsewhere in the passage. Moreover, the flip rate is 22.5\% when the interrogative word of the question is rewritten, against 6.6\% when it is not (pooled risk ratio 3.42, 95\% CI $[2.39, 5.49]$). Both facts point to \emph{dialectal question comprehension} as the failure site; a prompt-based counterfactual that restores only the Standard question word is evaluated in \Sectionref{sec:rq4}.
+
+\begin{discussion}[Takeaway for RQ2]
+Failures concentrate on a small set of function-word triggers---negation (\textit{nỏ}) and interrogatives (\textit{mô})---whose Standard counterparts are grammaticalized differently across regions. In QA, models still locate the right evidence region; what breaks is reading the dialectal question itself.
+\end{discussion}
+
+% ---- Model factors (old RQ3) moved to Sec. 5 (RQ1) ----
+
+\section{RQ3: Can Normalization Recover the Gap?}
+\label{sec:rq3}
+
+\noindent\textbf{Dialect-to-standard normalization recovers most, but not all, of the gap.}
+We apply a pretrained mBART dialect-to-standard normalizer (ViDia2Std) to all 2,400 dialectal inputs, keeping prompts and decoding identical, and re-run every model (sxJf Q3; \Appendixref{app:normalization}). Average performance rises by $+1.85$\pp{} across the four tasks, recovering 65.5\% of the $2.82$\pp{} reference gap. Gains are largest where the gap is largest: PNT3 improves by $+4.7$\pp{} and PNT2 by $+3.4$\pp, while PNB changes by $-0.3$\pp; by task, QA gains $+3.9$\pp{} (token F1; EM $+1.6$\pp), NLI $+1.5$, ER $+1.1$, and MCQA $+0.9$\pp. Restricting to hard failures (model--case pairs correct on Standard but wrong on at least three of six dialects), normalization rescues the PNT3 answer in 106 of 175 cases (60.6\%).
+
+Normalization is, however, an imperfect substitute for genuine dialect understanding. The checkpoint occasionally edits task-critical material while removing a dialect cue: in \texttt{MCQA\_0147\_4}/PNT2 it fixes the question's \textit{mô}$\rightarrow$\textit{nào} but corrupts option B from ``Khổ 3'' to ``Khổ 2'' (four of ten models flip to incorrect), and in \texttt{NLI\_1465}/PNT4 it introduces an unsupported negation (three models flip to incorrect). Normalization should therefore be read as a measured mitigation baseline whose failure modes are informative, not as a solution. Whether models \emph{know} the meanings of the dialect words they fail to use---and whether providing those meanings helps---is the subject of \Sectionref{sec:rq4}.
+
+\begin{discussion}[Takeaway for RQ3]
+A dialect-to-standard front-end recovers about two thirds of the measured gap, confirming that the gap is largely a surface-form phenomenon; its residual errors come from meaning-altering normalizations, which motivates evaluating dialect understanding directly rather than only normalizing it away.
+\end{discussion}
+
+% ============================================================
+% RQ4 (model behavior: dialect knowledge vs. dialect understanding) --- Minh's
+% section. Design in Model_behavior.md (E0--E4, interventions C0--C7, KUG/SUG/OKR).
+% ============================================================
+\section{RQ4: Do Models Know Dialect Words They Cannot Use?}
+\label{sec:rq4}
+\TODO{Minh: pilot on 100--200 variants containing \textit{nỏ}/\textit{mô} with control words \textit{chi}, \textit{răng}, \textit{ni}, \textit{tau}; conditions C0/C2/C3/C5/C7 + full normalization (M2 outputs); metrics KUG/SUG/OKR. Note: only 8 questions have \textit{nỏ} as the sole edit (\textit{mô}: 31; \texttt{t5\_linguistic\_causes/t14\_single\_edit\_by\_word.csv}), so the pilot must include multi-edit questions and gloss every edited span.}

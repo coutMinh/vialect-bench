@@ -1,0 +1,63 @@
+% \begin{table}[t]
+% \centering
+% \scriptsize
+% \setlength{\tabcolsep}{2.5pt}
+% \renewcommand{\arraystretch}{1.05}
+% \resizebox{\columnwidth}{!}{%
+% \begin{tabular}{lrrrr}
+% \toprule
+% Group & Standard PPL & Dialect PPL & PPL ratio & Length ratio \\
+% \midrule
+% \multicolumn{5}{l}{\textit{By dialect}} \\
+% PNB  & 93.178 & 82.909  & 0.926 & 0.995 \\
+% PNN  & 93.178 & 136.919 & 1.493 & 0.984 \\
+% PNT1 & 93.178 & 166.437 & 1.905 & 0.997 \\
+% PNT2 & 93.178 & 257.017 & 2.726 & 0.991 \\
+% PNT3 & 93.178 & 263.194 & $\textbf{3.334}$ & 0.989 \\
+% PNT4 & 93.178 & 158.199 & 1.903 & 0.986 \\
+% \midrule
+% \multicolumn{5}{l}{\textit{By task}} \\
+% MCQA    & 21.998  & 31.260  & 1.444 & 0.995 \\
+% NLI     & 132.429 & 239.129 & 2.244 & 0.998 \\
+% QA      & 47.171  & 103.105 & $\textbf{2.385}$ & 0.985 \\
+% Emotion & 171.115 & 336.290 & 2.118 & 0.982 \\
+% \midrule
+% All & 93.178 & 177.446 & $\textbf{2.048}$ & 0.990 \\
+% \bottomrule
+% \end{tabular}%
+% }
+% \caption{Intrinsic dataset evaluation using Qwen2.5-0.5B as a fixed scorer. Standard and dialect PPL are arithmetic means of sequence-level perplexities; PPL and length ratios are arithmetic means of within-pair ratios. Confidence intervals use source-clustered bootstrap resampling.}
+% \label{tab:intrinsic}
+% \end{table}
+
+\begin{table}[!b]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Group & Standard PPL & Dialect PPL & PPL ratio & Length ratio \\
+\midrule
+\multicolumn{5}{l}{\textit{By dialect}} \\
+PNB  & 93.178 & 82.909  & 0.926 & 0.995 \\
+PNN  & 93.178 & 136.919 & 1.493 & 0.984 \\
+PNT1 & 93.178 & 166.437 & 1.905 & 0.997 \\
+PNT2 & 93.178 & 257.017 & 2.726 & 0.991 \\
+PNT3 & 93.178 & 263.194 & $\textbf{3.334}$ & 0.989 \\
+PNT4 & 93.178 & 158.199 & 1.903 & 0.986 \\
+\midrule
+\multicolumn{5}{l}{\textit{By task}} \\
+MCQA    & 21.998  & 31.260  & 1.444 & 0.995 \\
+NLI     & 132.429 & 239.129 & 2.244 & 0.998 \\
+QA      & 47.171  & 103.105 & $\textbf{2.385}$ & 0.985 \\
+Emotion & 171.115 & 336.290 & 2.118 & 0.982 \\
+\midrule
+All & 93.178 & 177.446 & $\textbf{2.048}$ & 0.990 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Dataset quality evaluated with \texttt{Qwen2.5-0.5B} as a fixed scorer. Standard and dialect PPL are averaged across sequences, while PPL and length ratios are averaged across matched pairs.}
+\label{tab:intrinsic}
+\end{table}
