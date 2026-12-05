@@ -1,0 +1,33 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/dialects_thumb.pdf}
+    \caption{\textbf{Overview of how Vietnamese dialectal variation affects LLM interpretation and leads to unfaithful responses.}}
+    \label{fig:overview}
+    \TODO{Phase 3: redraw with a multi-span rewrite (promised to 78qm) using a trigger with a measured effect (\textit{nỏ}/\textit{mô}); our analysis finds no effect for \textit{chi} after dialect adjustment.}
+\end{figure}
+
+Large Language Models (LLMs) have become a dominant paradigm in natural language processing (NLP), achieving state-of-the-art performance across a wide range of tasks~\cite{zhao2026surveylargelanguagemodels}. However, their reliability remains fragile under natural input variation, including changes in wording, style, and linguistic form, which can lead to performance degradation~\cite{zhu2024promptrobustevaluatingrobustnesslarge}. Beyond inference-time perturbations, prior research has shown that properties of training data are strongly associated with the adversarial robustness of transformer-based language models~\cite{dang-etal-2024-curious}. Robustness concerns also extend to retrieval-augmented language models, where unreliable or manipulated external information can compromise prediction accuracy, privacy, and fairness~\cite{tran2026retrieved}.
+\TODO{Consider cutting the two previous sentences (tangential; saves space).}
+Among these forms of natural variation, dialectal variation is especially important. Unlike synthetic perturbations, dialectal variation reflects language use by real communities, yet it can still shift model predictions and amplify fairness or safety concerns~\cite{hofmann2024aigenerates,faisal2024dialectbench}. Recent benchmarks have examined this problem in English, Arabic, and multilingual settings~\cite{ziems-etal-2022-value,ziems2022multivalue,mousi-etal-2025-aradice,faisal2024dialectbench,lin2025redial,gupta2025endive}, consistently showing that models that perform well on standardized language may remain unreliable when processing regional varieties.
+
+This issue is especially important for Vietnamese, where substantial regional variation exists across Northern, Central, and Southern dialects, with further diversity at the provincial level. These varieties differ in lexical choices, pronouns, discourse particles, interrogatives, and function words, many of which can be task-critical for language understanding. \Figureref{fig:overview} illustrates how a meaning-preserving dialectal expression can still lead to model misunderstanding.
+
+\noindent\textbf{Research Gaps and Significance.} \ding{182} Current Vietnamese LLM benchmarks predominantly evaluate models using standardized written Vietnamese, which is closely associated with the Northern variety~\cite{bui-etal-2025-vmlu,ho2020emotionrecognitionvietnamesesocial,vanhuynh2025newbenchmarkdatasetmixtureofexperts,Luu_2025,Nguyen_2022}, rather than controlled regional dialectal variants. Consequently, it remains unclear whether LLMs produce consistent predictions when prompted with meaning-equivalent regional Vietnamese forms rather than standard Vietnamese. \ding{183} Existing Vietnamese dialect studies have mainly framed regional variation as a dialect-to-standard normalization problem~\cite{le2023centralnorthern,ta2026vidia2std}. \citet{le2023centralnorthern} introduce a Central--Northern parallel corpus, while ViDia2Std~\cite{ta2026vidia2std} provides a nationwide corpus covering all 63 provinces. These resources show that normalizing dialectal inputs can benefit downstream tasks such as sentiment analysis and machine translation. However, they do not directly test whether LLMs themselves are robust to meaning-preserving dialectal inputs. Because they do not provide multiple dialectal variants of the same gold-labeled source instance, these datasets lack the controlled structure required for comparable model decisions across dialects and therefore cannot quantify dialect-induced performance drops, prediction flips, or task-specific failure patterns.
+
+\textit{Our work fills this gap by introducing a unified robustness benchmark for evaluating LLMs across emotion recognition (ER), natural language inference (NLI), question answering (QA), and multiple-choice question answering (MCQA). Each standard Vietnamese instance is rewritten into six meaning-preserving regional dialectal variants, while preserving the meaning. Following this design, the standard and dialectal inputs differ primarily in regional linguistic form, allowing observed performance changes to be attributed to dialectal variation. Moreover, the selected tasks require different model capabilities, including reasoning, evidence extraction, and answer selection, allowing us to examine whether dialectal variation affects these abilities differently.}
+
+\noindent\textbf{Novelties and Contributions.}
+Our main contributions are summarized as follows:
+\contribution{
+\begin{enumerate}[leftmargin=*,nosep]
+    \item We introduce \vialect, the first end-to-end human-annotated parallel benchmark for evaluating Vietnamese LLM robustness under meaning-preserving dialectal variation, covering six regional dialect groups and four language-understanding tasks.
+
+    \item We introduce a controlled framework for evaluating performance and prediction flips across matched Standard Vietnamese and dialectal inputs in four tasks, and benchmark ten open- and closed-source instruction-tuned models across tasks and regions.
+
+    \item We illustrate that no evaluated model is fully robust to Vietnamese dialect variation: all four task families are affected; QA exhibits the greatest degradation; and the Central subgroups PNT2 and PNT3 consistently produce the largest performance losses and harmful flips. These results demonstrate that strong performance in Standard Vietnamese does not guarantee reliable behavior across regional varieties.
+\end{enumerate}
+}
+\TODO{Phase 3: add a diagnostic contribution (RQ2: question words / negation as failure triggers; QA failures are question understanding, not context alignment) and a model-factor/mitigation contribution (RQ3--RQ4); scope novelty against VALUE/Multi-VALUE (AI review); qualify ``QA greatest degradation'' given F1 vs.\ accuracy (aS43).}

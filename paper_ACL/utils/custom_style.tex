@@ -1,0 +1,373 @@
+% ============================================================
+%  custom_style.tex
+%  Cross-reference commands with colored, clickable hyperlinks
+%
+%  REQUIRED packages in your main .tex file:
+%    \usepackage[colorlinks=true]{hyperref}
+%    \usepackage{xcolor}
+%
+%  USAGE: \input{custom_style} in your preamble
+% ============================================================
+
+% ------------------------------------------------------------
+%  Color definitions
+% ------------------------------------------------------------
+
+\definecolor{Fgcolor}{HTML}{DD0303}        % Figure    — red
+\definecolor{Sectioncolor}{HTML}{E74D3B}   % Section   — orange-red
+\definecolor{Subsectioncolor}{HTML}{E74D3B}% Subsection— orange-red
+\definecolor{Equationcolor}{HTML}{E74D3B}  % Equation  — orange-red
+\definecolor{Tablecolor}{HTML}{E74D3B}     % Table     — orange-red
+\definecolor{Appendixcolor}{HTML}{E74D3B}  % Appendix  — orange-red
+\definecolor{Observationcolor}{HTML}{6a994e} % Observation — green
+\definecolor{Algcolor}{HTML}{9305f2}       % Algorithm — purple
+\definecolor{Promptcolor}{HTML}{FF6C0C}    % Prompt    — orange
+\definecolor{RQcolor}{HTML}{001BB7}        % RQ        — dark blue
+\definecolor{Definitioncolor}{HTML}{1D5FA3}   % Definition — steelblue
+% \definecolor{Contributioncolor}{HTML}{C025CB} % Contribution —purple
+\definecolor{Contributioncolor}{HTML}{1D5FA3}
+\definecolor{Noveltycolor}{HTML}{0077AA}      % Novelty — teal-blue
+\definecolor{FutureworkColor}{HTML}{B07000}   % Future Work — amber
+\definecolor{Attack}{HTML}{E74D3B} 
+\definecolor{Defense}{HTML}{5D956E}
+\definecolor{Method}{HTML}{1D5FA3}
+\definecolor{RQBoxColor}{HTML}{FFFDF2}   % very light pastel yellow
+\definecolor{RQFrameColor}{HTML}{E8DFA8} % very soft yellow border
+\definecolor{myyellow}{HTML}{FFDF00}
+\definecolor{DatasetBlue}{RGB}{120, 170, 220}
+\definecolor{DatasetGreen}{RGB}{68, 145, 92}
+\definecolor{DatasetRed}{RGB}{190, 80, 70}
+% ------------------------------------------------------------
+%  Colored label words  (used internally by the ref commands)
+% ------------------------------------------------------------
+
+\newcommand{\Figure}{\textcolor{Fgcolor}{Figure}}
+\newcommand{\Section}{\textcolor{Sectioncolor}{Section}}
+\newcommand{\Subsection}{\textcolor{Subsectioncolor}{Subsection}}
+\newcommand{\Equation}{\textcolor{Equationcolor}{Equation}}
+\newcommand{\Table}{\textcolor{Tablecolor}{Table}}
+\newcommand{\Appendix}{\textcolor{Appendixcolor}{Appendix}}
+\newcommand{\Observation}{\textcolor{Observationcolor}{Observation}}
+\newcommand{\Algorithm}{\textcolor{Algcolor}{Algorithm}}
+\newcommand{\Prompt}{\textcolor{Promptcolor}{Prompt}}
+\newcommand{\RQ}{\textcolor{RQcolor}{RQ}}
+\newcommand{\Definition}{\textcolor{Definitioncolor}{Definition}}
+
+
+
+% ------------------------------------------------------------
+%  Colored special words  (used internally by the ref commands)
+% ------------------------------------------------------------
+\definecolor{accuracy}{HTML}{5D956E}
+\definecolor{privacy}{HTML}{5B99D3}
+\definecolor{fairness}{HTML}{F09654}
+
+
+
+% ------------------------------------------------------------
+%  Cross-reference commands
+%
+%  Each command produces:   <ColoredWord> <ColoredNumber>
+%  and the number is a clickable hyperlink.
+%
+%  Usage examples:
+%    \Figureref{fig:overview}     →  Figure 1
+%    \Sectionref{sec:intro}       →  Section 2
+%    \Tableref{tab:results}       →  Table 3
+%    \Equationref{eq:loss}        →  Equation 4
+%    \Subsectionref{subsec:method}→  Subsection 2.1
+%    \Appendixref{app:proofs}     →  Appendix A
+%    \Observationref{obs:one}     →  Observation 1
+%    \Algorithmref{alg:main}      →  Algorithm 1
+%    \Promptref{prompt:zero}      →  Prompt 1
+%    \RQref{rq:first}             →  RQ1
+% ------------------------------------------------------------
+
+\newcommand{\Figureref}[1]{%
+  \Figure~{\hypersetup{linkcolor=Fgcolor}\ref{#1}}}
+
+\newcommand{\Sectionref}[1]{%
+  \Section~{\hypersetup{linkcolor=Sectioncolor}\ref{#1}}}
+
+\newcommand{\Subsectionref}[1]{%
+  \Subsection~{\hypersetup{linkcolor=Subsectioncolor}\ref{#1}}}
+
+\newcommand{\Equationref}[1]{%
+  \Equation~{\hypersetup{linkcolor=Equationcolor}\ref{#1}}}
+
+\newcommand{\Tableref}[1]{%
+  \Table~{\hypersetup{linkcolor=Tablecolor}\ref{#1}}}
+
+\newcommand{\Appendixref}[1]{%
+  \Appendix~{\hypersetup{linkcolor=Appendixcolor}\ref{#1}}}
+
+\newcommand{\Observationref}[1]{%
+  \Observation~{\hypersetup{linkcolor=Observationcolor}\ref{#1}}}
+
+\newcommand{\Algorithmref}[1]{%
+  \Algorithm~{\hypersetup{linkcolor=Algcolor}\ref{#1}}}
+
+\newcommand{\Promptref}[1]{%
+  \Prompt~{\hypersetup{linkcolor=Promptcolor}\ref{#1}}}
+
+\newcommand{\RQref}[1]{%
+  \RQ~{\hypersetup{linkcolor=RQcolor}\ref{#1}}}
+\newcommand{\Definitionref}[1]{%
+  \Definition~{\hypersetup{linkcolor=Definitioncolor}\ref{#1}}}
+% ============================================================
+%  End of custom_style.tex
+% ============================================================
+
+\newcounter{definition}
+\renewcommand{\thedefinition}{\arabic{definition}}
+
+\newenvironment{definition}[1][]%
+{%
+    \refstepcounter{definition}%
+    \tcolorbox[
+        enhanced,
+        colback=white,
+        colframe=white,
+        leftrule=0.4mm,
+        rightrule=0.4mm,
+        toprule=0.4mm,
+        bottomrule=0.4mm,
+        arc=0mm,
+        left=0pt, right=0pt, top=2pt, bottom=2pt,
+        breakable,
+        borderline north={0.4mm}{0pt}{Definitioncolor},
+        borderline south={0.4mm}{0pt}{Definitioncolor}
+    ]
+    \textbf{\textcolor{Definitioncolor}{\textit{Definition~\thedefinition}}}%
+    \ifx\relax#1\relax\else~(\textit{#1}).\fi%
+}
+{%
+    \endtcolorbox
+}
+
+
+% ============================================================
+%  CONTRIBUTION ENVIRONMENT  (purple left border)
+% ============================================================
+
+\newcommand{\contribution}[1]{%
+\begin{tcolorbox}[
+    enhanced,
+    colback=Contributioncolor!5!white,
+    colframe=Contributioncolor,
+    leftrule=2mm,
+    rightrule=0mm,
+    toprule=0mm,
+    bottomrule=0mm,
+    arc=0mm,
+    left=5pt,
+    right=5pt,
+    top=5pt,
+    bottom=5pt,
+    breakable,
+    leftlower=2mm,
+    leftupper=2mm
+]
+\normalsize
+\noindent{\itshape #1\par}
+\end{tcolorbox}
+}
+
+% ============================================================
+%  NOVELTY ENVIRONMENT  (teal-blue left border)
+% ============================================================
+
+\newcommand{\novelty}[1]{%
+\begin{tcolorbox}[
+    enhanced,
+    colback=Noveltycolor!5!white,
+    colframe=Noveltycolor,
+    leftrule=2mm,
+    rightrule=0mm,
+    toprule=0mm,
+    bottomrule=0mm,
+    arc=0mm,
+    left=5pt,
+    right=5pt,
+    top=5pt,
+    bottom=5pt,
+    breakable,
+    leftlower=2mm,
+    leftupper=2mm
+]
+\setlength{\parindent}{0pt}%
+\normalsize
+\noindent\textit{#1}
+\end{tcolorbox}
+}
+
+% ============================================================
+%  FUTURE WORK ENVIRONMENT  (amber left border)
+% ============================================================
+
+\newcounter{futurework}
+\renewcommand{\thefuturework}{\arabic{futurework}}
+
+\newenvironment{futurework}[1][]%
+{%
+    \refstepcounter{futurework}%
+    \tcolorbox[
+        enhanced,
+        colback=FutureworkColor!5!white,
+        colframe=FutureworkColor,
+        leftrule=2mm,
+        rightrule=0mm,
+        toprule=0mm,
+        bottomrule=0mm,
+        arc=0mm,
+        left=5pt, right=5pt, top=4pt, bottom=4pt,
+        breakable
+    ]
+    \textbf{\textcolor{FutureworkColor}{\textit{Future Work~\thefuturework}}}%
+    \ifx\relax#1\relax\else~(\textit{#1}).\fi\par\smallskip
+}
+{%
+    \endtcolorbox
+}
+
+% ============================================================
+%  
+% ============================================================
+
+\newcounter{discussion}
+\newenvironment{discussion}[1][]{
+  \refstepcounter{discussion}
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=gray!5,
+    colframe=gray!60,
+    colbacktitle=gray!30,
+    coltitle=black,
+    title=\textbf{Discussion~\thediscussion\ifx\relax#1\relax\else: #1\fi},
+    fonttitle=\bfseries\normalsize,
+    fontupper=\fontsize{9.5}{12}\selectfont,
+    arc=2mm,
+    boxrule=0.8pt,
+    left=4mm,
+    right=4mm,
+    top=2mm,
+    bottom=2mm,
+    boxsep=1mm,
+  ]
+}{
+  \end{tcolorbox}
+}
+
+% ============================================================
+% Research Question
+% ============================================================
+
+\newcounter{researchquestion}
+\renewcommand{\theresearchquestion}{\arabic{researchquestion}}
+
+\newcommand{\researchquestion}[2]{%
+  \refstepcounter{researchquestion}%
+  \textcolor{RQcolor}{\textbf{RQ\theresearchquestion:}} #1%
+  \label{#2}%
+}
+
+\newcommand{\keyquestion}[1]{%
+\begin{tcolorbox}[
+    enhanced,
+    colback=myyellow!8!white,
+    colframe=myyellow,
+    leftrule=2mm,
+    rightrule=0mm,
+    toprule=0mm,
+    bottomrule=0mm,
+    arc=0mm,
+    left=5pt,
+    right=5pt,
+    top=5pt,
+    bottom=5pt,
+    breakable,
+]
+#1
+\end{tcolorbox}
+}
+
+% ============================================================
+% Dataset box
+% ============================================================
+\newcommand{\datasetbox}[4]{%
+  \par\indent
+  {\normalfont\normalsize
+  \textcolor{white}{%
+    \colorbox{#1}{%
+      \strut\hspace{2pt}#2\hspace{2pt}%
+    }%
+  }%
+  \hspace{0.35em}%
+  \textbf{\mbox{#3}}~#4%
+  }%
+}
+
+% ============================================================
+% Dataset example
+% ============================================================
+
+\definecolor{tasktag}{HTML}{F6B8B8}
+\definecolor{dialecttag}{HTML}{D9D9D9}
+\definecolor{exampleframe}{HTML}{444444}
+\definecolor{exampleback}{HTML}{F7F7F7}
+\definecolor{goldback}{HTML}{E8F2E8}
+
+\newcommand{\tasktag}[1]{%
+  \colorbox{tasktag}{\strut\textbf{#1}}%
+}
+
+\newcommand{\dialecttag}[1]{%
+  \colorbox{dialecttag}{\strut\textbf{#1}}%
+}
+
+\newtcolorbox{datasetexample}{
+  enhanced,
+  breakable,
+  colback=exampleback,
+  colframe=exampleframe,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=3.5mm,
+  right=3.5mm,
+  top=3.5mm,
+  bottom=3.5mm,
+  before skip=6pt,
+  after skip=8pt,
+  fontupper=\small,
+  parbox=false
+}
+
+% English gloss line inside dataset examples.
+\newcommand{\gloss}[1]{\par{\footnotesize\textit{(EN) #1}}}
+
+% ============================================================
+% Prompt box (numbered, referable with \Promptref)
+%   \begin{promptbox}[Emotion recognition]\label{prompt:er} ... \end{promptbox}
+% ============================================================
+\newcounter{promptctr}
+\renewcommand{\thepromptctr}{\arabic{promptctr}}
+\newenvironment{promptbox}[1][]{%
+  \refstepcounter{promptctr}%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=Promptcolor!4!white,
+    colframe=Promptcolor!80!black,
+    colbacktitle=Promptcolor!80!black,
+    coltitle=white,
+    title=\textbf{Prompt~\thepromptctr\ifx\relax#1\relax\else: #1\fi},
+    fonttitle=\small,
+    fontupper=\small,
+    arc=1.5mm,
+    boxrule=0.6pt,
+    left=3mm, right=3mm, top=2mm, bottom=2mm,
+  ]
+}{%
+  \end{tcolorbox}
+}

@@ -1,0 +1,60 @@
+\section{Dataset Construction}
+\label{sec:dataset}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/vialect_annotation_pipeline.pdf}
+    \caption{\textbf{Overview of the annotation and quality-assurance pipeline for \vialect.} A rewrite is auto-accepted when both reviewers rate \emph{Yes} on all three criteria, and auto-rejected (with feedback, then rewritten) when both reviewers rate \emph{No} on the same criterion; any disagreement, including a single \emph{No}, is escalated to an expert check.}
+    \label{fig:dataset_pipeline}
+\end{figure*}
+
+\vialect is a manually annotated benchmark comprising 400 standard Vietnamese source instances and 2,400 meaning-preserving dialectal rewrites across six Vietnamese dialect groups. Each source instance is paired with six regional variants. For each source instance, we keep the task label and task-defining evidence fixed while rewriting only the task-bearing input fields: the utterance for ER, the hypothesis for NLI, the question for QA, and both the question and answer options for MCQA. Premises, QA contexts, answer spans, and gold labels are preserved. For MCQA, the semantic identity of each option and the correct answer index are preserved, so that any prediction change reflects dialectal variation rather than a change in the underlying task. Together, these four tasks allow us to evaluate dialectal robustness beyond surface recognition, covering affective understanding, semantic inference, evidence grounding, and answer selection. \Tableref{tab:benchmark_schema} summarizes the benchmark schema. We note that PNB (Northern Vietnamese) is a dialect \emph{treatment}, not a second Standard control: Northern Vietnamese is the variety closest to the standard language, so its rewrites quantify how much of the measured gap reflects genuinely regional variation rather than any rewriting artefact; the Standard variant itself is the control.
+
+\input{table/benchmark_schema}
+
+We first describe the data sources and sampling strategies in \Sectionref{subsec:data_source}, and then detail the annotation and quality assurance processes in \Sectionref{subsec:annotation}.
+
+\subsection{Data Sourcing}
+\label{subsec:data_source}
+In this section, we introduce the selected datasets and their domains. We select these benchmarks to approximate real-world Vietnamese language-use scenarios across diverse domains.
+
+\input{table/dataset_review}
+
+\datasetbox{DatasetBlue}{ER}{UIT-VSMEC}{\cite{ho2020emotionrecognitionvietnamesesocial} is a Vietnamese social-media emotion recognition dataset consisting of 6,927 human-annotated sentences labeled with six basic emotions and an additional other category.}
+
+\datasetbox{DatasetGreen}{NLI}{ViANLI}{\cite{vanhuynh2025newbenchmarkdatasetmixtureofexperts} is a Vietnamese adversarial natural language inference dataset containing over 10,000 premise--hypothesis pairs constructed from more than 700 online news articles.}
+
+\datasetbox{DatasetRed}{QA}{ViQuAD}{\cite{Nguyen_2022} is a Vietnamese machine reading comprehension dataset consisting of over 23,000 human-generated question--answer pairs based on 5,109 passages from 174 Vietnamese Wikipedia articles.}
+
+\datasetbox{DatasetOrange}{MCQA}{ViMMRC}{\cite{Luu_2025} is a Vietnamese multiple-choice reading comprehension dataset comprising 699 reading passages and 5,273 questions collected from literature materials for students from Grades 1 to 12.}
+
+\medskip
+Rather than relying on random sampling, we adopt a lexicon-guided selection strategy to increase the presence of dialect-sensitive phenomena. Candidate instances are identified using a curated Vietnamese dialect lexicon covering lexical, functional, pronominal, discourse-level, and idiomatic variation (\Appendixref{app:lexicon}). We prioritize examples with richer dialectal trigger coverage while applying task-specific quality constraints, such as valid labels, answerable QA instances, bounded answer length, and well-formed MCQA options. Concretely, we select 100 instances per task (label-balanced where applicable: 14--15 per ER emotion, 33/33/34 across NLI relations, 25 per MCQA option), requiring more than seven tokens and at least one lexicon-category match in the task-bearing text; the selection funnel from each source pool is reproduced in \Appendixref{app:sampling}, together with pool-level length and trigger-density statistics.
+
+\subsection{Annotation and Quality Assurance}
+\label{subsec:annotation}
+
+\vialect follows recent dialect robustness benchmarks that construct parallel inputs through human rewriting or human post-editing rather than relying solely on automatic perturbations~\citep{lin2025redial,mousi-etal-2025-aradice,gupta2025endive}. For Vietnamese, our design is also informed by prior dialect-to-standard resources~\citep{le2023centralnorthern,ta2026vidia2std}; however, unlike sentence-level normalization corpora, each dialectal rewrite in \vialect is tied to a downstream task label and paired with a standard-control input for direct robustness evaluation.
+
+The six groups cover Northern Vietnamese (PNB), North-Central I (PNT1; Thanh Hoa), North-Central II (PNT2; Nghe An--Ha Tinh), North-Central III (PNT3; Quang Binh--Quang Tri--Thua Thien Hue), South-Central (PNT4; Da Nang--Binh Thuan), and Southern Vietnamese (PNN; Ho Chi Minh City, Southeast Vietnam, and the Mekong Delta). This taxonomy is designed to cover major regional varieties while also distinguishing several Central Vietnamese subregions, where lexical, pronominal, and discourse-marker variation is especially salient (\Appendixref{app:taxonomy}).
+
+\input{table/dataset_eval}
+
+\Figureref{fig:dataset_pipeline} summarizes the annotation and quality-assurance workflow. Annotators are recruited from the six dialect regions and self-identified as native speakers or long-term residents of the corresponding region. This follows recent dialect benchmark construction practices that rely on speakers of the target variety to produce or validate dialectal variants~\cite{lin2025redial}. The lexicon's role is limited to \emph{source selection} (\Sectionref{subsec:data_source}): during rewriting, annotators worked from their own regional usage under the guideline of \Sectionref{subsec:annotation} and were not given fixed substitution rules, preserving the naturalness of the rewrites. Before entering the main workflow, annotators complete a qualification stage consisting of dialect rewriting and peer review. Annotators pass qualification when two criteria are met: their normalized qualification score $Q_{\mathrm{norm}}$ (the average of reviewer ratings, normalized to 0--1, across three dimensions---semantic preservation, dialect authenticity, and guideline compliance) is at least 0.85, and their meaning-preservation rate over the qualification rewrites is at least 0.90.
+
+Each submitted rewrite is screened by an automated checker and reviewed by expert human reviewers along three dimensions: semantic preservation, dialect authenticity, and guideline compliance, each rated \emph{Yes}/\emph{Partial}/\emph{No} (\Appendixref{app:quality}). A rewrite is auto-accepted when both reviewers of a round rate \emph{Yes} on all three criteria; it is auto-rejected, with feedback and a new rewriting round, when both rate \emph{No} on the same criterion; any disagreement is escalated to an expert check. We use dual review and adjudication to reduce individual annotator bias and to support reliable corpus construction, following standard practice in linguistic annotation and inter-coder agreement analysis~\cite{artstein-poesio-2008-survey}. The full protocol is described in \Appendixref{app:annotation}.
+
+\Tableref{tab:review_summary_combined} reports the pooled, \emph{pre-adjudication} rating distribution over all reviews attached to the 2,400 finalized rewrites, split by rater group: 637 expert ratings and 1,843 automated-checker ratings per criterion.\footnote{The 58.4\% dialect-authenticity \emph{Yes} share quoted during the AAAI review was computed on the smaller pool available at submission time (1,652 ratings); the full pool is reported here and is reproducible from the released artifacts.} Expert reviewers are lenient across all three criteria (e.g., 95.3\% \emph{Yes} on semantic preservation), whereas the automated checker is markedly stricter (45.8\% \emph{Yes} on dialect authenticity), so the pooled distribution reflects a conservative screening mixture rather than human judgment alone. Ratings are raw in the sense that \emph{Partial}/\emph{No} cases triggered rewriting or rejection before finalization; all 2,400 benchmark rewrites were accepted in their final round. On the 59 rewrites that received two independent expert reviews, exact agreement is 89.8/49.2/78.0\% (semantic/dialect/guideline) with prevalence-adjusted PABAK 0.85/0.24/0.67 (\Appendixref{app:quality}). Because raw ratings are a screening signal rather than a benchmark filter, we additionally evaluate all models on the strict subset of 948 rewrites rated authentic by every reviewer and observe the same task ordering and model ranking (\Sectionref{sec:results}; \Appendixref{app:strict}). Finally, 19.0\% of accepted rewrites are verbatim copies of their Standard source (mostly in PNB, the variety closest to Standard Vietnamese); rewrite-edit statistics are detailed in \Appendixref{app:rewrite}.
+
+\subsection{Dataset Evaluation}
+\label{sec:intrinsic}
+\TODO{Decide: keep here or move to App.~\ref{app:intrinsic} and replace with rewrite statistics (recommended).}
+
+This evaluation characterizes the finalized \vialect before any downstream task evaluation. We use pretrained \texttt{Qwen2.5-0.5B}~\citep{qwen2025qwen25technicalreport} as a frozen causal-language-model scorer to measure how much each dialectal rewrite shifts the model's likelihood relative to its matched Standard Vietnamese control. We score only the task-bearing fields that are rewritten: the utterance for ER, the hypothesis for NLI, the question for QA, and the question together with its answer options for MCQA. For NLI, the Standard comparison is the original hypothesis rather than the unchanged premise. We report the within-pair perplexity ratio as the primary relative measure, along with the whitespace-token length ratio to verify that rewrites remain closely matched in length.
+
+\noindent\textbf{Findings.}
+\Tableref{tab:intrinsic} shows a clear likelihood shift in the finalized dataset. Across all 2,400 matched pairs, the mean within-pair PPL ratio is $2.048$, while the mean length ratio is $0.990$, indicating that the rewrites remain closely matched to their Standard controls in length while exhibiting higher perplexity under the reference scorer.
+
+The shift is strongly dialect-dependent. PNT3 and PNT2 have the largest PPL ratios, at $3.334$ and $2.726$, respectively, followed by PNT1 ($1.905$), PNT4 ($1.903$), and PNN ($1.493$). PNB is the only group below 1 ($0.926$), indicating that its rewrites are slightly more probable than their matched Standard forms under this scorer. Across tasks, QA exhibits the largest ratio ($2.385$), followed by NLI ($2.244$), ER ($2.118$), and MCQA ($1.444$).
+
+These results establish, before downstream evaluation, that \vialect contains a measurable and heterogeneous model-relative surface-form shift. They do not rank dialects by linguistic quality or imply that a larger likelihood shift must cause a larger task-performance drop; \Sectionref{sec:experiments} separately evaluates whether model decisions remain stable under these matched rewrites.

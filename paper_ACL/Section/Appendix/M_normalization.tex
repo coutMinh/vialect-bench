@@ -1,0 +1,13 @@
+% Source: scripts/rebuttal/m2_* -> outputs/normalizer_full/, outputs/normalized_direct_prompting_full/,
+% paper_artifacts/direct_prompting/paper_table_normalizer_full*.tex (commit 1bce434; verified 2026-12-03).
+\section{Dialect-to-Standard Normalization}
+\label{app:normalization}
+
+We evaluate a pretrained mBART-based dialect-to-standard normalizer (ViDia2Std; \citealp{ta2026vidia2std}) as a mitigation baseline (sxJf Q3). The normalizer rewrites only the dialectal task-bearing fields of all 2,400 variant inputs; prompts, decoding, and models are identical to the main evaluation. It changes 1,683 of the 2,400 inputs; 649 normalized inputs exactly match their paired Standard field.
+
+\input{table/normalizer_full}
+
+Per task, the mean gain is QA $+3.9$\pp{} (token F1; EM $+1.6$\pp), NLI $+1.5$, ER $+1.1$, and MCQA $+0.9$\pp; per dialect group, PNT3 gains $+4.7$\pp{} and PNT2 $+3.4$\pp, while PNB changes by $-0.3$\pp. Among model--case hard failures (correct on Standard, wrong on at least three of six dialects), normalization rescues the PNT3 answer in 106 of 175 cases (60.6\%); the per-model rescue rates range from 33.3\% (Vistral) to 75.0\% (Gemma~3~4B). Mistral and SeaLLM slightly exceed their original Standard scores after normalization, so Standard performance should be read as a reference rather than a strict upper bound.
+
+\noindent\textbf{Failure modes.}
+The checkpoint sometimes edits task-critical material while removing a dialect cue. In \texttt{MCQA\_0147\_4}/PNT2 it correctly resolves the question's \textit{mô}$\rightarrow$\textit{nào} but changes option B from ``Khổ~3'' to ``Khổ~2'' although the paired Standard option is ``Khổ~3''; four of ten models flip to incorrect and none to correct. In \texttt{NLI\_1465}/PNT4 it introduces an unsupported negation (\emph{mà cổ gửi} $\rightarrow$ \emph{mà không gửi}); three models flip to incorrect. A success case is \texttt{QA\_22620}/PNT1, where resolving \textit{mô}$\rightarrow$\textit{nào} yields five exact-match corrections with zero regressions. Five inspectable case studies across all ten models, with raw responses before and after normalization, are released with the artifacts.

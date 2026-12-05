@@ -1,0 +1,19 @@
+% Source: data/selection_summary.csv, data/Finalized/probe_dialects.jsonl (schema verified 2026-12-05)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrll@{}}
+\toprule
+Task & Source & \#Inst. & Rewritten fields & Metric \\
+\midrule
+ER & UIT-VSMEC & 100 & utterance & acc. \\
+NLI & ViANLI & 100 & hypothesis & acc. \\
+QA & ViQuAD2.0 & 100 & question & F1 / EM \\
+MCQA & ViMMRC2.0 & 100 & question, options & acc. \\
+\bottomrule
+\end{tabular*}
+\caption{Benchmark schema. Each task contributes 100 source instances; every instance is rewritten into all six dialect groups (2,400 rewrites). Labels: ER has 7 emotion classes (14--15 instances each), NLI is balanced (33/33/34), all QA instances are answerable, and MCQA answers are uniform over A--D (25 each). Task-defining evidence (premises, contexts, gold labels, answer spans) is preserved.}
+\label{tab:benchmark_schema}
+\end{table}

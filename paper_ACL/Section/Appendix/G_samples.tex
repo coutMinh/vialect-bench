@@ -1,0 +1,105 @@
+% Source: data/Finalized/probe_dialects.jsonl (verified 2026-12-02). Text copied verbatim, including source typos and spacing.
+% NOTE: the four examples in the old ACL draft did not match the finalized data (ER example absent; QA labelled Nghe Tinh but is PNT3; MCQA text differed). Replaced.
+\section{Dataset Examples}
+\label{app:samples}
+
+\Tableref{tab:dialect_groups} lists the dialect codes. Each box shows one source instance with its Standard Vietnamese form and all six dialectal rewrites; only the task-bearing field is rewritten. \textbf{Bold} marks rewritten spans (highlighted manually for illustration). English glosses are given for the Standard form.
+\TODO{Native-speaker check of glosses and bolding. Consider adding one ER example whose Standard source already contains regional words (e.g., SENT\_0018: \textit{bây chừ}, \textit{trất}), and mention this in Limitations.}
+
+\begin{datasetexample}
+  \tasktag{Emotion Recognition} \hfill \texttt{SENT\_1172}\par\smallskip
+  \dialecttag{Standard} rẻ nhỉ , sao có thể giảm tới mức đó vậy ta
+  \gloss{So cheap --- how could it be discounted that much?}
+
+  \dialecttag{PNB} rẻ nhỉ , sao có thể giảm tới mức đó vậy
+
+  \dialecttag{PNN} rẻ \textbf{ghê} , sao có thể giảm tới \textbf{cỡ} đó vậy ta
+
+  \dialecttag{PNT1} rẻ nhỉ , sao có thể giảm tới mức đó vậy \textbf{cơ}
+
+  \dialecttag{PNT2} rẻ \textbf{rứa} , \textbf{răng} có thể giảm tới mức \textbf{nớ} \textbf{rứa} ta
+
+  \dialecttag{PNT3} rẻ \textbf{rứa}, \textbf{răng} có thể giảm tới mức \textbf{nớ} \textbf{hè}
+
+  \dialecttag{PNT4} rẻ \textbf{dậy}, sao có thể giảm \textbf{xuống} mức đó \textbf{dậy} ta
+
+  \medskip
+  \colorbox{goldback}{\strut\textbf{Gold label:} Surprise}
+\end{datasetexample}
+
+\begin{datasetexample}
+  \tasktag{Natural Language Inference} \hfill \texttt{NLI\_6155}\par\smallskip
+  \textbf{Premise (unchanged):} Dù vậy, Tang cho biết anh không chấp nhận điều này.
+  \gloss{Even so, Tang said he did not accept this.}
+
+  \smallskip
+  \dialecttag{Standard} \textbf{Hypothesis:} Chưa có chứng cứ nào làm Tang chấp nhận được điều đó.
+  \gloss{There is no evidence yet that makes Tang accept it.}
+
+  \dialecttag{PNB} Chưa có chứng cứ nào \textbf{khiến} Tang chấp nhận được điều đó.
+
+  \dialecttag{PNN} Chưa có \textbf{bằng chứng} nào làm Tang chấp nhận được \textbf{chuyện} đó.
+
+  \dialecttag{PNT1} Chưa có \textbf{bằng chứng mô} làm Tang chấp nhận được điều đó.
+
+  \dialecttag{PNT2} Chưa có chứng cứ \textbf{mô mần} Tang chấp nhận được điều \textbf{nớ}.
+
+  \dialecttag{PNT3} Chưa có chứng cứ \textbf{mô mần} Tang chấp nhận được \textbf{cấy nớ}.
+
+  \dialecttag{PNT4} Chưa có chứng cứ \textbf{mô} làm Tang chấp nhận được \textbf{chuyện nớ}.
+
+  \medskip
+  \colorbox{goldback}{\strut\textbf{Gold label:} entailment}
+\end{datasetexample}
+
+\begin{datasetexample}
+  \tasktag{Extractive Question Answering} \hfill \texttt{QA\_9767}\par\smallskip
+  \textbf{Context (unchanged, truncated):} Rousseau gặt hái thành công vang dội năm 1756 với vở opera Devin du Village, và được Nhà vua mời tới Versailles, nhưng ông từ chối. [\dots]
+
+  \smallskip
+  \dialecttag{Standard} \textbf{Question:} Rousseau đã có quyết định như thế nào về lời mời của nhà vua mời ông đến Versailles?
+  \gloss{What did Rousseau decide about the King's invitation to Versailles?}
+
+  \dialecttag{PNB} Rousseau đã có quyết định như thế nào về lời mời của nhà vua mời ông đến Versailles? \textit{(unchanged)}
+
+  \dialecttag{PNN} Rousseau đã có quyết định \textbf{ra sao} về lời mời của nhà vua mời \textbf{ổng tới} Versailles?
+
+  \dialecttag{PNT1} Rousseau đã \textbf{cúa} quyết định như thế nào về lời mời của nhà vua mời ông đến Versailles?
+
+  \dialecttag{PNT2} Rousseau đã có quyết định \textbf{a răng} về lời mời của nhà vua mời ông đến Versailles?
+
+  \dialecttag{PNT3} Rousseau đã quyết định \textbf{như răng} về lời mời của nhà vua mời ông đến Versailles?
+
+  \dialecttag{PNT4} Rousseau đã có quyết định \textbf{ra ren} về lời mời của nhà vua mời ông \textbf{tới} Versailles?
+
+  \medskip
+  \colorbox{goldback}{\strut\textbf{Gold answer:} ông từ chối \textit{(he refused)}}
+\end{datasetexample}
+
+\begin{datasetexample}
+  \tasktag{Multiple-Choice Reading Comprehension} \hfill \texttt{MCQA\_0002\_4}\par\smallskip
+  \textbf{Context (unchanged):} Ngay giữa sân trường, sừng sững một cây bàng. Mùa đông, cây vươn dài những cành khẳng khiu, trụi lá. Xuân sang, cành trên cành dưới chi chít những lộc non mơn mởn. Hè về, những tán lá xanh um che mát một khoảng sân trường. Thu đến, từng chùm quả chín vàng trong kẽ lá.
+
+  \smallskip
+  \dialecttag{Standard} \textbf{Question:} Mùa nào, chúng ta chỉ thấy những cành cây trơ trịu lá? \quad
+  A.~Mùa xuân. \; B.~Mùa hạ. \; C.~Mùa thu. \; D.~Mùa đông.
+  \gloss{In which season do we see only bare branches? A. Spring B. Summer C. Autumn D. Winter}
+
+  \dialecttag{PNB} Mùa nào, chúng ta chỉ thấy những cành cây trơ \textbf{trụi} lá?
+
+  \dialecttag{PNN} Mùa nào, chúng ta chỉ thấy những cành cây trơ trịu lá? \textit{(unchanged)}
+
+  \dialecttag{PNT1} Mùa \textbf{mô}, chúng ta chỉ thấy những cành cây trơ \textbf{trọi} lá?
+
+  \dialecttag{PNT2} Mùa \textbf{mô mà ta} chỉ thấy \textbf{mấy cấy} cành cây trơ \textbf{trọi} lá? \quad B.~Mùa \textbf{hè}.
+
+  \dialecttag{PNT3} Mùa \textbf{mô}, chúng ta chỉ \textbf{chộ mấy} cành cây trơ \textbf{trụi} lá? \quad A.~Mùa \textbf{xun}. \; B.~Mùa \textbf{hè}.
+
+  \dialecttag{PNT4} Mùa \textbf{mô}, \textbf{tụi mình} chỉ thấy \textbf{mấy} cành cây trơ \textbf{trụi} lá? \quad B.~Mùa \textbf{hè} \textit{(trailing periods dropped in all options)}
+
+  \smallskip
+  {\footnotesize Options not shown are identical to the Standard options.}
+
+  \medskip
+  \colorbox{goldback}{\strut\textbf{Gold answer:} D.~Mùa đông \textit{(Winter)}}
+\end{datasetexample}

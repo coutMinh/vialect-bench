@@ -1,0 +1,43 @@
+% Source: t7_prediction_instability_by_task_dialect.csv (script scripts/rebuttal/t7_evaluation_metrics.py;
+% reproduces the AAAI instability table 18/18 cells, 2026-12-05);
+% paper_table_preserved_correct_confidence_drop.csv, paper_table_confidence_robustness.csv (EDA).
+\section{Confidence Erosion and Prediction Instability}
+\label{app:confidence}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Task & PNB & PNN & PNT1 & PNT2 & PNT3 & PNT4 & Mean \\
+\midrule
+MCQA & 1.9 & 6.0 & 8.4 & 7.1 & 9.2 & 6.8 & 6.6 \\
+NLI & 5.5 & 12.1 & 9.8 & 14.3 & 19.9 & 7.5 & 11.5 \\
+ER & 10.7 & 18.6 & 16.2 & 29.7 & \textbf{32.8} & 21.6 & \textbf{21.6} \\
+\midrule
+Mean & 6.0 & 12.2 & 11.5 & 17.0 & \textbf{20.6} & 12.0 & 13.2 \\
+\bottomrule
+\end{tabular}
+\caption{Mean prediction instability (\%) for classification tasks, averaged equally over ten models: how often a model changes its prediction between the Standard and dialect variants, regardless of correctness. QA is omitted because free-form answer-string changes are not directly comparable to label changes. Reproduced from the released artifacts.}
+\label{tab:instability-summary}
+\end{table}
+
+Beyond binary flips, dialectal inputs erode model confidence even when the prediction stays correct. \emph{Confidence erosion} is the mean decrease in gold-label probability from the Standard input to its dialectal counterpart, computed over pairs answered correctly in both forms; GPT-4o is excluded because comparable label probabilities are unavailable. Erosion is positive for all nine scored models (mean drops of 0.008--0.026 in gold probability; \Figureref{fig:confidence-drop}) and is largest for Mistral-7B (mean 0.026, P90 0.125, 12.7\% of still-correct pairs lose at least 0.10 probability). The regional pattern mirrors the accuracy results: erosion concentrates in PNT2--PNT3 (\Figureref{fig:confidence-robustness}).
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\columnwidth]{Figures/paper_figure_preserved_correct_confidence_drop.pdf}
+    \caption{Confidence erosion by model: mean decrease in gold-label probability on still-correct Standard--dialect pairs.}
+    \label{fig:confidence-drop}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\columnwidth]{Figures/paper_figure_model_confidence_robustness.pdf}
+    \caption{Confidence robustness by model and dialect group.}
+    \label{fig:confidence-robustness}
+\end{figure}
+
+Beneficial flips (Standard-incorrect, dialect-correct; mean 3.2\% per dialect across models) and conditional harmful-flip rates (given Standard-correct; mean 10.3\%) are reported with the per-model flip table released with the artifacts, separating prediction stability from floor effects as discussed in \Sectionref{sec:experiments}.

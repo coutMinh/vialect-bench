@@ -1,0 +1,58 @@
+% Source: table/performance.tex (matrix); paper_artifacts/rebuttal/n1_qa_em/, t7_evaluation_metrics/
+% (QA EM, relative drops, bootstrap CIs, parse-failure). All numbers script-backed (2026-12-05).
+\section{Full Results}
+\label{app:full_results}
+
+\Tableref{tab:task-dialect-performance-matrix} reports the full task $\times$ variant $\times$ model score matrix; \Tableref{tab:qa-em-summary} reports QA exact match next to token F1, and \Tableref{tab:relative-drops} the relative degradation per task; per-model gaps with paired bootstrap CIs are in \Tableref{tab:performance-summary} in the main text.
+
+\input{table/performance}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & F1 (Std) & F1 drop & EM (Std) & EM drop \\
+\midrule
+Qwen2.5 0.5B & 38.9 & 9.2 & 10.0 & 3.0 \\
+Qwen2.5 3B & 69.2 & 6.4 & 33.0 & 3.0 \\
+Qwen2.5 7B & 74.7 & 4.9 & 37.0 & 1.8 \\
+Llama 3.1 8B & 79.4 & 2.9 & 46.0 & 0.8 \\
+Mistral 7B & 54.3 & 12.2 & 26.0 & 7.8 \\
+Gemma 2 9B & 84.1 & 2.4 & 53.0 & 3.3 \\
+Gemma 3 4B & 79.6 & 3.9 & 44.0 & 0.0 \\
+Vistral 7B & 66.2 & 4.8 & 13.0 & 2.2 \\
+SeaLLM 7B & 74.3 & 6.0 & 44.0 & 5.3 \\
+GPT-4o & 83.2 & $-$0.5 & 56.0 & $-$0.7 \\
+\midrule
+Mean & 70.4 & 5.2 & 36.2 & 2.7 \\
+\bottomrule
+\end{tabular*}
+\caption{QA performance by model: token F1 (primary metric) and exact match, on Standard inputs and as the mean signed drop over the six dialects (\pp). The mean EM drop of 2.7\pp{} corresponds to a 7.4\% relative drop, matching the 7.4\% relative F1 drop (aS43 Q3/Q5). In PNT3 the mean F1 falls from 70.4 to 60.6 and EM from 36.2 to 32.4. EM levels vary widely across models because verbose or differently segmented answers rarely match a gold span exactly.}
+\label{tab:qa-em-summary}
+\end{table}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Task & Metric & Std.\ (\%) & $\Delta$ (\pp) & $\Delta_{\mathrm{rel}}$ (\%) \\
+\midrule
+QA & Token-F1 & 70.4 & 5.21 & 7.40 \\
+QA & EM & 36.2 & 2.67 & 7.37 \\
+MCQA & Accuracy & 86.6 & 2.55 & 2.95 \\
+NLI & Accuracy & 50.8 & 1.45 & 2.85 \\
+ER & Accuracy & 41.5 & 2.08 & 5.01 \\
+\bottomrule
+\end{tabular*}
+\caption{Relative degradation per task, averaged over the ten models and six dialects. Because QA uses F1 and the other tasks accuracy, raw drops are not directly comparable across tasks; the relative view shows ER (whose Standard score is low) is nearly as fragile as QA.}
+\label{tab:relative-drops}
+\end{table}
+
+\noindent\textbf{Output-format compliance.}
+Responses lacking a JSON object with the required key are recovered by the fallback parser of \Appendixref{app:prompts} and, if no answer is recovered, scored as incorrect. Format compliance is high and dialect-independent for nine models (mean schema-violation rate $\leq$2.5\%, with no systematic dialect trend). Vistral-7B is the exception: it returns JSON with a Vietnamese key (\texttt{\{"trả lời": ...\}}) on 65.3\% of dialect inputs (up to 96\% for MCQA), violating the requested schema; the fallback parser still recovers its answers, so its scores are unaffected. Rates per model $\times$ task $\times$ dialect are released with the artifacts.

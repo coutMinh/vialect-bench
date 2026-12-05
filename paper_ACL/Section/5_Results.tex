@@ -1,0 +1,105 @@
+% Plain "RQ1" in the heading: \RQref inside \section is a fragile moving argument (PDF bookmarks).
+\section{RQ1: How Robust Are LLMs to Vietnamese Dialects?}
+\label{sec:results}
+
+\input{table/performance_summary}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/paper_figure_model_performance.pdf}
+    \caption{\textbf{Regional performance (left axis) and harmful-flip rate (right axis) by model.}}
+    \label{fig:model_performance_flip}
+\end{figure*}
+
+We summarize per-model results in \Tableref{tab:performance-summary} (with paired 95\% bootstrap CIs), report the task $\times$ dialect decomposition in \Tableref{tab:task-dialect-delta}, and defer the full task $\times$ dialect $\times$ model matrix to \Appendixref{app:full_results}.
+
+\noindent\textbf{Dialect brittleness is present across all evaluated models.}
+We define the dialect performance gap as the signed
+difference $S_{\mathrm{Std}} - S_d$ between a model's Standard Vietnamese score and
+its score on a dialectal variant, reported in percentage points (\pp).
+As shown in
+\Tableref{tab:performance-summary} and \Appendixref{app:full_results}, PNT3 produces
+the largest degradation for nine of the ten evaluated models.
+The most severe cases are Qwen2.5-3B, Mistral-7B, and
+Qwen2.5-0.5B, whose performance under PNT3 decreases by
+$10.4\%$, $9.5\%$, and $9.2\%$, respectively. Because these
+large drops occur across different model families, dialect
+brittleness is not confined to a particular architecture or
+model series. The paired bootstrap CIs confirm that the mean gap is positive for nine of ten models; only GPT-4o's interval includes zero ($1.0$\pp{} [$-0.8$, $2.8$]). At the same time, dialectal variation is not
+uniformly harmful: PNB occasionally improves performance
+relative to Standard Vietnamese for some models. This
+suggests that certain regional reformulations may better match
+a model's learned lexical or syntactic preferences.
+
+Importantly, absolute capability and dialect stability are
+distinct. GPT-4o is both the strongest and the most stable
+model: it achieves the highest Standard Vietnamese score of
+$77.8\%$ and has an average dialect gap of only approximately
+$1.0\%$. In contrast, Vistral-7B also exhibits a relatively
+small average gap of $1.5\%$, but its absolute performance
+remains substantially lower, ranging from $47.9\%$ to
+$51.5\%$ across dialect groups. Thus, a small dialect gap
+does not necessarily indicate strong robustness; it may also
+reflect consistently low performance across both Standard
+and dialectal inputs. Likewise, occasional improvements under
+PNB should not be interpreted as dialect invariance, since
+the same models can still suffer substantial losses under
+other regional variants.
+
+\input{table/performance_task}
+
+\noindent\textbf{Dialectal variation affects all task families, but QA shows the broadest vulnerability across Central Vietnamese.}
+\Tableref{tab:task-dialect-delta} and \Appendixref{app:full_results} show that all four tasks degrade
+on average, with QA exhibiting the largest mean gap
+($5.21$\pp{} in token F1), followed by MCQA ($2.55$\pp), ER ($2.08$\pp),
+and NLI ($1.45$\pp). Because QA is scored with token F1 while the other tasks use accuracy, these raw gaps are not directly comparable; we therefore also report QA exact match, whose mean drop of $2.67$\pp{} corresponds to a relative degradation of $7.4\%$, matching the $7.4\%$ relative F1 drop, while MCQA, NLI, and ER degrade by $2.9\%$, $2.9\%$, and $5.0\%$ relative to their Standard scores (\Appendixref{app:full_results}). Under this relative view, ER under PNT3 is as fragile as QA ($15.4\%$ vs.\ $13.9\%$ relative), consistent with ER's low Standard score. More importantly, QA is the only task
+with substantial degradation across all four Central variants:
+$4.02$\pp, $8.31$\pp, $9.76$\pp, and $6.65$\pp{} for
+PNT1--PNT4, respectively. In contrast, ER and NLI are
+affected more selectively, with their largest losses
+concentrated in PNT2 and PNT3. Because QA rewrites the
+question while preserving the Standard Vietnamese context,
+this pattern initially suggests a disrupted alignment between a regional query and its supporting evidence; however, our error analysis (\Sectionref{sec:rq2}) shows the opposite: among 321 Standard-correct $\rightarrow$ dialect-incorrect QA failures, 77.9\% of the wrong answers still overlap the gold sentence or span and none extract a plausible span from elsewhere in the passage. The failures therefore reflect \emph{dialectal question understanding}, not context misalignment.
+
+NLI has the smallest mean degradation, yet it still drops by
+$4.20\%$ under PNT3, while improving by $1.50\%$ under
+PNB. Likewise, ER changes little under PNB, PNN, PNT1,
+and PNT4, but declines sharply under PNT2 and PNT3 by
+$5.90\%$ and $6.40\%$. MCQA follows the same regional
+pattern, with its largest loss also occurring under PNT3
+($4.30\%$). \Figureref{fig:model_performance_flip}
+reinforces this asymmetry: the aggregated Central group
+generally yields both lower performance and higher
+harmful-flip rates than PNB and PNN. These results indicate
+that dialect robustness depends jointly on the task operation
+and the regional variant, and that averaging across dialects
+can obscure the concentrated brittleness caused by PNT2 and
+PNT3.
+
+\noindent\textbf{Central dialects produce both lower
+performance and more consequential prediction failures.}
+\Figureref{fig:model_performance_flip} shows a consistent
+regional asymmetry across model families: the aggregated
+Central group generally yields the lowest performance and
+the highest harmful-flip rate, whereas PNB is typically the
+least disruptive. This indicates that the Central effect is not
+limited to small changes in aggregate scores; it more often
+converts predictions that are correct in Standard Vietnamese
+into incorrect dialectal predictions. The figure also shows
+that absolute capability and stability must be considered
+jointly. GPT-4o maintains both high regional performance
+and relatively low harmful-flip rates, while Vistral-7B appears
+stable across regions only at a much lower performance level.
+Conversely, Mistral-7B exhibits both a pronounced Central
+performance decline and a high harmful-flip rate. Thus,
+similar average regional gaps can correspond to substantially
+different levels of practical reliability.
+\noindent\textbf{The gaps persist on the strict-authenticity subset.}
+Because the ratings in \Tableref{tab:review_summary_combined} are pre-adjudication screening signals rather than benchmark filters, we re-evaluate all models on the 948 rewrites whose dialect authenticity was rated \emph{Yes} by every reviewer (S8qy Q3; \Appendixref{app:strict}). The mean gap decreases from 2.82\pp{} to 2.10\pp{} (95\% CI 1.59--2.58) and the harmful-flip rate from 5.34\% to 4.10\%, but nine of ten models still degrade (Gemma~3~4B is at parity) and the task ordering is preserved (QA 5.2$\rightarrow$3.4, ER 2.1$\rightarrow$1.5, MCQA 2.6$\rightarrow$1.3, NLI 1.5$\rightarrow$1.6\pp). The benchmark's conclusions therefore do not depend on the rewrites with weaker authenticity ratings.
+
+\noindent\textbf{Instruction tuning raises absolute performance but not consistently dialect robustness.}
+Comparing Qwen2.5 Base and Instruct checkpoints (3B and 7B) under an identical candidate-scoring protocol (sxJf Q2; \Appendixref{app:base_instruct}), instruction tuning substantially improves Standard scores---most visibly ER for the 7B pair ($22.0$ vs.\ $37.0$)---but its effect on the dialect gap is mixed: the 7B NLI gap shrinks from 1.7\pp{} to $-0.2$\pp, whereas the 7B MCQA gap grows from 1.3\pp{} to 3.5\pp{} and the 3B gaps change little (ER 2.7$\rightarrow$3.3\pp, NLI 3.7$\rightarrow$3.3\pp, MCQA 2.7$\rightarrow$1.0\pp). Bootstrap CIs on the change in gap all include zero, so we find no reliable post-training effect on dialect robustness in either direction.
+
+\begin{discussion}[Takeaway for RQ1]
+Every evaluated model degrades under meaning-preserving dialectal variation (nine of ten significantly; GPT-4o's CI includes zero), with the largest drops concentrated in Central variants (PNT2--PNT3) and in QA. Absolute capability and dialect stability are distinct: strong models are not necessarily robust, and a small gap can coexist with low absolute performance. Post-hoc instruction tuning does not reliably close the gap.
+\end{discussion}

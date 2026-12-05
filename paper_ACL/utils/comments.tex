@@ -1,0 +1,19 @@
+% ============================================================
+%  Author comment commands
+%  Set \showcommentsfalse before building the submission PDF.
+% ============================================================
+\newif\ifshowcomments
+\showcommentstrue
+
+\newcommand{\authorcomment}[3]{\ifshowcomments{\textcolor{#1}{[\textbf{#2:} #3]}}\fi}
+
+\newcommand{\minh}[1]{\authorcomment{orange}{Minh}{#1}}
+\newcommand{\trinh}[1]{\authorcomment{olive}{Trinh}{#1}}
+\newcommand{\nhan}[1]{\authorcomment{violet}{Nhan}{#1}}
+\newcommand{\nam}[1]{\authorcomment{teal}{Nam}{#1}}
+\newcommand{\cuong}[1]{\authorcomment{blue}{Cuong}{#1}}
+\newcommand{\luan}[1]{\authorcomment{green!50!black}{Luan}{#1}}
+\newcommand{\duc}[1]{\authorcomment{red}{Duc}{#1}}
+
+% Migration / revision markers. Every \TODO must be resolved before submission.
+\newcommand{\TODO}[1]{\authorcomment{red}{TODO}{#1}}
