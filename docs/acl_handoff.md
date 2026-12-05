@@ -159,12 +159,14 @@ Một số `\TODO` trong paper ghi "chưa có trong repo". Thông tin đó **đ�
 6. ⬜ Sau khi review xong, chạy `python scripts/check_rebuttal_bundle.py --update-manifest` (checker hiện OK 126 file; manifest chưa bao gồm M3/T7 mới).
 
 ### Bước 2 — Trả lời các câu hỏi về quy trình annotation
-Chỉ partner trả lời được những câu này:
-- [ ] Luật AUTO_REJECT: "cả hai reviewer NO" hay "chỉ cần một NO"? Sửa cho thống nhất hình pipeline, §3.2 và App. D.
-- [ ] Guideline có thật sự "cấm thay đổi cấu trúc câu" không? Thực tế rewrite có trung bình 3 span.
-- [ ] Table 1 là rating thô **trước adjudication**: 1,652 rating lúc nộp, gồm 652 của expert và 1,000 của automated checker. Giữ số cũ kèm giải thích, hay cập nhật theo pool hiện tại (2,529 rating)? Xem `docs/rebuttal/t2_h1_t4_experiments.md`.
-- [ ] Ethics: kênh tuyển annotator, consent, thù lao/certificate, có cần IRB không, license của nguồn dữ liệu và license phát hành.
-- [ ] Kiểm tra định nghĩa Yes/Partial/No (App. E), phần gloss và chữ in đậm trong App. G.
+Đáp án tra từ code platform + artifact đã ghi trong
+[acl_annotation_answers.md](acl_annotation_answers.md). Tóm tắt:
+- [x] Luật AUTO_REJECT: **cả hai reviewer cùng NO trên một tiêu chí** (code `auto-decision.ts`); hình pipeline đúng, câu rebuttal sai. Kèm phát hiện: review dùng **3 tiêu chí** (label_preservation bỏ ngày 2026-06-09, trước cửa sổ review) — paper đang ghi 4, phải sửa.
+- [x] Guideline: **có** cấm thay đổi cấu trúc câu ("giữ nguyên trật tự từ", chỉ được đổi đại từ/từ vựng/trợ từ, giữ nhãn) — không mâu thuẫn với T4 (multi-span ≠ đổi cấu trúc).
+- [ ] Table 1: số liệu cả hai pool đã có trong answers doc (A: 72.1/58.4/76.2 snapshot lúc nộp; B: 66.1/54.7/75.6 pool đầy đủ, tách expert/automated) — **partner chốt A hay B** (khuyến nghị B).
+- [ ] Ethics: license nguồn đã tra (ViANLI MIT; ViMMRC2.0 CC-BY-SA-4.0 share-alike; VSMEC + ViQuAD2.0 **không ghi license** — phải check paper gốc); 35 annotator (6/4/4/6/8/7). Còn thiếu: kênh tuyển, consent, thù lao, IRB — nhóm tự cung cấp.
+- [ ] App. E: reviewer chỉ thấy 3 câu hỏi trên UI, không có rubric chi tiết — định nghĩa Yes/Partial/No trong App. E là hậu nghiệm, và định nghĩa "Guideline compliance" hiện **không khớp** guideline thật (phải sửa). App. G: gloss + bold — Trinh tự check.
+- [ ] Hai việc phát sinh: audit 10 % (qc_audits = 0 dòng — quyết chạy lại hay phát biểu lại) và "content word 20.6/18.3 %" (hỏi Nam).
 
 ### Bước 3 — Đưa vào paper (các `\TODO` thuộc phần partner)
 
