@@ -156,17 +156,19 @@ Một số `\TODO` trong paper ghi "chưa có trong repo". Thông tin đó **đ�
 3. ✅ Truy nguồn hoặc tính lại các số ở §5 "chưa tìm thấy" (xem §5; còn mỗi "content word 20.6 vs 18.3 %" phải hỏi Nam).
 4. ✅ Tính các metric AI review yêu cầu: `scripts/rebuttal/t7_evaluation_metrics.py` → `paper_artifacts/rebuttal/t7_evaluation_metrics/` (parse-failure schema/no-JSON tách bạch, HFR điều kiện, beneficial flip, prediction disagreement, bootstrap CI theo source case, QA EM cạnh F1).
 5. ✅ Đối chiếu bảng instability (App. K): tái lập đúng 18/18 ô bằng T7 (nguồn số giờ có script); hình confidence erosion đã có trong `paper_artifacts/direct_prompting/` (copy sang `paper_ACL/Figures/` thuộc Bước 3).
-6. ⬜ Sau khi review xong, chạy `python scripts/check_rebuttal_bundle.py --update-manifest` (checker hiện OK 126 file; manifest chưa bao gồm M3/T7 mới).
+6. ✅ Đã chạy `python scripts/check_rebuttal_bundle.py --update-manifest` (2026-12-07): OK 137 file, manifest đã gồm M3/T7.
 
 ### Bước 2 — Trả lời các câu hỏi về quy trình annotation
 Đáp án tra từ code platform + artifact đã ghi trong
 [acl_annotation_answers.md](acl_annotation_answers.md). Tóm tắt:
 - [x] Luật AUTO_REJECT: **cả hai reviewer cùng NO trên một tiêu chí** (code `auto-decision.ts`); hình pipeline đúng, câu rebuttal sai. Kèm phát hiện: review dùng **3 tiêu chí** (label_preservation bỏ ngày 2026-06-09, trước cửa sổ review) — paper đang ghi 4, phải sửa.
 - [x] Guideline: **có** cấm thay đổi cấu trúc câu ("giữ nguyên trật tự từ", chỉ được đổi đại từ/từ vựng/trợ từ, giữ nhãn) — không mâu thuẫn với T4 (multi-span ≠ đổi cấu trúc).
-- [ ] Table 1: số liệu cả hai pool đã có trong answers doc (A: 72.1/58.4/76.2 snapshot lúc nộp; B: 66.1/54.7/75.6 pool đầy đủ, tách expert/automated) — **partner chốt A hay B** (khuyến nghị B).
-- [ ] Ethics: license nguồn đã tra (ViANLI MIT; ViMMRC2.0 CC-BY-SA-4.0 share-alike; VSMEC + ViQuAD2.0 **không ghi license** — phải check paper gốc); 35 annotator (6/4/4/6/8/7). Còn thiếu: kênh tuyển, consent, thù lao, IRB — nhóm tự cung cấp.
-- [ ] App. E: reviewer chỉ thấy 3 câu hỏi trên UI, không có rubric chi tiết — định nghĩa Yes/Partial/No trong App. E là hậu nghiệm, và định nghĩa "Guideline compliance" hiện **không khớp** guideline thật (phải sửa). App. G: gloss + bold — Trinh tự check.
-- [ ] Hai việc phát sinh: audit 10 % (qc_audits = 0 dòng — quyết chạy lại hay phát biểu lại) và "content word 20.6/18.3 %" (hỏi Nam).
+- [x] Table 1: **Trinh chốt B** (pool đầy đủ 2.480 rating, tách expert/checker) — 2026-12-07. Paper đã dùng B.
+- [x] Ethics: Trinh cung cấp `Vialect_Bench_Volunteer_Consent_Agreement.docx` (2026-12-07): tuyển qua cộng đồng SEAS, consent **viết** (thỏa thuận song ngữ ký trước khi làm), thù lao = certificate + quà tượng trưng, **không IRB** (viết thẳng trong Ethics). Còn mỗi license VSMEC/ViQuAD2.0 phải check paper gốc.
+- [x] App. E: đã viết lại theo UI thật (3 câu hỏi, định nghĩa hậu nghiệm được ghi rõ) — Bước 3. App. G: **machine-verify xong 2026-12-07** (text khớp verbatim dữ liệu finalized, bold = span đổi, gloss kiểm tra lại); đã thêm ví dụ SENT_0018 (Standard chứa "bây chừ"/"trất") + câu Limitations tương ứng.
+- [x] Audit 10 %: **Trinh chốt "trình bày như đã khai"** (2026-12-07) — giữ nguyên đoạn Quality Assurance như bản AAAI (không nêu số liệu audit); cờ \trinh{} đã bỏ.
+- [ ] "Content word 20.6/18.3 %" (N2): vẫn phải **hỏi Nam** — không có trong repo.
+- [x] Làm rõ số annotator (2026-12-07): finalized có **35 annotator**, trong đó **34 viết rewrite main-workflow** (6/4/4/6/8/6); annotator PNT4 thứ 7 chỉ đóng góp 10 rewrite qualification. Đã sửa App. D + Ethics cho khớp.
 
 ### Bước 3 — Đưa vào paper (các `\TODO` thuộc phần partner)
 **Trạng thái 2026-12-05: đã làm xong các mục không cần quyết định của Minh hay kiểm tra tay**, paper compile sạch (pdfLaTeX + BibTeX, 24 trang, không lỗi, không reference undefined). Chi tiết:
@@ -177,7 +179,7 @@ Một số `\TODO` trong paper ghi "chưa có trong repo". Thông tin đó **đ�
 - ✅ `6_Analysis.tex`: RQ2 viết đầy đủ (T5 + N2 + box MCQA_0123_6; 70% NLI polarity swap; 22.5% vs 6.6%); RQ3 mitigation (M2); để lại skeleton RQ4 cho Minh. Model factors (RQ3 cũ) dời vào RQ1 theo quyết định của Minh.
 - ✅ `2_Related_Work.tex`: khác biệt VALUE/Multi-VALUE; normalization reframe thành mitigation được đo.
 - ✅ App. B (M3 funnel + pool stats), F (T4 + category × dialect), I (matrix + QA EM + relative drops + parse-failure), J (H1), L (M1 cả 2 giao thức, `table/base_instruct_candidate.tex`), M (M2, `table/normalizer_full.tex`), N (H3 định tính + giới hạn), E (rubric sửa theo UI platform + agreement), D (multi-span/guideline, thống kê annotation 35 người, fast-path 1536/522/60/282, cờ audit), H (bản dịch + parser + decoding + template), K (bảng verify 18/18 + 2 hình copy vào `Figures/`), C (vai trò lexicon + size 92/106), A (cite thay bảng + bib mới Vietnam-Celeb/ViSpeech/Babel + sửa dấu `hoang2009phuongngu`), Limitations, Ethics (kèm cờ \trinh{} cần xác nhận).
-- ⬜ Còn lại: Figure 1 vẽ lại (PDF, việc design); gloss App. G (Trinh kiểm tra tay); các TODO của Minh (abstract, RQ box, models mới, RQ4, conclusion, vị trí PPL).
+- ⬜ Còn lại: Figure 1 vẽ lại (PDF, việc design); license VSMEC/ViQuAD2.0 (check paper gốc); "content word 20.6/18.3 %" (hỏi Nam); các TODO của Minh (abstract, RQ box, models mới, RQ4, conclusion, vị trí PPL).
 
 | File | Việc |
 |---|---|
