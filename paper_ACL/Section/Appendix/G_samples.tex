@@ -4,7 +4,31 @@
 \label{app:samples}
 
 \Tableref{tab:dialect_groups} lists the dialect codes. Each box shows one source instance with its Standard Vietnamese form and all six dialectal rewrites; only the task-bearing field is rewritten. \textbf{Bold} marks rewritten spans (highlighted manually for illustration). English glosses are given for the Standard form.
-\TODO{Native-speaker check of glosses and bolding. Consider adding one ER example whose Standard source already contains regional words (e.g., SENT\_0018: \textit{bây chừ}, \textit{trất}), and mention this in Limitations.}
+% Verified 2026-12-07 against data/Finalized/probe_dialects.jsonl: all texts verbatim,
+% bolded spans = tokens changed vs Standard (phrase-level bolding where contiguous),
+% MCQA option edits match the options field. Glosses machine-checked; native check still advisable.
+\begin{datasetexample}
+  \tasktag{Emotion Recognition (regional source)} \hfill \texttt{SENT\_0018}\par\smallskip
+  \dialecttag{Standard} thời buổi bây chừ chuyện gì cũng có thể xảy ra , vậy nên thôi trất , đừng nên tin ai
+  \gloss{In this day and age anything can happen, so just stop --- don't trust anyone.}
+
+  \dialecttag{PNB} thời buổi \textbf{bây giờ} chuyện gì cũng có thể xảy ra, \textbf{nên thôi}, đừng nên tin ai
+
+  \dialecttag{PNN} thời buổi \textbf{bây giờ} chuyện gì cũng có thể xảy ra , vậy nên \textbf{dẹp đi} , đừng nên tin ai
+
+  \dialecttag{PNT1} thời buổi bây chừ chuyện \textbf{chi} cũng có thể xảy ra, vậy nên thôi trất, đừng nên tin ai
+
+  \dialecttag{PNT2} thời buổi \textbf{ni} chuyện \textbf{chi} \textbf{cụng} có thể xảy ra, vậy nên thôi \textbf{dẹp}, đừng nên tin ai
+
+  \dialecttag{PNT3} thời buổi \textbf{ni} chuyện \textbf{chi} cũng xảy ra \textbf{được}, vậy nên \textbf{dẹp đi}, đừng nên tin ai
+
+  \dialecttag{PNT4} Thời buổi \textbf{bi giờ} chuyện \textbf{chi} cũng có thể xảy ra, \textbf{rứa nên} thôi \textbf{tốt nhứt}, đừng nên tin ai
+
+  \medskip
+  \colorbox{goldback}{\strut\textbf{Gold label:} Fear}
+\end{datasetexample}
+
+\noindent The last example illustrates a caveat discussed in the Limitations: the Standard source itself already contains Central regional vocabulary (\textit{bây chừ} ``nowadays'', \textit{trất} ``stop it''), so rewriters either localize it (\textit{ni}, \textit{bi giờ}, \textit{dẹp}, \textit{tốt nhứt}) or replace it with the standard form (\textit{bây giờ}).
 
 \begin{datasetexample}
   \tasktag{Emotion Recognition} \hfill \texttt{SENT\_1172}\par\smallskip

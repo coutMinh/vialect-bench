@@ -68,7 +68,7 @@ không có script sinh lại (chỉ có `data/dataset_metadata.json` snapshot); 
 script + CSV đã commit. Chỉ số 948/2.400 của H1 không đổi (dựa trên join review,
 không phụ thuộc pool Table 1).
 
-☐ Partner chốt A / B / B-variant.
+**Trinh chốt B (2026-12-07).** Paper đã dùng B.
 
 ## 4. Ethics — MỘT PHẦN TỪ CODE, PHẦN CÒN LẠI PHẢI TỪ NHÓM
 
@@ -83,13 +83,26 @@ không phụ thuộc pool Table 1).
 
 - Lọc vulgar/emoji cho VSMEC: đã có trong `src/select_samples.py`
   (`SENTIMENT_VULGAR_WORDS`, `EMOJI_RE`) — ghi vào Ethics đúng như code.
-- Số annotator mỗi vùng (từ annotation v6, đã commit): 35 annotator —
-  PNB 6, PNN 4, PNT1 4, PNT2 6, PNT3 8, PNT4 7.
+- Số annotator mỗi vùng — **làm rõ 2026-12-07**: finalized có 35 annotator;
+  **34 viết rewrite main-workflow** (PNB 6, PNN 4, PNT1 4, PNT2 6, PNT3 8,
+  PNT4 6); annotator PNT4 thứ 7 chỉ đóng góp 10 rewrite qualification
+  (`de05e608…`, final_status QUALIFICATION_PEER_REVIEWED). Đã sửa App. D + Ethics.
 
-☐ Kênh tuyển annotator, cơ chế consent, thù lao/certificate, có IRB hay không:
-**không có text nào về việc này trong platform** (đã grep consent/tuyển/thù
-lai/certificate) → nhóm phải tự cung cấp; nếu không có IRB thì Ethics phải nói
-thẳng cơ chế voluntary + consent khi onboarding (Google OAuth + form profile).
+**Trinh cung cấp 2026-12-07** — `Vialect_Bench_Volunteer_Consent_Agreement.docx`
+(bản gốc ở root repo, v1.0 tháng 6/2026, song ngữ Anh–Việt):
+
+- **Kênh tuyển:** tình nguyện viên từ cộng đồng SEAS (Summer in Engineering and
+  Applied Sciences).
+- **Consent:** thỏa thuận tham gia tình nguyện **ký bằng văn bản trước khi làm**
+  (bilingual); tham gia tự nguyện, có thể dừng bất cứ lúc nào; không quan hệ
+  lao động.
+- **Thù lao:** certificate of contribution + quà tri ân giá trị tượng trưng;
+  không trả lương/tài chính khác.
+- **IRB:** không có — Ethics viết thẳng "did not undergo formal IRB approval;
+  participants were adult volunteers contributing to a research community".
+
+Ethics.tex đã viết đầy đủ theo các mục này (2026-12-07); bỏ cờ \trinh{} consent.
+Còn mở: license UIT-VSMEC / UIT-ViQuAD2.0 (check paper gốc hoặc liên hệ UIT).
 
 ☐ License phát hành benchmark (chọn gì cho phần không phái sinh từ ViMMRC2.0).
 
@@ -110,19 +123,19 @@ Có / Một phần / Không (`review-workspace.tsx:19-22, 203-205`):
   trong App. E **không khớp** guideline thật (mục 2 ở trên: cấu trúc câu, loại
   từ được phép đổi, giữ nhãn) → phải sửa.
 
-**App. G.** Gloss tiếng Anh + chữ đậm cần native-speaker check (☐ partner —
-chính là việc của Trinh). Các ví dụ đã được verify khớp dữ liệu finalized
-(2026-12-02). Đề xuất thêm SENT_0018 (Standard đã chứa "bây chừ", "trốt") + 1 câu
-Limitations.
+**App. G.** Machine-verify xong 2026-12-07: 4 ví dụ cũ khớp **verbatim** dữ liệu
+finalized; chữ đậm = đúng span đổi so với Standard (kể cả option MCQA); gloss
+kiểm tra lại nghĩa. Đã thêm ví dụ thứ 5 **SENT_0018** (Standard chứa "bây chừ"/
+"trất") + câu Limitations tương ứng. Native-speaker đọc lại lần cuối trước khi
+nộp vẫn nên làm (☐ Trinh).
 
 ## 6. Hai việc phát sinh từ Bước 1 cần quyết
 
 1. **Audit 10 %:** bảng `qc_audits` trên platform **0 dòng** (export 2026-12-05).
-   Không thể báo cáo "kết quả audit" đã hứa aS43 Q2. Các lựa chọn:
-   ☐ (a) chạy lại audit 10 % (240 rewrite, ai chấm?); ☐ (b) phát biểu lại — nói
-   rõ QC audit được thiết kế nhưng chưa thực hiện trước thời điểm nộp, hoặc mô tả
-   cơ chế QC khác đã dùng (QC classification 4 mức trong `src/lib/qc.ts`?). Lưu ý
-   App. D TODO đang hứa "report the outcome of the 10 % audit".
+   **Trinh chốt 2026-12-07: "trình bày như đã khai"** — giữ nguyên đoạn Quality
+   Assurance ở App. D, nguyên văn như bản AAAI đã nộp (mô tả thủ tục, không nêu
+   số liệu audit). Cờ \trinh{} đã bỏ. Lưu ý: vì bảng rỗng, paper không cite số
+   liệu audit ở bất kỳ đâu.
 2. **"Content word 20.6 vs 18.3 %" (N2):** không tìm thấy trong artifact lẫn
-   rebuttal docx → ☐ hỏi Nam hoặc đọc lại text đã nộp trên OpenReview trước khi
-   đưa vào paper.
+   rebuttal docx (đã grep lại 2026-12-07) → **vẫn phải hỏi Nam** hoặc đọc lại
+   text đã nộp trên OpenReview trước khi đưa vào paper.
