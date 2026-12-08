@@ -45,7 +45,7 @@ reflect input variation rather than stochasticity during generation.
 
 
 \noindent\textbf{Evaluation.}
-We evaluate MCQA, NLI, and ER using accuracy, and extractive QA using token-level F1 with exact match (EM) reported alongside (aS43 Q3/Q5). Because accuracy and token-level F1 measure different task-specific outcomes, cross-task averages are descriptive summaries rather than a unified score. To quantify dialect-induced degradation, we subtract performance on each dialectal variant from performance on its matched Standard input, $\mathrm{gap}_d = S_{\mathrm{Std}} - S_d$, reported in signed percentage points (\pp) with positive values indicating degradation; model-level gaps average the six per-dialect gaps over the same source cases.
+We evaluate MCQA, NLI, and ER using accuracy, and extractive QA using token-level F1 with exact match (EM) reported alongside. Because accuracy and token-level F1 measure different task-specific outcomes, cross-task averages are descriptive summaries rather than a unified score. To quantify dialect-induced degradation, we subtract performance on each dialectal variant from performance on its matched Standard input, $\mathrm{gap}_d = S_{\mathrm{Std}} - S_d$, reported in signed percentage points (\pp) with positive values indicating degradation; model-level gaps average the six per-dialect gaps over the same source cases.
 
 We additionally report flip rates over matched Standard--dialect pairs. For QA, flip correctness uses exact match, while token-level F1 remains the primary performance metric.
 

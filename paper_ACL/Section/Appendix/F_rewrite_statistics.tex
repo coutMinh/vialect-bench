@@ -2,7 +2,7 @@
 \section{Rewrite Statistics}
 \label{app:rewrite}
 
-We align each accepted rewrite against its Standard source at the token level and characterize every changed span (78qm Q2). Alignment uses \texttt{difflib} opcodes; a span is one contiguous non-equal block.
+We align each accepted rewrite against its Standard source at the token level and characterize every changed span. Alignment uses \texttt{difflib} opcodes; a span is one contiguous non-equal block.
 
 \noindent\textbf{Overall.} 81.0\% of the 2,400 rewrites change at least one span; 19.0\% are verbatim copies, concentrated in PNB. Among the 1,943 changed rewrites, the mean rewrite edits 3.0 spans (median 2) covering 4.1 words, 14.8\% of the Standard tokens, and 9.8\% of its characters (Levenshtein). The span-count distribution is: 0 spans 19.0\%, 1 span 22.5\%, 2 spans 20.8\%, 3 spans 14.7\%, 4--5 spans 13.2\%, $\geq$6 spans 9.9\%. Rewriting is therefore typically \emph{multi-span} lexical substitution, not single-word replacement---while still preserving word order, as the annotation guideline requires (\Appendixref{app:annotation}).
 
