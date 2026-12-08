@@ -2,7 +2,7 @@
 \section{Open-Ended Generation Probe}
 \label{app:generation}
 
-Beyond answer correctness, we probe whether models \emph{reply in} the input dialect (78qm Q3). For twelve randomly drawn cases (three per task), we send the finalized dialect rewrite alone---no task instruction, no style instruction---together with its Standard control, across all ten models and three generation seeds (2,520 replies in total).
+Beyond answer correctness, we probe whether models \emph{reply in} the input dialect. For twelve randomly drawn cases (three per task), we send the finalized dialect rewrite alone---no task instruction, no style instruction---together with its Standard control, across all ten models and three generation seeds (2,520 replies in total).
 
 In the inspected case/dialect pairs, replies generally begin in Standard Vietnamese rather than matching the input dialect. Typical patterns are: an isolated dialect-like pronoun inside an otherwise Standard reply (Vistral uses \emph{miềng} for ``I'' on a PNT3 sentence), verbatim copying of the dialectal input (which is not evidence of independent dialect generation), and outright comprehension errors of dialect words---most strikingly, nine of ten models read PNT3 \emph{răng} (``how'') as ``teeth'' when answering a dialectal question, changing its meaning, while none of their Standard-control replies mention teeth.
 
