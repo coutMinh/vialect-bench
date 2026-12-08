@@ -38,6 +38,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import chi2_contingency, fisher_exact, norm
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from n1_qa_em_analysis import (  # noqa: E402  (reuse the exact paper metrics)
@@ -288,6 +289,59 @@ def main() -> None:
     pop["any_anchor"] = pop.anchor_lost | pop.anchor_and_wh
     rr2, lo2, hi2 = rel_risk(pop, "any_anchor")
     print(f"[RR] anchor rewritten vs not:        RR={rr2:.2f}  95% id-bootstrap CI [{lo2:.2f}, {hi2:.2f}]")
+
+    # ---- table 3c: marginal contrasts with formal hypothesis tests -------------------------------------------
+    # The 2x2 in T3 has very unequal group sizes, so its two marginal contrasts are tested
+    # explicitly: interrogative rewritten (294/1307 vs 27/411) and content anchor rewritten
+    # (53/257 vs 268/1461).  Pairs sharing a question id are dependent (10 models x 6 dialects
+    # ask about the same source question), so next to the naive tests (which treat pairs as
+    # independent and are therefore anti-conservative) we report a question-id cluster
+    # bootstrap: 10,000 resamples of the ids, seed 0.
+    def marginal_tests(df: pd.DataFrame, flag: str, label: str, n_boot: int = 10_000) -> dict:
+        k1, n1 = int(df.loc[df[flag], "flip"].sum()), int(df[flag].sum())
+        k0, n0 = int(df.loc[~df[flag], "flip"].sum()), int((~df[flag]).sum())
+        p1, p0 = k1 / n1, k0 / n0
+        p_pool = (k1 + k0) / (n1 + n0)
+        z = (p1 - p0) / np.sqrt(p_pool * (1 - p_pool) * (1 / n1 + 1 / n0))
+        p_z = 2 * norm.sf(abs(z))
+        p_chi2 = chi2_contingency([[k1, n1 - k1], [k0, n0 - k0]], correction=False)[1]
+        p_fisher = fisher_exact([[k1, n1 - k1], [k0, n0 - k0]])[1]
+        g = df.groupby([df["id"], flag])["flip"].agg(["sum", "size"]).unstack(fill_value=0)
+        kT, kF = g[("sum", True)].to_numpy(), g[("sum", False)].to_numpy()
+        nT, nF = g[("size", True)].to_numpy(), g[("size", False)].to_numpy()
+        diffs, rrs = np.empty(n_boot), np.empty(n_boot)
+        for b in range(n_boot):
+            idx = RNG.integers(0, len(kT), len(kT))
+            a1, b1 = kT[idx].sum(), nT[idx].sum()
+            a0, b0 = kF[idx].sum(), nF[idx].sum()
+            diffs[b] = a1 / b1 - a0 / b0
+            rrs[b] = (a1 / b1) / (a0 / b0) if a0 else np.nan
+        p_boot = 2 * min((np.sum(diffs <= 0) + 1) / (n_boot + 1),
+                         (np.sum(diffs >= 0) + 1) / (n_boot + 1))
+        dlo, dhi = np.percentile(diffs, [2.5, 97.5])
+        rlo, rhi = np.nanpercentile(rrs, [2.5, 97.5])
+        return {
+            "contrast": label,
+            "rewritten": f"{k1}/{n1} ({100 * p1:.1f}%)",
+            "not rewritten": f"{k0}/{n0} ({100 * p0:.1f}%)",
+            "diff (pp)": round(100 * (p1 - p0), 1),
+            "risk ratio": round(p1 / p0, 2),
+            "95% CI RR (cluster boot)": f"[{rlo:.2f}, {rhi:.2f}]",
+            "z": round(float(z), 2),
+            "p (two-prop z)": f"{p_z:.2g}",
+            "p (Fisher exact)": f"{p_fisher:.2g}",
+            "95% CI diff (cluster boot, pp)": f"[{100 * dlo:.1f}, {100 * dhi:.1f}]",
+            "p (cluster boot)": f"{p_boot:.2g}",
+        }
+
+    t3c = pd.DataFrame([
+        marginal_tests(pop, "wh_changed", "interrogative (wh) word rewritten"),
+        marginal_tests(pop, "any_anchor", "content anchor rewritten"),
+    ])
+    t3c.to_csv(OUT_DIR / "t3c_marginal_tests.csv", index=False)
+    print("\n== T3c marginal contrasts, hypothesis tests "
+          "(naive p anti-conservative: pairs clustered by question id) ==\n",
+          t3c.to_string(index=False))
     ext = flips.groupby("extent").size().rename("n").reset_index()
     print("\n[extent of wrong span]\n", ext.to_string(index=False))
 

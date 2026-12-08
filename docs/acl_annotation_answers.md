@@ -136,6 +136,25 @@ nộp vẫn nên làm (☐ Trinh).
    Assurance ở App. D, nguyên văn như bản AAAI đã nộp (mô tả thủ tục, không nêu
    số liệu audit). Cờ \trinh{} đã bỏ. Lưu ý: vì bảng rỗng, paper không cite số
    liệu audit ở bất kỳ đâu.
-2. **"Content word 20.6 vs 18.3 %" (N2):** không tìm thấy trong artifact lẫn
-   rebuttal docx (đã grep lại 2026-12-07) → **vẫn phải hỏi Nam** hoặc đọc lại
-   text đã nộp trên OpenReview trước khi đưa vào paper.
+2. **"Content word 20.6 vs 18.3 %" (N2):** ✅ **Nam đã giải đáp (2026-12-08).**
+   Con số này đến từ QA error analysis — `scripts/rebuttal/n2_qa_error_taxonomy.py`,
+   bảng T3 (base-rate control), so sánh **biên** của bảng 2×2.
+   - **Định nghĩa "content word" trong code** (`anchors_lost`, dòng ~119): một từ
+     bên phía câu hỏi Standard bị thay/xóa trong câu hỏi phương ngữ, và thỏa cả
+     4 điều kiện — (i) xuất hiện trong đoạn văn (context); (ii) KHÔNG phải
+     question word (set WH: gì/chi/nào/mô/đâu/sao/răng/ai/bao/nhiêu); (iii) KHÔNG
+     phải stopword (và, của, là, có, không, được, …); (iv) dài ≥ 2 ký tự.
+   - So sánh biên "content word bị viết lại": (47+6)/(179+78) = **53/257 = 20.6 %**
+     vs (247+21)/(1128+333) = **268/1461 = 18.3 %** → chênh 2.3 pp.
+   - **Hypothesis testing (T3c → `t3c_marginal_tests.csv`, đã chạy 2026-12-08):**
+     chênh 2.3 pp **không có ý nghĩa thống kê** — two-proportion z: p = 0.39;
+     Fisher exact: p = 0.39; cluster bootstrap theo question id (10.000 lần,
+     seed 0): p = 0.55; CI 95 % của diff [−5.0, +10.8] pp chứa 0. Lưu ý p naive
+     (z/Fisher) đã ở mức không significant nên càng không cần lo hiệu ứng cluster.
+   - **Phản chứng (thật sự có ý nghĩa):** question word bị viết lại → 294/1307 =
+     22.5 % vs 27/411 = 6.6 % (chênh 15.9 pp), RR = 3.42, CI cluster boot
+     [2.34, 5.39], p (cluster boot) = 0.0002; naive z: p = 5e-13 (anti-conservative
+     vì các pair cùng question id phụ thuộc nhau — 10 model × 6 phương ngữ).
+   - **Cách viết vào paper (đề xuất):** đưa cặp số wh (15.9 pp, significant) làm
+     kết quả chính; cặp 20.6 vs 18.3 trình bày như kết quả âm (không significant)
+     để loại giả thuyết "mất lexical anchor là nguyên nhân chính".
